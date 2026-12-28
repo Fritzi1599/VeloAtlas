@@ -69,6 +69,8 @@
     @media(max-width:520px){.stop-profile-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.stop-profile-heading{min-width:0}.stop-profile-heading h2{font-size:13px}.stop-profile-heading p{display:none}.stop-profile-head-actions{min-width:0;gap:4px}.stop-profile-route-picker{width:110px;max-width:110px;min-width:0;padding:7px 5px;font-size:10px}.stop-profile-close{width:30px;height:30px;flex:none}.stop-profile-marker{width:70px;max-width:70px}.stop-profile-label{width:76px}.stop-profile-label b{display:none}.stop-profile-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.stop-profile-chip{padding:6px}.stop-profile-chip .chip-name{font-size:10px}.stop-profile-chip .chip-km{font-size:9px}}
 
     /* Interaktives, frei verschiebbares Höhenprofil – die Karte bleibt anklickbar. */
+    .elevation-close,.stop-profile-close{touch-action:manipulation;min-width:40px;min-height:40px;}
+    .route-actions [data-action="profile"],.route-actions [data-action="stops"],#openStopProfileBtn{touch-action:manipulation;}
     .elevation-window{position:absolute;z-index:980;right:18px;bottom:18px;width:min(810px,calc(100% - 36px));height:338px;min-width:320px;min-height:290px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);display:flex;flex-direction:column;resize:both;overflow:hidden;border:1px solid #5b787d;border-radius:17px;background:#102229;box-shadow:0 20px 70px #000b;color:#eef6f4;isolation:isolate}
     .elevation-window[hidden]{display:none!important}
     .elevation-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px 11px;background:#1a3039;border-bottom:1px solid #38515c;cursor:grab;touch-action:none;user-select:none;flex:none}
@@ -169,6 +171,9 @@
       #sidebar .side-foot #saveStatus{grid-column:1;grid-row:2;font-size:10px;min-width:0}
       #sidebar .side-foot > .muted{grid-column:2;grid-row:2;text-align:right;font-size:10px}
     }
+      /* V1.9.4: Touch-sichere Profilsteuerung, auch nach erneutem Öffnen. */
+    #elevationClose,#stopProfileClose{min-width:40px;min-height:40px;touch-action:manipulation;}
+    @media(max-width:600px){#elevationClose,#stopProfileClose{min-width:44px;min-height:44px;}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -302,7 +307,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.2</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.4</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -809,22 +814,24 @@
   function showStopProfile(id,{fit=false}={}){
     const route=state.routes.find(r=>r.id===id)||activeStopRoute();
     if(!route){closeStopProfile();toast('Bitte zuerst eine Garmin-Route laden.',true);return;}
-    // Nur ein Profil gleichzeitig: Andernfalls liegt das Höhenprofil über dem Stopp-Profil.
-    closeMenu();
+    // Kein renderRouteList() beim Berühren des Buttons: sonst wird das aktive
+    // Touch-Ziel auf Mobilbrowsern noch während des Click-Events aus dem DOM entfernt.
     closeElevation();
     resetProfilePosition('stopProfileWindow');
     stopProfileRouteId=route.id;
-    if(route.visible===false){route.visible=true;drawRoutes();}
-    highlightRoute(route.id);renderRouteList();renderPlaces();
+    if(route.visible===false){route.visible=true;drawRoutes();syncRouteVisibilityButton(route);}
+    highlightRoute(route.id);
     $('stopProfileWindow').hidden=false;
-    renderStopProfile();
+    try{renderStopProfile();}
+    catch(e){console.error('Stopp-Profil konnte nicht gezeichnet werden',e);toast('Stopp-Profil: '+(e?.message||'Darstellungsfehler'),true);}
     if(fit)focusRoute(route);
     closeMenu();
   }
   function closeStopProfile(){if($('stopProfileWindow').hidden)return;$('stopProfileWindow').hidden=true;stopProfileRouteId=null;stopProfileHoverPlaceId=null;clearStopLink();$('stopProfileInfo').textContent='Mit der Maus über einen Stopp fahren';}
   function installStopProfileControls(){
     $('openStopProfileBtn').addEventListener('click',()=>showStopProfile(activeStopRoute()?.id,{fit:false}));
-    $('stopProfileClose').addEventListener('click',closeStopProfile);
+    $('stopProfileClose').addEventListener('pointerdown',e=>e.stopPropagation());
+    $('stopProfileClose').addEventListener('click',e=>{e.stopPropagation();closeStopProfile();});
     $('stopProfileRouteSelect').addEventListener('change',e=>showStopProfile(e.target.value,{fit:false}));
     $('stopProfileFocusRoute').addEventListener('click',()=>{const route=stopProfileRoute();if(route)focusRoute(route);});
     const win=$('stopProfileWindow'),handle=$('stopProfileDragHandle');
@@ -914,8 +921,19 @@
   function metricsFor(segments){let dist=0,ascent=0,descent=0,n=0,minAlt=Infinity,maxAlt=-Infinity;for(const seg of segments){let previous=null,refAlt=null;for(const p of seg){n++;if(Number.isFinite(p[2])){minAlt=Math.min(minAlt,p[2]);maxAlt=Math.max(maxAlt,p[2]);if(refAlt===null)refAlt=p[2];else{const change=p[2]-refAlt;if(Math.abs(change)>=3){if(change>0)ascent+=change;else descent-=change;refAlt=p[2];}}}if(previous){const d=distance(previous,p);if(d<20)dist+=d;}previous=p;}}return {dist:+dist.toFixed(2),ascent:Math.round(ascent),descent:Math.round(descent),hasElevation:minAlt!==Infinity,n};}
   function decimate(seg,limit=11000){if(seg.length<=limit)return seg;const pts=[];const step=(seg.length-1)/(limit-1);for(let i=0;i<limit;i++)pts.push(seg[Math.min(seg.length-1,Math.round(i*step))]);return pts;}
   function routeLatLngs(r){return r.segments.map(seg=>seg.map(p=>[p[0],p[1]]));}
+  function syncRouteVisibilityButton(route){
+    const item=Array.from(document.querySelectorAll('#routeList .route-card')).find(e=>e.dataset.id===route.id);
+    const eye=item?.querySelector('[data-action="visible"]');
+    if(eye)eye.textContent=route.visible===false?'◌':'◉';
+  }
   function highlightRoute(id){const changed=state.selectedRoute!==id;state.selectedRoute=id;if(changed)clearDetourLine();for(const [rid,group] of routeLayers){for(const poly of group.getLayers())poly.setStyle({weight:rid===id?6:4,opacity:rid===id?1:.72});if(rid===id)group.bringToFront?.();}document.querySelectorAll('.route-card').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));if(changed){clearStopLink();renderPlaces();scheduleSave();}}
 
+  const elevationProfileCache=new WeakMap();
+  function cachedElevationForRoute(route){
+    let profile=elevationProfileCache.get(route);
+    if(!profile){profile=elevationForRoute(route);elevationProfileCache.set(route,profile);}
+    return profile;
+  }
   // Höhenprofil: die Original-GPS-Punkte und ihre Höhen werden direkt benutzt.
   // Fehlende Höhen oder unterbrochene Tracks werden NICHT künstlich verbunden.
   function elevationForRoute(route){
@@ -954,25 +972,26 @@
     else if(state.routes.some(r=>r.id===old))sel.value=old;
   }
   function showElevation(id,{fit=true}={}){
-    const route=state.routes.find(r=>r.id===id);
-    if(!route){closeElevation();return;}
-    // Gegenseitiger Ausschluss: Ein bereits geöffnetes Stopp-Profil verdeckt keine Buttons mehr.
-    closeMenu();
+    const route=state.routes.find(r=>r.id===id)||activeStopRoute();
+    if(!route){closeElevation();toast('Bitte zuerst eine Garmin-Route laden.',true);return;}
+    // Nicht während eines Touch-Klicks die Route-Karte durch renderRouteList() austauschen.
     closeStopProfile();
     resetProfilePosition('elevationWindow');
-    elevationRouteId=id;
-    if(route.visible===false){route.visible=true;drawRoutes();}
-    highlightRoute(id);renderRouteList();
-    refillElevationRoutes();
-    elevationData=elevationForRoute(route);
+    elevationRouteId=route.id;
+    if(route.visible===false){route.visible=true;drawRoutes();syncRouteVisibilityButton(route);}
+    highlightRoute(route.id);
     $('elevationWindow').hidden=false;
-    $('elevationDistance').textContent=kmFmt(route.metrics?.dist??elevationData.km);
-    $('elevationAscent').textContent=(route.metrics?.hasElevation?num(route.metrics.ascent).toLocaleString('de-AT'):'–');
-    $('elevationDescent').textContent=(route.metrics?.hasElevation?num(route.metrics.descent).toLocaleString('de-AT'):'–');
-    $('elevationNoData').hidden=elevationData.drawable;
-    clearElevationPointer();
-    requestAnimationFrame(drawElevation);
-    if(fit)focusElevationRoute();
+    try{
+      refillElevationRoutes();
+      elevationData=cachedElevationForRoute(route);
+      $('elevationDistance').textContent=kmFmt(route.metrics?.dist??elevationData.km);
+      $('elevationAscent').textContent=(route.metrics?.hasElevation?num(route.metrics.ascent).toLocaleString('de-AT'):'–');
+      $('elevationDescent').textContent=(route.metrics?.hasElevation?num(route.metrics.descent).toLocaleString('de-AT'):'–');
+      $('elevationNoData').hidden=elevationData.drawable;
+      clearElevationPointer();
+      requestAnimationFrame(drawElevation);
+      if(fit)focusElevationRoute();
+    }catch(e){console.error('Höhenprofil konnte nicht gezeichnet werden',e);toast('Höhenprofil: '+(e?.message||'Darstellungsfehler'),true);}
     closeMenu();
   }
   function focusElevationRoute(){
@@ -1079,7 +1098,8 @@
     if(sample&&sample!==elevationHover)setElevationPointer(sample);
   }
   function installElevationControls(){
-    $('elevationClose').addEventListener('click',closeElevation);
+    $('elevationClose').addEventListener('pointerdown',e=>e.stopPropagation());
+    $('elevationClose').addEventListener('click',e=>{e.stopPropagation();closeElevation();});
     $('elevationRouteSelect').addEventListener('change',e=>showElevation(e.target.value));
     $('elevationFocusRoute').addEventListener('click',focusElevationRoute);
     const canvas=$('elevationCanvas');
