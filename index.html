@@ -740,6 +740,11 @@
     }
     return hit;
   }
+  function resetProfilePosition(id){
+    const element=$(id);
+    // Nach Ziehen, Bildschirmdrehung oder Verkleinern standardmäßig wieder innerhalb der Karte öffnen.
+    for(const prop of ['left','right','top','bottom'])element.style.removeProperty(prop);
+  }
   function stopProfileRoute(){return state.routes.find(r=>r.id===stopProfileRouteId)||activeStopRoute();}
   function refillStopProfileRoutes(){
     const sel=$('stopProfileRouteSelect'),old=sel.value;sel.replaceChildren();
@@ -804,6 +809,10 @@
   function showStopProfile(id,{fit=false}={}){
     const route=state.routes.find(r=>r.id===id)||activeStopRoute();
     if(!route){closeStopProfile();toast('Bitte zuerst eine Garmin-Route laden.',true);return;}
+    // Nur ein Profil gleichzeitig: Andernfalls liegt das Höhenprofil über dem Stopp-Profil.
+    closeMenu();
+    closeElevation();
+    resetProfilePosition('stopProfileWindow');
     stopProfileRouteId=route.id;
     if(route.visible===false){route.visible=true;drawRoutes();}
     highlightRoute(route.id);renderRouteList();renderPlaces();
@@ -947,6 +956,10 @@
   function showElevation(id,{fit=true}={}){
     const route=state.routes.find(r=>r.id===id);
     if(!route){closeElevation();return;}
+    // Gegenseitiger Ausschluss: Ein bereits geöffnetes Stopp-Profil verdeckt keine Buttons mehr.
+    closeMenu();
+    closeStopProfile();
+    resetProfilePosition('elevationWindow');
     elevationRouteId=id;
     if(route.visible===false){route.visible=true;drawRoutes();}
     highlightRoute(id);renderRouteList();
