@@ -171,10 +171,10 @@
       #sidebar .side-foot #saveStatus{grid-column:1;grid-row:2;font-size:10px;min-width:0}
       #sidebar .side-foot > .muted{grid-column:2;grid-row:2;text-align:right;font-size:10px}
     }
-      /* V1.9.5: Touch-sichere Profilsteuerung, auch nach erneutem Öffnen. */
+      /* V1.9.6: Touch-sichere Profilsteuerung, auch nach erneutem Öffnen. */
     #elevationClose,#stopProfileClose{min-width:40px;min-height:40px;touch-action:manipulation;}
     @media(max-width:600px){#elevationClose,#stopProfileClose{min-width:44px;min-height:44px;}}
-    /* V1.9.5: Garmin-inspirierte, ausschaltbare Steigungsfarben und Anstiegsliste. */
+    /* V1.9.6: Garmin-inspirierte, ausschaltbare Steigungsfarben und Anstiegsliste. */
     .route-popup-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.route-popup-actions button{touch-action:manipulation;min-height:38px}
     .elevation-window{height:min(485px,calc(100% - 24px));min-height:350px}
     .climb-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:2px 15px 9px;min-height:32px;flex:none}
@@ -189,6 +189,23 @@
     .climb-card .climb-color{width:10px;height:10px;display:inline-block;vertical-align:middle;border-radius:3px;margin-right:5px}
     .climb-empty{font-size:11px;color:#aabdc3;padding:10px 0}
     @media(max-width:710px){.elevation-window{height:min(535px,78%);min-height:355px}.climb-toolbar{padding:2px 9px 5px;gap:4px 8px}.climb-toggle{font-size:10px}.climb-legend{font-size:9px;gap:3px 6px}.climb-browser{padding:6px 8px 0;min-height:85px;max-height:92px}.climb-browser-heading small{display:none}.climb-list{min-height:60px}.climb-card{min-width:135px;padding:7px}.elevation-chart-shell{min-height:105px}}
+
+    /* V1.9.6: Steigungsfarben nur für ansteigende Segmente erkannter Anstiege.
+       Die Kartenstrecke erhält dieselben Farben; andere Passagen bleiben grau. */
+    .elevation-window{height:min(555px,calc(100% - 24px));min-height:min(425px,calc(100% - 24px))}
+    .climb-browser{padding:9px 13px 3px;min-height:145px;max-height:160px;gap:8px;overflow:hidden}
+    .climb-browser-heading{flex:none;line-height:1.35}
+    .climb-list{flex:1;min-height:107px;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:0 3px 9px;scrollbar-color:#496c78 #102229}
+    .climb-card{min-height:94px;min-width:190px;max-width:230px;padding:10px 12px;gap:6px;justify-content:center;line-height:1.25;box-sizing:border-box}
+    .climb-card b{font-size:12px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+    .climb-card span{font-size:11px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+    .climb-card .climb-color{width:11px;height:11px;flex:none}
+    @media(max-width:710px){
+      .elevation-window{height:min(575px,87%);min-height:min(405px,calc(100% - 24px))}
+      .climb-browser{min-height:137px;max-height:153px;padding:8px 9px 2px}
+      .climb-list{min-height:100px;padding-bottom:9px}
+      .climb-card{min-width:174px;max-width:205px;min-height:92px;padding:8px 10px}
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -322,7 +339,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.5</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.6</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -337,7 +354,7 @@
         <div class="elevation-head-actions"><select id="elevationRouteSelect" class="elevation-route-picker" aria-label="Route für das Höhenprofil auswählen"></select><button class="elevation-close" id="elevationClose" type="button" title="Höhenprofil schließen" aria-label="Höhenprofil schließen">×</button></div>
       </div>
       <div class="elevation-summary"><div class="elevation-stat"><b id="elevationDistance">–</b><span>km</span></div><div class="elevation-stat"><b id="elevationAscent">–</b><span>Hm ↑</span></div><div class="elevation-stat"><b id="elevationDescent">–</b><span>Hm ↓</span></div><div class="elevation-current"><span class="elevation-current-dot"></span><span id="elevationCursorInfo" aria-live="off">Über die Höhenkurve fahren</span></div></div>
-      <div class="climb-toolbar"><label class="climb-toggle"><input type="checkbox" id="elevationGradeToggle"><span>Steigungsfarben einschalten</span></label><div class="climb-legend" id="climbLegend" hidden><span><i style="background:#83bd6d"></i>0–3 %</span><span><i style="background:#f0dc4c"></i>3–5 %</span><span><i style="background:#f1a043"></i>5–8 %</span><span><i style="background:#ec6359"></i>8–12 %</span><span><i style="background:#ac3055"></i>12 %+</span></div></div>
+      <div class="climb-toolbar"><label class="climb-toggle"><input type="checkbox" id="elevationGradeToggle"><span>Steigungsfarben einschalten</span></label><div class="climb-legend" id="climbLegend" hidden><span><i style="background:#87959c"></i>Abfahrt / flach / kein Anstieg</span><span><i style="background:#83bd6d"></i>0,5–3 %</span><span><i style="background:#f0dc4c"></i>3–5 %</span><span><i style="background:#f1a043"></i>5–8 %</span><span><i style="background:#ec6359"></i>8–12 %</span><span><i style="background:#ac3055"></i>12 %+</span></div></div>
       <div class="elevation-chart-shell" id="elevationChartShell"><canvas id="elevationCanvas" aria-label="Höhenprofil mit Strecke in Kilometern und Höhe in Metern; optionale Steigungsfarben"></canvas><div class="elevation-no-data" id="elevationNoData" hidden>Diese Route enthält keine ausreichenden Höhenwerte. Exportiere die Strecke in Garmin Connect möglichst mit Höhendaten (GPX, TCX oder FIT).</div></div>
       <div class="climb-browser"><div class="climb-browser-heading"><strong id="climbCount">Anstiege (0)</strong><small>Aus den importierten Höhenpunkten geschätzt · ab 400 m, 20 Hm und 3 % Ø</small></div><div class="climb-list" id="climbList" aria-label="Erkannte Anstiege"></div></div>
       <div class="elevation-foot"><span>↔ Profil berühren: Position auf Karte · Anstieg wählen: Start markieren</span><button type="button" id="elevationFocusRoute">⌖ Gesamte Route</button></div>
@@ -953,7 +970,7 @@
     const eye=item?.querySelector('[data-action="visible"]');
     if(eye)eye.textContent=route.visible===false?'◌':'◉';
   }
-  function highlightRoute(id){const changed=state.selectedRoute!==id;state.selectedRoute=id;if(changed)clearDetourLine();for(const [rid,group] of routeLayers){for(const poly of group.getLayers())poly.setStyle({weight:rid===id?6:4,opacity:rid===id?1:.72});if(rid===id)group.bringToFront?.();}document.querySelectorAll('.route-card').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));if(changed){clearStopLink();renderPlaces();scheduleSave();}}
+  function highlightRoute(id){const changed=state.selectedRoute!==id;state.selectedRoute=id;if(changed)clearDetourLine();for(const [rid,group] of routeLayers){for(const poly of group.getLayers())if(poly._veloRouteBase)poly.setStyle({weight:rid===id?6:4,opacity:rid===id?1:.72});if(rid===id)group.bringToFront?.();}if(changed)refreshRouteGradeDisplay();document.querySelectorAll('.route-card').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));if(changed){clearStopLink();renderPlaces();scheduleSave();}}
 
   let elevationGradeColors=false, selectedClimbIndex=-1;
   const elevationProfileCache=new WeakMap();
@@ -991,8 +1008,10 @@
     const a=run[l],b=run[h],frac=Math.max(0,Math.min(1,(km-a.km)/(b.km-a.km||1)));
     return {km,alt:a.alt+(b.alt-a.alt)*frac,lat:a.lat+(b.lat-a.lat)*frac,lng:a.lng+(b.lng-a.lng)*frac};
   }
+  const neutralGradeColor='#87959c';
   function gradeColor(pct){
-    if(pct<=0)return null;
+    // Kleine positive Schwankungen in fast flachen Abschnitten nicht färben.
+    if(!Number.isFinite(pct)||pct<0.5)return null;
     return pct<3?'#83bd6d':pct<5?'#f0dc4c':pct<8?'#f1a043':pct<12?'#ec6359':'#ac3055';
   }
   function computeClimbData(profile){
@@ -1042,6 +1061,12 @@
       }
     }
     climbs.sort((a,b)=>a.startKm-b.startKm);
+    // Positive Steigung allein reicht nicht: erst erkannte zusammenhängende
+    // Anstiege erhalten eine Farbe. Abfahrten, flache und übrige Strecken = grau.
+    for(const seg of gradeSegments){
+      const insideClimb=climbs.some(c=>seg.a.km>=c.startKm-0.000001 && seg.b.km<=c.endKm+0.000001);
+      seg.color=insideClimb ? gradeColor(seg.pct) : null;
+    }
     return {gradeSegments,climbs};
   }
   function renderClimbs(){
@@ -1097,6 +1122,7 @@
     try{
       refillElevationRoutes();
       elevationData=cachedElevationForRoute(route);
+      refreshRouteGradeDisplay();
       selectedClimbIndex=-1;
       renderClimbs();
       $('elevationGradeToggle').checked=elevationGradeColors;
@@ -1164,9 +1190,11 @@
     for(let i=0;i<(data.climbs?.length||0);i++){
       const climb=data.climbs[i],a=X(climb.startKm),b=X(climb.endKm);
       if(b<=a)continue;
-      ctx.fillStyle='#b9e89e0d';ctx.fillRect(a,g.t,b-a,g.h);
+      // Dezente Streifen nur am oberen Rand, keine verwirrenden Kästchen über
+      // die gesamte Höhe (auch beim Abschalten der Steigungsfarben lesbar).
+      ctx.fillStyle='#b9e89e18';ctx.fillRect(a,g.t+4,b-a,7);
       ctx.strokeStyle=gradeColor(climb.avgPct)||'#b6d59c';ctx.lineWidth=2;
-      ctx.beginPath();ctx.moveTo(a,g.t+16);ctx.lineTo(a,g.t+10);ctx.lineTo(b,g.t+10);ctx.lineTo(b,g.t+16);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(a,g.t+14);ctx.lineTo(a,g.t+8);ctx.lineTo(b,g.t+8);ctx.lineTo(b,g.t+14);ctx.stroke();
       const middle=(a+b)/2;
       if(b-a>=65&&middle-lastClimbLabelX>=70){
         ctx.font='bold 9px ui-sans-serif,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
@@ -1182,7 +1210,8 @@
       ctx.setLineDash([]);
     }
     const grad=ctx.createLinearGradient(0,g.t,0,height-g.b);
-    grad.addColorStop(0,route.color+'a8');grad.addColorStop(1,route.color+'10');
+    if(elevationGradeColors){grad.addColorStop(0,'#87959c75');grad.addColorStop(1,'#87959c0c');}
+    else{grad.addColorStop(0,route.color+'a8');grad.addColorStop(1,route.color+'10');}
     ctx.save();ctx.beginPath();ctx.rect(g.l,g.t,g.w,g.h);ctx.clip();
     for(const run of data.runs){
       if(!run.length)continue;
@@ -1197,8 +1226,8 @@
         ctx.lineTo(X(plot[0].km),g.t+g.h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
         ctx.beginPath();ctx.moveTo(X(plot[0].km),Y(plot[0].alt));
         for(let j=1;j<plot.length;j++)ctx.lineTo(X(plot[j].km),Y(plot[j].alt));
-        ctx.lineWidth=2.2;ctx.strokeStyle=route.color;ctx.lineJoin='round';ctx.stroke();
-      }else{ctx.fillStyle=route.color;ctx.beginPath();ctx.arc(X(plot[0].km),Y(plot[0].alt),2.8,0,Math.PI*2);ctx.fill();}
+        ctx.lineWidth=2.3;ctx.strokeStyle=elevationGradeColors?neutralGradeColor:route.color;ctx.lineJoin='round';ctx.stroke();
+      }else{ctx.fillStyle=elevationGradeColors?neutralGradeColor:route.color;ctx.beginPath();ctx.arc(X(plot[0].km),Y(plot[0].alt),2.8,0,Math.PI*2);ctx.fill();}
     }
     if(elevationGradeColors&&data.gradeSegments){
       ctx.lineWidth=3.3;ctx.lineCap='round';
@@ -1255,6 +1284,7 @@
       $('climbLegend').hidden=!elevationGradeColors;
       try{localStorage.setItem('veloatlas-grade-colors',elevationGradeColors?'1':'0');}catch(_e){}
       drawElevation();
+      refreshRouteGradeDisplay();
     });
     try{elevationGradeColors=localStorage.getItem('veloatlas-grade-colors')==='1';}catch(_e){}
     const canvas=$('elevationCanvas');
@@ -1288,6 +1318,49 @@
       elevationResizeObserver=new ResizeObserver(()=>drawElevation());elevationResizeObserver.observe($('elevationChartShell'));
     }else window.addEventListener('resize',drawElevation);
   }
+  function refreshRouteGradeDisplay(){
+    if(!map)return;
+    for(const [rid,group] of routeLayers){
+      const route=state.routes.find(r=>r.id===rid);
+      if(!route)continue;
+      // Nur die zusätzlich gezeichneten, nicht anklickbaren Farbstücke entfernen.
+      // Die Originalroute samt Popup bleibt bestehen.
+      for(const layer of group.getLayers())if(layer._veloGradeOverlay)group.removeLayer(layer);
+      const active=elevationGradeColors && rid===state.selectedRoute && route.metrics?.hasElevation;
+      for(const layer of group.getLayers()){
+        if(!layer._veloRouteBase)continue;
+        layer.setStyle({color:active?neutralGradeColor:route.color,
+          weight:rid===state.selectedRoute?6:4,opacity:rid===state.selectedRoute?1:.72});
+      }
+      if(!active || route.visible===false)continue;
+      const profile=cachedElevationForRoute(route);
+      if(!profile.drawable)continue;
+      // Nach Farbe und GPS-Zusammenhang gruppieren: weniger Leaflet-Layer,
+      // keine Linien über fehlende Höhe oder Track-Lücken hinweg.
+      let chain=null, currentColor=null, lastKm=null;
+      const flush=()=>{
+        if(chain?.length>=2){
+          const overlay=L.polyline(chain,{color:currentColor,weight:7,opacity:1,
+            lineCap:'round',lineJoin:'round',smoothFactor:0,interactive:false});
+          overlay._veloGradeOverlay=true;
+          group.addLayer(overlay);
+        }
+        chain=null;currentColor=null;lastKm=null;
+      };
+      for(const gs of profile.gradeSegments||[]){
+        if(!gs.color){flush();continue;}
+        if(gs.color!==currentColor || lastKm===null || Math.abs(gs.a.km-lastKm)>0.00001){
+          flush();currentColor=gs.color;chain=[[gs.a.lat,gs.a.lng]];
+        }
+        chain.push([gs.b.lat,gs.b.lng]);
+        lastKm=gs.b.km;
+      }
+      flush();
+      // Mausmarkierungen liegen weiterhin oberhalb der Streckenfarben.
+      elevationHalo?.bringToFront?.();elevationPoint?.bringToFront?.();
+      stopLinkPoint?.bringToFront?.();
+    }
+  }
   function drawRoutes(){
     for(const layer of routeLayers.values())map.removeLayer(layer);
     routeLayers.clear();
@@ -1295,6 +1368,7 @@
       const pieces=r.segments.filter(seg=>seg.length>=2).map(seg=>L.polyline(seg.map(p=>[p[0],p[1]]),{color:r.color,weight:r.id===state.selectedRoute?6:4,opacity:r.id===state.selectedRoute?1:.88,lineCap:'round',lineJoin:'round',smoothFactor:1}));
       const g=L.featureGroup(pieces);
       pieces.forEach(line=>{
+        line._veloRouteBase=true;
         // Popup and its buttons are attached only once, not recreated during a click.
         const rid=escapeHtml(r.id);
         const content='<strong>'+escapeHtml(r.name)+'</strong><br>'+kmFmt(r.metrics.dist)+' km'+(r.metrics.hasElevation?' · ≈'+r.metrics.ascent+' Hm ↑':'')+
@@ -1306,6 +1380,7 @@
       if(r.visible!==false)g.addTo(map);
       routeLayers.set(r.id,g);
     }
+    refreshRouteGradeDisplay();
   }
   function focusRoute(r){const g=routeLayers.get(r.id);if(!g||r.visible===false||g.getLayers().length===0)return;highlightRoute(r.id);renderRouteList();const bounds=g.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.15),{maxZoom:13,animate:true});closeMenu();}
   function renderRouteList(){const list=$('routeList');list.replaceChildren();if(!state.routes.length)list.innerHTML='<div class="empty">Keine Routen geladen. Importiere eine GPX-, TCX- oder FIT-Datei aus Garmin Connect.</div>';
