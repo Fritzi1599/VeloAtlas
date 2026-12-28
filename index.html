@@ -134,6 +134,7 @@
     .live-actions,.cloud-actions{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}
     .live-actions .btn,.cloud-actions .btn{flex:1;min-width:112px;white-space:normal}
     .live-status,.cloud-status{margin:9px 0;min-height:20px;font-size:11px;color:#bbe7c1;line-height:1.5;overflow-wrap:anywhere}
+    .cloud-status.is-error{color:#ffd2c9;font-weight:650}.cloud-status.is-help{color:#dbe5b8}.cloud-help{background:#10232b;border:1px solid #38535a;border-radius:8px;padding:10px}
     .live-result{border:1px solid #34525c;border-radius:10px;padding:10px;margin:7px 0;display:flex;align-items:center;gap:8px;background:#1a3039}
     .live-result-name{flex:1;min-width:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
     .live-result-name b{display:block;font-weight:800}.live-result-name small{display:block;color:#a6bbc1;font-size:10px;margin-top:3px}
@@ -144,6 +145,30 @@
     .cloud-warning{color:#f7d8ab!important}
     .gps-dot{background:#3eabed;border:3px solid white;border-radius:50%;box-shadow:0 0 0 6px #3eabed44,0 4px 18px #0009}
     @media(max-width:500px){.tabs{padding:0 7px 9px;gap:1px}.tab{font-size:10px;padding:10px 2px}}
+  
+    /* V1.9.2: große, mit dem Daumen erreichbare Rückkehr zur Karte.
+       Die Leiste bleibt beim Scrollen der einzelnen Tabs am unteren Bildschirmrand. */
+    @media(max-width:710px){
+      #sidebar .side-foot{
+        flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;
+        grid-template-rows:auto auto;align-items:center;gap:8px 12px;
+        padding:11px 15px max(13px,env(safe-area-inset-bottom));
+        background:#182e36;border-top:1px solid #456063;
+        box-shadow:0 -8px 24px #0006;z-index:3;
+      }
+      #sidebar #closeSidebar{
+        grid-column:1/-1;grid-row:1;display:flex;align-items:center;
+        justify-content:center;gap:9px;min-height:56px;width:100%;
+        border:1px solid #b6e686;border-radius:14px;
+        background:#bbeb8e;color:#13271a;
+        font-size:16px;line-height:1.2;font-weight:850;
+        padding:14px 18px;box-shadow:0 6px 16px #0004;
+        touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+      }
+      #sidebar #closeSidebar:active{background:#d5f3b4;transform:scale(.99)}
+      #sidebar .side-foot #saveStatus{grid-column:1;grid-row:2;font-size:10px;min-width:0}
+      #sidebar .side-foot > .muted{grid-column:2;grid-row:2;text-align:right;font-size:10px}
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -247,7 +272,7 @@
         <p class="cloud-status" id="cloudConnectionStatus">Noch nicht verbunden. Lokale Speicherung bleibt aktiv.</p>
       </div>
       <div class="cloud-box">
-        <h3>2 · Mit deinem Supabase-Konto anmelden</h3>
+        <h3>2 · VeloAtlas-Benutzer anmelden</h3><p class="cloud-help"><strong>Wichtig:</strong> Hier brauchst du einen Benutzer aus <strong>Supabase → Authentication → Users</strong>. Dein Passwort für das Supabase-Dashboard ist nicht automatisch ein VeloAtlas-Login. Wenn du noch keinen App-Benutzer hast, wähle „Registrieren“ und bestätige gegebenenfalls deine E-Mail.</p>
         <label for="cloudEmail">E-Mail</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="dein@email.at">
         <label for="cloudPassword">Passwort</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Supabase Auth-Passwort">
         <div class="cloud-actions"><button class="btn primary" id="cloudLogin" type="button">Anmelden</button><button class="btn" id="cloudSignup" type="button">Registrieren</button><button class="btn" id="cloudLogout" type="button">Abmelden</button></div>
@@ -277,7 +302,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar">Karte ansehen ✕</button><span class="muted" style="font-size:10px">V1.7</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.2</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -1298,11 +1323,16 @@
       cloudSetStatus('cloudSyncStatus','☁ Automatischer Abgleich nach erneutem Öffnen wieder aktiv.');
     }catch(err){cloudSetStatus('cloudSyncStatus','Cloud-Status konnte nicht geprüft werden: '+err.message);}
   }
-  function cloudSetStatus(id,message){$(id).textContent=message;}
+  function cloudSetStatus(id,message,kind=''){
+    const el=$(id);el.textContent=message;
+    el.classList.toggle('is-error',kind==='error');el.classList.toggle('is-help',kind==='help');
+  }
   function cloudSnapshot(){const obj=exportObject();return obj;}
   function cloudDataPresent(){return state.routes.length>0||state.places.length>0||detourResults.size>0;}
   function cloudUpdateUi(){
-    $('cloudAuthStatus').textContent=cloudUser?'Angemeldet als '+(cloudUser.email||cloudUser.id):'Nicht angemeldet.';
+    // Fehler der letzten Anmeldung nicht durch den generischen Zustand überschreiben.
+    if(cloudUser){cloudSetStatus('cloudAuthStatus','Angemeldet als '+(cloudUser.email||cloudUser.id));}
+    else if($('cloudAuthStatus').textContent.startsWith('Angemeldet als '))cloudSetStatus('cloudAuthStatus','Nicht angemeldet.');
     $('cloudConnectionStatus').textContent=cloudClient?'Supabase-Client bereit'+(cloudUser?' · Konto verbunden':' · Bitte anmelden'):'Noch nicht verbunden. Lokale Speicherung bleibt aktiv.';
     const connected=!!(cloudClient&&cloudUser);
     for(const id of ['cloudPull','cloudPush'])$(id).disabled=!connected;
@@ -1311,32 +1341,58 @@
   function cloudConnect({quiet=false}={}){
     const url=$('cloudUrl').value.trim().replace(/\/+$/,'');const key=$('cloudKey').value.trim();
     if(!/^https:\/\/[a-z\d.-]+\.supabase\.co$/.test(url)||!key||/^sb_secret_|^service_role/i.test(key)){
-      if(!quiet)cloudSetStatus('cloudConnectionStatus','Gültige Supabase-URL und nur den publishable/anon Key eingeben (keinen Secret Key).');
+      if(!quiet){
+        cloudSetStatus('cloudConnectionStatus','Bitte oben die Projekt-URL und den öffentlichen Publishable/anon Key eingeben. Danach auf „Verbinden“ klicken. Keinen Secret Key verwenden.','error');
+        cloudSetStatus('cloudAuthStatus','Noch keine gültige Cloud-Verbindung. Erst „Supabase verbinden“ einrichten.','error');
+      }
       return false;
     }
-    if(!window.supabase?.createClient){cloudSetStatus('cloudConnectionStatus','Supabase-Bibliothek nicht verfügbar. Internet/CDN-Verbindung prüfen.');return false;}
+    if(!window.supabase?.createClient){cloudSetStatus('cloudConnectionStatus','Supabase-Bibliothek nicht verfügbar. Internet/CDN-Verbindung prüfen.','error');return false;}
     try{
       cloudClient=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
       cloudUser=null;cloudLastStamp=null;cloudAuto=false;
       try{localStorage.setItem(CLOUD_CONFIG_STORAGE,JSON.stringify({url,key}));}catch(_e){}
       cloudClient.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;if(!cloudUser){cloudAuto=false;cloudLastStamp=null;}cloudUpdateUi();});
-      cloudClient.auth.getSession().then(({data,error})=>{if(error)throw error;cloudUser=data?.session?.user||null;cloudUpdateUi();if(cloudUser)cloudResumeSession();}).catch(error=>cloudSetStatus('cloudAuthStatus','Sitzung konnte nicht geladen werden: '+error.message));
-      cloudUpdateUi();if(!quiet)toast('Supabase verbunden. Jetzt mit deinem Konto anmelden.');return true;
-    }catch(err){cloudSetStatus('cloudConnectionStatus','Verbindung fehlgeschlagen: '+err.message);return false;}
+      cloudClient.auth.getSession().then(({data,error})=>{if(error)throw error;cloudUser=data?.session?.user||null;cloudUpdateUi();if(cloudUser)cloudResumeSession();}).catch(error=>cloudSetStatus('cloudAuthStatus','Sitzung konnte nicht geladen werden: '+error.message,'error'));
+      cloudUpdateUi();
+      cloudSetStatus('cloudConnectionStatus','Supabase-Client eingerichtet. Jetzt mit einem Benutzer aus Authentication → Users anmelden.','help');
+      if(!cloudUser&&(!quiet||$('cloudAuthStatus').classList.contains('is-error')))
+        cloudSetStatus('cloudAuthStatus','Verbindung eingerichtet. Du benötigst ein VeloAtlas-Benutzerkonto (Supabase Authentication → Users).','help');
+      if(!quiet)toast('Supabase eingerichtet. Jetzt App-Benutzer anmelden.');
+      return true;
+    }catch(err){cloudSetStatus('cloudConnectionStatus','Verbindung fehlgeschlagen: '+err.message,'error');return false;}
+  }
+  function cloudFriendlyError(err){
+    const msg=String(err?.message||err||'Unbekannter Fehler');
+    if(/invalid login credentials/i.test(msg))return 'E-Mail oder Passwort stimmt nicht – oder für diese Adresse existiert noch kein App-Benutzer. In Supabase → Authentication → Users prüfen.';
+    if(/email not confirmed/i.test(msg))return 'E-Mail-Adresse ist noch nicht bestätigt. Bitte Bestätigungs-E-Mail öffnen.';
+    if(/invalid api key|apikey|jwt/i.test(msg))return 'Supabase-API-Key ist ungültig. Bitte den öffentlichen Publishable/anon Key unter Project Settings → API Keys überprüfen.';
+    if(/failed to fetch|network|fetch failed/i.test(msg))return 'Netzwerkfehler. Internetverbindung, Projekt-URL und Browser-Konsole prüfen.';
+    if(/signup|signups|disabled/i.test(msg))return 'Registrierung im Supabase-Projekt möglicherweise deaktiviert. Authentication → Providers → Email prüfen. ('+msg+')';
+    return msg;
   }
   async function cloudSignIn(signup=false){
-    if(!cloudClient){if(!cloudConnect())return;}
+    if(!cloudClient){
+      if(!cloudConnect()){
+        cloudSetStatus('cloudAuthStatus','Anmeldung nicht möglich: erst oben Projekt-URL und Publishable/anon Key eingeben und „Verbinden“ drücken.','error');
+        return;
+      }
+    }
     const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
-    if(!email||!password){cloudSetStatus('cloudAuthStatus','E-Mail und Passwort eingeben.');return;}
-    if(password.length<6){cloudSetStatus('cloudAuthStatus','Passwort mit mindestens 6 Zeichen eingeben.');return;}
+    if(!email||!password){cloudSetStatus('cloudAuthStatus','Bitte E-Mail und Passwort eingeben.','error');return;}
+    if(password.length<6){cloudSetStatus('cloudAuthStatus','Passwort mit mindestens 6 Zeichen eingeben.','error');return;}
     $('cloudLogin').disabled=true;$('cloudSignup').disabled=true;
+    cloudSetStatus('cloudAuthStatus',signup?'Registrierung wird geprüft…':'Anmeldung wird geprüft…','help');
     try{
       const {data,error}=signup?await cloudClient.auth.signUp({email,password}):await cloudClient.auth.signInWithPassword({email,password});
       if(error)throw error;
-      cloudUser=data?.user||data?.session?.user||null;
-      cloudSetStatus('cloudAuthStatus',signup&&!data?.session?'Registrierung angelegt. Bitte Bestätigungs-E-Mail öffnen, anschließend anmelden.':'Angemeldet als '+email+'. Jetzt „Cloud laden“ oder „Lokal hochladen“ wählen.');
-      cloudUpdateUi();if(cloudUser)cloudResumeSession();
-    }catch(err){cloudSetStatus('cloudAuthStatus','Anmeldung fehlgeschlagen: '+err.message);}
+      // Registrieren liefert bei erforderlicher E-Mail-Bestätigung oft einen User ohne Session.
+      cloudUser=data?.session?.user||null;
+      cloudUpdateUi();
+      if(signup&&!cloudUser){cloudSetStatus('cloudAuthStatus','Registrierungsanfrage gesendet. Prüfe deinen E-Mail-Posteingang (ggf. Spam), bestätige das Konto und klicke danach auf „Anmelden“.','help');}
+      else if(!cloudUser){cloudSetStatus('cloudAuthStatus','Keine angemeldete Sitzung erhalten. Bitte Benutzerstatus unter Authentication → Users prüfen.','error');}
+      else{cloudSetStatus('cloudAuthStatus','Angemeldet als '+email+'. Jetzt „Cloud laden“ oder „Lokal hochladen“ wählen.');cloudResumeSession();}
+    }catch(err){cloudSetStatus('cloudAuthStatus','Anmeldung fehlgeschlagen: '+cloudFriendlyError(err),'error');}
     finally{$('cloudLogin').disabled=false;$('cloudSignup').disabled=false;}
   }
   async function cloudGetRow(){
@@ -1418,7 +1474,7 @@
   function saveBackup(){const date=new Date().toISOString().slice(0,10);download('VeloAtlas-Urlaubsplanung-'+date+'.json',JSON.stringify(exportObject()),'application/json');toast('Backup heruntergeladen. Die JSON-Datei enthält deine Routen und Stopps.');}
   async function importBackup(file){try{if(file.size>100*1024*1024)throw Error('Backup ist zu groß.');const loaded=JSON.parse(await file.text());if(loaded?.app!=='VeloAtlas'||!Array.isArray(loaded.routes)||!Array.isArray(loaded.places))throw Error('Keine gültige VeloAtlas-Backup-Datei.');if(loaded.routes.some(r=>!validRoute(r))||loaded.places.some(p=>!validPlace(p)))throw Error('Backup enthält ungültige Orts- oder Routendaten.');if(state.routes.length+state.places.length&&!confirm('Aktuelle Planung durch das Backup ersetzen?'))return;clearStopLink();const routeIDs=new Map(),placeIDs=new Map();state.routes=loaded.routes.map(r=>{const id=uid();routeIDs.set(r.id,id);return {...r,id,color:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:colorCycle[0],metrics:metricsFor(r.segments),visible:r.visible!==false}});state.places=loaded.places.map(p=>{const id=uid();placeIDs.set(p.id,id);return {...p,id,category:categories[p.category]?p.category:'other'}});state.selectedRoute=state.routes[0]?.id||null;detourResults.clear();for(const entry of (Array.isArray(loaded.detours)?loaded.detours:[])){if(!Array.isArray(entry)||entry.length!==2)continue;const [k,v]=entry;if(typeof k!=='string'||!Number.isFinite(v?.km)||v.km<0||v.km>500)continue;const parts=k.split('|');if(parts.length!==5||!routeIDs.has(parts[0])||!placeIDs.has(parts[1]))continue;parts[0]=routeIDs.get(parts[0]);parts[1]=placeIDs.get(parts[1]);detourResults.set(parts.join('|'),{...v,routeId:parts[0],placeId:parts[1]});}refresh();if(Array.isArray(loaded.view?.center)&&loaded.view.center.length===2&&loaded.view.center.every(Number.isFinite)&&Number.isFinite(loaded.view.zoom))map.setView(loaded.view.center,loaded.view.zoom);else if(state.routes.length)focusRoute(state.routes[0]);toast('Backup geladen: '+state.routes.length+' Routen und '+state.places.length+' Stopps.');}catch(e){toast('Backup konnte nicht geladen werden: '+e.message,true);}}
   function initControls(){document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>selectTab(t.dataset.tab)));
-    $('menuToggle').addEventListener('click',()=>{const b=$('sidebar').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(b));setTimeout(()=>map.invalidateSize(),240)});$('closeSidebar').addEventListener('click',closeMenu);
+    $('menuToggle').addEventListener('click',()=>{const b=$('sidebar').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(b));setTimeout(()=>map.invalidateSize(),240)});$('closeSidebar').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sidebar').classList.contains('open'))closeMenu();});
     $('mapAdd').addEventListener('click',()=>setMode(!isAddMode));$('sideAdd').addEventListener('click',()=>setMode(true));
     $('mapStyle').addEventListener('change',e=>changeMapStyle(e.target.value));
     installElevationControls();
