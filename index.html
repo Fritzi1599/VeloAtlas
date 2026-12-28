@@ -206,6 +206,20 @@
       .climb-list{min-height:100px;padding-bottom:9px}
       .climb-card{min-width:174px;max-width:205px;min-height:92px;padding:8px 10px}
     }
+
+    /* V1.9.7 – wetterbasierte Live-Windanzeige, unabhängig vom Steigungsmodus. */
+    .wind-toggle-map{position:absolute;z-index:485;top:147px;right:17px;border:1px solid #9caeb2;background:#16323b;color:#eff8f4;box-shadow:0 10px 24px #0005;border-radius:11px;padding:10px 13px;font-size:12px;font-weight:800;min-height:42px;touch-action:manipulation}
+    .wind-toggle-map[aria-pressed="true"]{background:#bced91;color:#173025;border-color:#94be6a}
+    .wind-card{position:absolute;z-index:482;top:199px;right:17px;width:min(310px,calc(100% - 24px));border-radius:15px;background:#10262eea;color:#ecf5f3;backdrop-filter:blur(9px);box-shadow:0 14px 37px #0007;border:1px solid #4f7480;padding:12px 13px;font-size:12px;line-height:1.45}
+    .wind-card[hidden]{display:none!important}.wind-card .wind-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.wind-card strong{font-size:13px}.wind-card .wind-refresh{border:1px solid #5b7d80;background:#25434b;color:#f6faf8;border-radius:8px;min-height:33px;padding:5px 9px;font-weight:700;white-space:nowrap;touch-action:manipulation}.wind-card .wind-refresh:disabled{opacity:.55}
+    .wind-current{margin:8px 0 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wind-current .wind-metric{background:#1b3d46;border-radius:9px;padding:7px 8px;min-width:0}.wind-current b{display:block;color:#f2f8f6;font-size:15px}.wind-current span{color:#afc7c9;font-size:10px}.wind-card-status{font-size:10px;color:#b9c9cd;overflow-wrap:anywhere;margin-top:8px}.wind-key{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:10px;color:#d1dfdb}.wind-key span{display:inline-flex;align-items:center;gap:5px}.wind-key i{width:7px;height:7px;border-radius:50%;display:inline-block}
+    .wind-map-pin{background:transparent!important;border:0!important}.wind-marker{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;min-width:91px;max-width:96px;text-align:center;padding:5px 7px;border:1px solid #ffffffc9;border-radius:11px;box-shadow:0 6px 15px #0009;background:#12313cf0;color:#f7fbf9;font-size:10px;line-height:1.1;white-space:nowrap}.wind-marker .wind-line{display:flex;align-items:center;justify-content:center;gap:5px}.wind-marker .wind-arrow{display:inline-block;font-size:16px;line-height:1}.wind-marker .wind-speed{font-size:11px;font-weight:850}.wind-marker .wind-type{font-size:10px;font-weight:750}.wind-marker.wind-head{border-color:#f59e76}.wind-marker.wind-head .wind-type{color:#ffc19e}.wind-marker.wind-tail{border-color:#9cddab}.wind-marker.wind-tail .wind-type{color:#aff0a5}.wind-marker.wind-side{border-color:#7bc5d4}.wind-marker.wind-side .wind-type{color:#a6e2eb}.wind-marker.wind-gps{border-color:#e3f39b;background:#223c3bf0}
+    .wind-live-box{border-color:#446c74}.wind-live-summary{font-size:12px;line-height:1.55;color:#d8e9e9;background:#0e2830;padding:10px;border-radius:9px;margin:10px 0}.wind-live-actions{display:flex;gap:8px;flex-wrap:wrap}.wind-live-actions button{flex:1;min-width:130px}
+    .wind-card .wind-attribution{font-size:10px;color:#afc2c7;margin-top:7px}.wind-card .wind-attribution a{text-decoration:underline}
+    /* Umweg-Ausblenden darf die Wetterkarte nicht blockieren. */
+    #mapArea.wind-active .detour-hide-map{top:auto;bottom:73px;right:17px}
+    @media(max-width:710px){#mapArea:not(.wind-active) .detour-hide-map{top:235px;right:10px;left:auto}.wind-toggle-map{top:185px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.wind-card{top:235px;right:10px;width:min(290px,calc(100% - 20px));padding:10px 11px}.wind-card .wind-card-status{font-size:10px}#mapArea.wind-active .detour-hide-map{top:auto;bottom:55px;right:10px;left:auto}}
+    @media(max-width:370px){.wind-card{width:calc(100% - 20px)}.wind-toggle-map{top:185px}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -226,7 +240,7 @@
     <div class="sidebar-top">
       <div class="section-kicker">Dein Urlaubs-Cockpit</div>
       <div class="intro-title">Die Welt ist deine Strecke.</div>
-      <p class="intro-copy">Garmin-Routen vergleichen, Höhenprofile erkunden und Stopps nach Streckenkilometer ordnen.</p>
+      <p class="intro-copy">Garmin-Routen vergleichen, Steigungen, Live-Wind und Stopps entlang der Strecke erkunden.</p>
       <div class="metrics">
         <div class="metric"><strong id="statRoutes">0</strong><span>Routen</span></div>
         <div class="metric"><strong id="statKm">0</strong><span>Gesamt-km</span></div>
@@ -286,6 +300,12 @@
         <div class="live-current-map" id="livePosition">GPS ist ausgeschaltet. Standortfreigabe erfolgt erst nach Tippen auf „GPS starten“.</div>
         <p class="live-status" id="liveStatus" role="status">Keine Standortabfrage aktiv.</p>
       </div>
+      <div class="live-box wind-live-box">
+        <h3>🌬 Wetter & Gegenwind</h3>
+        <p class="file-help">Aktuelle Modellwerte für deinen GPS-Standort und bis zu elf Punkte entlang der gewählten Garmin-Route. Die farbigen Symbole auf der Karte zeigen Gegen-, Rücken- oder Seitenwind. Aktualisierung ungefähr alle 10 Minuten bei geöffneter App. Beim Einschalten werden die benötigten Koordinaten an Open-Meteo übermittelt.</p>
+        <div class="wind-live-actions"><button class="btn primary" id="liveWeatherToggle" type="button">🌬 Wetter einschalten</button><button class="btn" id="liveWeatherRefresh" type="button" disabled>⟳ Jetzt aktualisieren</button></div>
+        <p id="liveWeatherSummary" class="wind-live-summary" role="status">Wetter ist ausgeschaltet. Erst durch Einschalten werden Wetterdaten abgerufen.</p>
+      </div>
       <div class="live-box">
         <h3>🛒 Versorgung in meiner Nähe</h3>
         <div class="live-grid">
@@ -339,13 +359,21 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.6</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.7</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
     <div class="map-search"><div class="search-box"><span>⌕</span><input id="locationSearch" aria-label="Ort weltweit suchen" placeholder="Ort oder Region suchen…" autocomplete="off"><button id="searchLocation" title="Suchen" aria-label="Ort suchen">↵</button></div><button id="mapAdd" class="map-btn" type="button">＋ Ort markieren</button></div>
     <div class="search-results-toolbar" id="searchResultsToolbar" hidden><span id="searchResultsCount">Suchergebnisse</span><button id="clearSearchOnMap" type="button" title="Suchergebnisse von der Karte entfernen">✕ Treffer ausblenden</button></div>
     <label class="map-style-switch" for="mapStyle">🗺️ Karte: <select id="mapStyle" aria-label="Kartenstil wählen"><option value="liberty">Straßenkarte</option><option value="positron">Hell / schlicht</option><option value="topo">Topografie</option></select></label>
+    <button class="wind-toggle-map" id="weatherToggle" type="button" aria-pressed="false" title="Aktuellen Wind und Wetter entlang der ausgewählten Route anzeigen">🌬 Wetter & Wind: Aus</button>
+    <div class="wind-card" id="weatherCard" hidden aria-live="off">
+      <div class="wind-card-top"><strong>🌬 Wind entlang der Strecke</strong><button class="wind-refresh" id="weatherRefresh" type="button" title="Wetterdaten jetzt aktualisieren">⟳ Aktualisieren</button></div>
+      <div class="wind-current" id="weatherCurrent"><div class="wind-metric"><b>–</b><span>Wind aktuell</span></div><div class="wind-metric"><b>–</b><span>Temperatur</span></div></div>
+      <div class="wind-key"><span><i style="background:#f59e76"></i>Gegenwind</span><span><i style="background:#9cddab"></i>Rückenwind</span><span><i style="background:#7bc5d4"></i>Seitenwind</span></div>
+      <div class="wind-card-status" id="weatherStatus" role="status">Wetter wird geladen …</div>
+      <div class="wind-attribution">Wettermodell: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Schätzung, keine Windmessung.</div>
+    </div>
     <button class="detour-hide-map" id="hideDetourOnMap" type="button" title="Türkisfarbene Umwegstrecke ausblenden – die Berechnung bleibt gespeichert" hidden>✕ Umweg ausblenden</button>
     <div class="map-bottom"><div class="map-hint" id="mapHint"><b>Tipp:</b> GPX-, TCX- oder FIT-Dateien importieren · Karte per Maus oder Finger bewegen</div></div>
     <section class="elevation-window" id="elevationWindow" hidden aria-label="Interaktives Höhenprofil">
@@ -402,6 +430,9 @@
   let map, baseLayer=null, currentStyle=null, db=null, persistFallback=false, editPoint=null, isAddMode=false, tempPois=new Map(), poiSearchSerial=0, poiSearchAbort=null, poiSearchRunning=false, toastTimeout=null, ioQueue=Promise.resolve();
   let detourBusy=false,detourLine=null,detourDisplayKey=null,lastDetourRequestAt=0;
   const detourResults=new Map();
+  // Wetterdaten werden nur flüchtig geladen; keine Speicherung oder Cloud-Synchronisierung.
+  let weatherEnabled=false,weatherLayer=null,weatherRequestId=0,weatherAbort=null,weatherBusy=false,weatherTimer=null;
+  let weatherLastUpdated=0,weatherLastAttempt=0,weatherRouteId=null,weatherLastGps=null,weatherSamples=[];
   // GPS wird bewusst nie exportiert, gespeichert oder an Supabase übertragen.
   let gpsWatchId=null,gpsFix=null,gpsMarker=null,gpsAccuracyCircle=null;
   let nearbyLayer=null;let nearbyResults=[],nearbySearchId=0,nearbyAbort=null,nearbyBusy=false;
@@ -536,6 +567,179 @@
     }
     return best;
   }
+
+  // Open-Meteo: aktuelle MODELL-Wetterwerte (keine Messung am Rad). Windrichtung
+  // ist meteorologisch die Richtung, AUS DER der Wind kommt.
+  const WEATHER_REFRESH_MS=10*60*1000;
+  const W_DEG=Math.PI/180;
+  const weatherFormat=n=>Number.isFinite(n)?Math.round(n).toLocaleString('de-AT'):'–';
+  function windBearing(latA,lonA,latB,lonB){
+    const a=latA*W_DEG,b=latB*W_DEG,dl=((lonB-lonA+540)%360-180)*W_DEG;
+    const y=Math.sin(dl)*Math.cos(b),x=Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(dl);
+    return (Math.atan2(y,x)/W_DEG+360)%360;
+  }
+  function weatherWindComponent(speed,fromDeg,bearing){
+    if(!Number.isFinite(bearing)||!Number.isFinite(speed)||!Number.isFinite(fromDeg))return null;
+    // Positiv: von vorne; negativ: von hinten. Seitenwind separat.
+    const angle=(fromDeg-bearing)*W_DEG;
+    return {head:speed*Math.cos(angle),cross:Math.abs(speed*Math.sin(angle))};
+  }
+  function weatherWindClass(component){return !component||Math.abs(component.head)<Math.max(3,component.cross*.65)?'side':component.head>0?'head':'tail';}
+  function weatherCompass(deg){return ['N','NO','O','SO','S','SW','W','NW'][Math.round((deg%360)/45)%8];}
+  function weatherWindTitle(s){
+    if(!s?.current)return 'Keine aktuellen Wetterwerte';
+    const c=s.current,component=weatherWindComponent(c.wind_speed_10m,c.wind_direction_10m,s.bearing);
+    const type=weatherWindClass(component);
+    return !component?'Wind '+weatherFormat(c.wind_speed_10m)+' km/h aus '+weatherCompass(c.wind_direction_10m):
+      (type==='head'?'Gegenwind ':type==='tail'?'Rückenwind ':'Seitenwind ')+weatherFormat(type==='side'?component.cross:Math.abs(component.head))+' km/h';
+  }
+  function weatherRouteBearingAt(route,km){
+    const edges=indexedRoute(route)?.edges||[];
+    if(!edges.length)return null;
+    const edge=edges.find(e=>e.km+e.lengthKm>=km)||edges[edges.length-1];
+    return windBearing(edge.a[0],edge.a[1],edge.b[0],edge.b[1]);
+  }
+  function weatherRouteSamples(route){
+    if(!route)return [];
+    const index=indexedRoute(route),edges=index?.edges||[],total=index?.totalKm||0;
+    if(!edges.length||total<=0)return [];
+    const current=gpsFix?nearestRoutePoint(gpsFix,route):null;
+    const ahead=!!current&&current.offsetM<=2000;
+    const fromKm=ahead?Math.max(0,current.km):0,toKm=ahead?Math.min(total,fromKm+100):total;
+    const range=Math.max(0,toKm-fromKm),steps=Math.min(10,Math.max(2,Math.ceil(range/20)));
+    const positions=[];let edgeIndex=0;
+    for(let i=0;i<=steps;i++){
+      const target=fromKm+range*i/steps;
+      while(edgeIndex<edges.length-1 && edges[edgeIndex].km+edges[edgeIndex].lengthKm<target)edgeIndex++;
+      const e=edges[edgeIndex];if(!e)continue;
+      const t=Math.max(0,Math.min(1,(target-e.km)/e.lengthKm));
+      const lon=e.a[1]+wrapLonDelta(e.b[1]-e.a[1])*t;
+      positions.push({kind:'route',km:target,lat:e.a[0]+(e.b[0]-e.a[0])*t,lon:((lon+540)%360+360)%360-180,bearing:windBearing(e.a[0],e.a[1],e.b[0],e.b[1])});
+    }
+    return positions;
+  }
+  function resetWeatherLayer(){
+    if(weatherLayer){weatherLayer.clearLayers();}
+  }
+  function updateWeatherUI(){
+    $('mapArea').classList.toggle('wind-active',weatherEnabled);
+    $('weatherToggle').setAttribute('aria-pressed',String(weatherEnabled));
+    $('weatherToggle').textContent=weatherEnabled?'🌬 Wetter & Wind: An':'🌬 Wetter & Wind: Aus';
+    $('weatherCard').hidden=!weatherEnabled;
+    $('liveWeatherToggle').textContent=weatherEnabled?'✕ Wetter ausschalten':'🌬 Wetter einschalten';
+    $('liveWeatherRefresh').disabled=!weatherEnabled||weatherBusy;
+    $('weatherRefresh').disabled=weatherBusy;
+    if(!weatherEnabled){$('liveWeatherSummary').textContent='Wetter ausgeschaltet. Es werden keine Wetteranfragen gesendet.';return;}
+    const info=$('weatherStatus').textContent;
+    $('liveWeatherSummary').textContent=info;
+  }
+  function weatherDisplaySample(s){
+    if(!s?.current)return;
+    const c=s.current,component=weatherWindComponent(c.wind_speed_10m,c.wind_direction_10m,s.bearing);
+    const cls=weatherWindClass(component);
+    const label=cls==='head'?'Gegenwind':cls==='tail'?'Rückenwind':'Seitenwind';
+    return {c,component,cls,label,
+      text:component?label+' '+weatherFormat(cls==='side'?component.cross:Math.abs(component.head))+' km/h':'Wind '+weatherFormat(c.wind_speed_10m)+' km/h'};
+  }
+  function weatherRenderResults(){
+    resetWeatherLayer();
+    if(!weatherEnabled)return;
+    if(!weatherLayer && typeof L.layerGroup==='function')weatherLayer=L.layerGroup().addTo(map);
+    if(!weatherLayer)return;
+    for(const s of weatherSamples){
+      if(s.kind!=='route'||!s.current)continue;
+      const w=weatherDisplaySample(s);if(!w)continue;
+      const dir=Number(s.current.wind_direction_10m), speed=Number(s.current.wind_speed_10m);
+      if(!Number.isFinite(dir)||!Number.isFinite(speed))continue;
+      const arrow=(dir+180)%360; // Pfeil zeigt, WOHIN der Wind weht.
+      const html='<div class="wind-marker wind-'+w.cls+'"><div class="wind-line"><span class="wind-arrow" style="transform:rotate('+arrow.toFixed(1)+'deg)">↑</span><span class="wind-speed">'+weatherFormat(speed)+' km/h</span></div><span class="wind-type">'+w.text+'</span></div>';
+      const marker=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'wind-map-pin',html,iconSize:[98,52],iconAnchor:[49,26]}),zIndexOffset:600,keyboard:true});
+      const title='<strong>🌬 Aktueller Wind bei km '+s.km.toLocaleString('de-AT',{maximumFractionDigits:1})+'</strong><br>'+w.text+'<br>Wind aus '+weatherCompass(dir)+' ('+weatherFormat(dir)+'°), '+weatherFormat(speed)+' km/h'+
+        '<br>Böen: '+weatherFormat(s.current.wind_gusts_10m)+' km/h · Temperatur: '+weatherFormat(s.current.temperature_2m)+' °C'+
+        '<br>Niederschlag: '+(Number.isFinite(s.current.precipitation)?s.current.precipitation.toLocaleString('de-AT',{maximumFractionDigits:1}):'–')+' mm'+
+        '<br><small>Aktuelle Modellprognose · Open-Meteo</small>';
+      marker.bindPopup(title);marker.addTo(weatherLayer);
+    }
+  }
+  function weatherUpdateSummary(){
+    const current=weatherSamples.find(s=>s.kind==='gps'&&s.current)||weatherSamples.find(s=>s.kind==='route'&&s.current);
+    if(!current){$('weatherCurrent').innerHTML='<div class="wind-metric"><b>–</b><span>Wind aktuell</span></div><div class="wind-metric"><b>–</b><span>Temperatur</span></div>';return;}
+    const c=current.current;const wind=weatherDisplaySample(current);
+    const where=current.kind==='gps'?'Dein GPS-Standort':'Route bei km '+(current.km??0).toLocaleString('de-AT',{maximumFractionDigits:1});
+    $('weatherCurrent').innerHTML='<div class="wind-metric"><b>'+weatherFormat(c.wind_speed_10m)+' km/h</b><span>Wind aus '+weatherCompass(c.wind_direction_10m)+' · '+where+'</span></div><div class="wind-metric"><b>'+weatherFormat(c.temperature_2m)+' °C</b><span>'+ (wind?.text||'Jetzt am GPS-Standort')+' · Böen '+weatherFormat(c.wind_gusts_10m)+' km/h</span></div>';
+  }
+  async function weatherFetch({force=false}={}){
+    if(!weatherEnabled)return;
+    if(weatherBusy&&!force)return;
+    if(weatherBusy&&weatherAbort)weatherAbort.abort();
+    const id=++weatherRequestId,route=activeStopRoute();
+    const points=[];
+    if(gpsFix){
+      const near=route?nearestRoutePoint(gpsFix,route):null;
+      points.push({kind:'gps',lat:gpsFix.lat,lon:gpsFix.lon,km:near?.km??null,
+        bearing:near&&near.offsetM<=2000?weatherRouteBearingAt(route,near.km):null});
+    }
+    points.push(...weatherRouteSamples(route));
+    if(!points.length){$('weatherStatus').textContent='Bitte zuerst eine Garmin-Route laden oder unter „Unterwegs“ GPS starten.';weatherSamples=[];weatherUpdateSummary();updateWeatherUI();return;}
+    const controller=new AbortController();weatherAbort=controller;weatherBusy=true;weatherLastAttempt=Date.now();
+    $('weatherStatus').textContent='Aktuelle Wind- und Wetterdaten werden geladen…';updateWeatherUI();
+    const timeout=setTimeout(()=>controller.abort(),22000);
+    try{
+      const params=new URLSearchParams({latitude:points.map(p=>p.lat.toFixed(5)).join(','),longitude:points.map(p=>p.lon.toFixed(5)).join(','),
+        current:'temperature_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code',wind_speed_unit:'kmh',timezone:'GMT'});
+      const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString(),{signal:controller.signal,headers:{'Accept':'application/json'},cache:'no-store'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const raw=await response.json();if(id!==weatherRequestId||!weatherEnabled)return;
+      const payload=Array.isArray(raw)?raw:[raw];
+      if(payload.length!==points.length)throw Error('Antwort hat unerwartete Standortanzahl ('+payload.length+').');
+      const samples=points.map((p,i)=>({...p,current:payload[i]?.current||null}));
+      if(!samples.some(s=>Number.isFinite(s.current?.wind_speed_10m)))throw Error('Keine gültigen Windwerte erhalten.');
+      weatherSamples=samples;weatherLastUpdated=Date.now();weatherRouteId=route?.id||null;
+      weatherLastGps=gpsFix?{lat:gpsFix.lat,lon:gpsFix.lon}:null;
+      weatherRenderResults();weatherUpdateSummary();
+      const locText=route?'für '+route.name+(gpsFix&&nearestRoutePoint(gpsFix,route)?.offsetM<=2000?' (nächste 100 km)':''):'am GPS-Standort';
+      const msg='Aktualisiert '+new Date(weatherLastUpdated).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})+' · '+locText+' · '+samples.length+' Orte · Wind aus Wettermodell, nicht live gemessen.';
+      $('weatherStatus').textContent=msg;
+    }catch(error){
+      if(id!==weatherRequestId||!weatherEnabled)return;
+      const reason=error?.name==='AbortError'?'Zeitüberschreitung beim Wetterdienst':(error?.message||'Wetterdienst nicht erreichbar');
+      $('weatherStatus').textContent='Wetter derzeit nicht verfügbar: '+reason+(weatherSamples.length?' · Letzte bekannte Werte bleiben sichtbar.':'');
+      if(force)toast('Wetterabruf fehlgeschlagen: '+reason,true);
+    }finally{
+      clearTimeout(timeout);
+      if(id===weatherRequestId){weatherBusy=false;weatherAbort=null;updateWeatherUI();}
+    }
+  }
+  function weatherToggle(){
+    if(weatherEnabled){
+      weatherEnabled=false;weatherRequestId++;weatherAbort?.abort();weatherAbort=null;weatherBusy=false;
+      clearInterval(weatherTimer);weatherTimer=null;weatherSamples=[];weatherRouteId=null;weatherLastUpdated=0;weatherLastAttempt=0;
+      resetWeatherLayer();$('weatherStatus').textContent='Wetter ausgeschaltet.';weatherUpdateSummary();updateWeatherUI();
+    }else{
+      weatherEnabled=true;updateWeatherUI();weatherFetch({force:true});
+      clearInterval(weatherTimer);weatherTimer=setInterval(()=>{
+        if(!document.hidden&&weatherEnabled&&Date.now()-Math.max(weatherLastAttempt,weatherLastUpdated)>=WEATHER_REFRESH_MS)weatherFetch();
+      },60*1000);
+    }
+  }
+  function weatherOnRouteChanged(){
+    if(!weatherEnabled)return;
+    // Neue Route nicht mit dem Wetter der vorherigen Tour beschriften.
+    weatherLastUpdated=0;weatherSamples=[];weatherRouteId=null;resetWeatherLayer();weatherUpdateSummary();
+    weatherFetch({force:true});
+  }
+  function installWeatherControls(){
+    $('weatherToggle').addEventListener('click',weatherToggle);
+    $('liveWeatherToggle').addEventListener('click',weatherToggle);
+    $('weatherRefresh').addEventListener('click',()=>weatherFetch({force:true}));
+    $('liveWeatherRefresh').addEventListener('click',()=>weatherFetch({force:true}));
+    document.addEventListener('visibilitychange',()=>{
+      if(weatherEnabled&&!document.hidden&&Date.now()-Math.max(weatherLastAttempt,weatherLastUpdated)>=WEATHER_REFRESH_MS)weatherFetch();
+    });
+    window.addEventListener('pagehide',()=>{weatherRequestId++;weatherAbort?.abort();clearInterval(weatherTimer);});
+    updateWeatherUI();
+  }
+
   function stopCategoryByDistance(hit){return !hit?'none':hit.offsetM<=150?'onroute':hit.offsetM<=1000?'near':'far';}
   function stopDistanceText(m){return m.offsetM<1000?Math.round(m.offsetM)+' m':(m.offsetM/1000).toLocaleString('de-AT',{maximumFractionDigits:1})+' km';}
   function stopKmLabel(hit){
@@ -970,7 +1174,7 @@
     const eye=item?.querySelector('[data-action="visible"]');
     if(eye)eye.textContent=route.visible===false?'◌':'◉';
   }
-  function highlightRoute(id){const changed=state.selectedRoute!==id;state.selectedRoute=id;if(changed)clearDetourLine();for(const [rid,group] of routeLayers){for(const poly of group.getLayers())if(poly._veloRouteBase)poly.setStyle({weight:rid===id?6:4,opacity:rid===id?1:.72});if(rid===id)group.bringToFront?.();}if(changed)refreshRouteGradeDisplay();document.querySelectorAll('.route-card').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));if(changed){clearStopLink();renderPlaces();scheduleSave();}}
+  function highlightRoute(id){const changed=state.selectedRoute!==id;state.selectedRoute=id;if(changed)clearDetourLine();for(const [rid,group] of routeLayers){for(const poly of group.getLayers())if(poly._veloRouteBase)poly.setStyle({weight:rid===id?6:4,opacity:rid===id?1:.72});if(rid===id)group.bringToFront?.();}if(changed)refreshRouteGradeDisplay();document.querySelectorAll('.route-card').forEach(el=>el.classList.toggle('selected',el.dataset.id===id));if(changed){clearStopLink();renderPlaces();scheduleSave();weatherOnRouteChanged();}}
 
   let elevationGradeColors=false, selectedClimbIndex=-1;
   const elevationProfileCache=new WeakMap();
@@ -1389,7 +1593,7 @@
       el.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.action;if(!action)return;if(action==='focus'){if(r.visible===false){r.visible=true;drawRoutes();}focusRoute(r);}else if(action==='profile'){showElevation(r.id);}else if(action==='stops'){showStopProfile(r.id);}else if(action==='rename'){const s=prompt('Neuer Name für die Route:',r.name);if(s?.trim()){r.name=s.trim().slice(0,150);refresh();}}else if(action==='delete'){if(confirm('Route „'+r.name+'“ entfernen?')){clearStopLink();clearDetourLine();for(const key of detourResults.keys())if(key.split('|')[0]===r.id)detourResults.delete(key);state.routes=state.routes.filter(x=>x.id!==r.id);if(state.selectedRoute===r.id)state.selectedRoute=state.routes[0]?.id||null;refresh();}}else if(action==='visible'){r.visible=r.visible===false;drawRoutes();renderRouteList();scheduleSave();}});list.append(el)});
     $('routeCount').textContent=state.routes.length+' geladen';$('statRoutes').textContent=state.routes.length;$('statKm').textContent=kmFmt(state.routes.reduce((sum,r)=>sum+num(r.metrics.dist),0));
   }
-  function refresh(){drawRoutes();renderRouteList();renderPlaces();if(elevationRouteId){if(!state.routes.some(r=>r.id===elevationRouteId))closeElevation();else showElevation(elevationRouteId,{fit:false});}if(!$('stopProfileWindow').hidden){if(!state.routes.some(r=>r.id===stopProfileRouteId))closeStopProfile();else renderStopProfile();}scheduleSave();}
+  function refresh(){drawRoutes();renderRouteList();renderPlaces();if(weatherEnabled)weatherOnRouteChanged();if(elevationRouteId){if(!state.routes.some(r=>r.id===elevationRouteId))closeElevation();else showElevation(elevationRouteId,{fit:false});}if(!$('stopProfileWindow').hidden){if(!state.routes.some(r=>r.id===stopProfileRouteId))closeStopProfile();else renderStopProfile();}scheduleSave();}
   function getDescendant(parent,name){return Array.from(parent.getElementsByTagNameNS('*',name));}
   function getDirectText(node,name){const child=Array.from(node.children||[]).find(x=>x.localName===name);return child?.textContent?.trim()||'';}
   function safeP(lat,lon,ele){if(lat===null||lat===undefined||lat===''||lon===null||lon===undefined||lon==='')return null;lat=Number(lat);lon=Number(lon);const e=ele==null||ele===''?null:Number(ele);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;return [lat,lon,Number.isFinite(e)?e:null];}
@@ -1470,6 +1674,7 @@
     $('livePosition').textContent='📍 '+gpsFix.lat.toFixed(5)+'°, '+gpsFix.lon.toFixed(5)+'° · Genauigkeit ca. ±'+Math.round(gpsFix.accuracy)+' m'+routeLabel;
     $('liveStatus').textContent='Letzte Position: '+new Date(pos.timestamp).toLocaleTimeString('de-AT')+' · Standort aktiv';
     $('liveFocus').disabled=false;$('liveSearch').disabled=false;
+    if(weatherEnabled&&!weatherBusy&&(!weatherLastGps||distance([gpsFix.lat,gpsFix.lon],[weatherLastGps.lat,weatherLastGps.lon])>=3)&&(!weatherLastGps||Date.now()-weatherLastUpdated>5*60*1000))weatherFetch({force:true});
   }
   function startGps(){
     if(gpsWatchId!==null)return;
@@ -1492,6 +1697,7 @@
     $('livePosition').textContent='GPS ausgeschaltet. Deine letzte Position wird nicht gespeichert.';
     $('liveStatus').textContent='Standorttracking beendet.';
     clearNearbyResults({silent:true});
+    if(weatherEnabled)weatherOnRouteChanged();
   }
   function clearNearbyResults({silent=false}={}){
     nearbySearchId++;if(nearbyAbort){nearbyAbort.abort();nearbyAbort=null;}
@@ -1761,6 +1967,7 @@
     installElevationControls();
     installStopProfileControls();
     initGpsControls();
+    installWeatherControls();
     initCloudControls();
     $('markerForm').addEventListener('submit',e=>{e.preventDefault();const name=$('markerName').value.trim();if(!name){$('markerName').reportValidity();return;}const p={id:editPoint.id||uid(),name,category:$('markerCategory').value,notes:$('markerNotes').value.trim(),lat:editPoint.lat,lon:editPoint.lon,osmId:editPoint.osmId||state.places.find(x=>x.id===editPoint.id)?.osmId||null};const idx=state.places.findIndex(x=>x.id===p.id);if(idx>=0)state.places[idx]=p;else state.places.push(p);if(editPoint.osmId&&tempPois.has(editPoint.osmId)){const found=tempPois.get(editPoint.osmId);discovered.removeLayer(found.marker);tempPois.delete(editPoint.osmId);updatePoiResultsUI();renderCorridorResultsList();}$('markerDialog').close();refresh();if(nearbyResults.length)renderNearbyResults();const m=placeLayers.get(p.id);if(m)m.openPopup();toast('Stopp gespeichert: '+p.name);});$('cancelMarker').addEventListener('click',()=>$('markerDialog').close());
     $('stopRouteSelect').addEventListener('change',e=>{if(!e.target.value)return;highlightRoute(e.target.value);renderRouteList();if(!$('stopProfileWindow').hidden)showStopProfile(e.target.value,{fit:false});});
