@@ -126,7 +126,7 @@
     .route-found-row button.ghost{background:#193840;border-color:#41616c}
 
 
-    /* V1.12.0 – Navigationsroute von der aktuellen GPS-Position zur Versorgung. */
+    /* V1.12.1 – Navigationsroute von der aktuellen GPS-Position zur Versorgung. */
     .live-route-map{position:absolute;z-index:970;bottom:23px;left:18px;width:min(365px,calc(100% - 36px));max-height:min(350px,60vh);overflow-y:auto;background:#112831f5;border:1px solid #679697;border-radius:16px;box-shadow:0 15px 50px #000b;padding:12px 14px;color:#eef6f4;backdrop-filter:blur(8px)}
     .live-route-map[hidden]{display:none!important}.live-route-map-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.live-route-map-title strong{font-size:13px;overflow-wrap:anywhere;line-height:1.45}.live-route-map .live-route-close{flex:none;background:#294850;border:1px solid #4d727c;color:#fff;border-radius:8px;min-height:36px;min-width:36px;font-size:19px;cursor:pointer}
     .live-route-stats{display:flex;gap:8px;margin:9px 0}.live-route-stats span{font-size:12px;background:#1a3b44;border-radius:8px;padding:8px 10px;font-weight:750}.live-route-note{font-size:10px;line-height:1.5;color:#bacfd2;margin:8px 0}
@@ -370,6 +370,17 @@
     .planner-quickbar[hidden]{display:none!important}.planner-quickbar button{white-space:nowrap;min-height:36px;padding:7px 9px}
     @media(max-width:780px){.planner-quickbar{bottom:171px;gap:4px;padding:5px;max-width:calc(100% - 12px);width:max-content}.planner-quickbar button{font-size:10px;min-height:39px;padding:7px 8px}.planner-preview-box{padding:9px}.planner-poi-items{max-height:180px}}
     @media(max-width:385px){.planner-quickbar{bottom:186px}.planner-quickbar button{font-size:9.5px;padding:7px 6px}}
+    /* V1.12.1: Routenentwurf-Höhenprofil mit eigenem Canvas, ohne gespeicherte Route. */
+    .planner-preview-tools{display:flex;justify-content:flex-end;margin:7px 0}
+    .planner-preview-tools .btn{min-height:36px;font-size:11px}
+    .planner-profile-window{z-index:1015;right:14px;left:auto;bottom:15px;width:min(760px,calc(100% - 28px));height:365px;min-height:290px}
+    .planner-profile-window[hidden]{display:none!important}
+    .planner-profile-window .elevation-chart-shell{margin-top:10px;min-height:125px}
+    .planner-profile-climbs{display:flex;gap:7px;overflow-x:auto;min-height:53px;max-height:75px;padding:8px 13px}
+    .planner-profile-climbs button{flex:none;padding:7px 10px;border:1px solid #4a6570;border-radius:10px;background:#1a3b45;color:#edf9ef;font-size:11px;text-align:left;white-space:nowrap}
+    .planner-profile-climbs button:hover{border-color:#b9e890}
+    .planner-profile-window canvas{width:100%;height:100%;display:block;touch-action:pan-x}
+    @media(max-width:710px){.planner-profile-window{bottom:8px;right:7px;width:calc(100% - 14px);height:min(430px,68%);max-height:calc(100% - 16px);min-height:290px}.planner-profile-window .elevation-current{font-size:10px}.planner-profile-climbs{min-height:45px;padding:6px 9px}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -428,6 +439,7 @@
             <button type="button" data-planner-mode="road" aria-pressed="false">↗ Straßenart</button>
             <button type="button" data-planner-mode="climb" aria-pressed="false">⛰ Anstiege</button>
           </div>
+          <div class="planner-preview-tools"><button type="button" class="btn" id="plannerOpenProfile">⛰ Höhenprofil als Fenster öffnen</button></div>
           <div class="planner-preview-status" id="plannerPreviewStatus">Nach der Berechnung werden Belag, Straßenart und Anstiege geladen. Mit den drei Schaltern wechselst du die Kartenfarben.</div>
           <div class="planner-preview-stats" id="plannerPreviewStats"></div>
           <section class="planner-poi-panel" aria-label="Versorgungsstellen beim Planen">
@@ -435,6 +447,7 @@
             <div class="planner-poi-controls">
               <select id="plannerPoiCategory" aria-label="Versorgungsart"><option value="essentials">Wasser, Einkauf, Tankstellen</option><option value="all">Alle Versorgungsarten</option><option value="water">Nur Trinkwasser</option><option value="shop">Nur Supermärkte</option><option value="fuel">Nur Tankstellen</option><option value="cafe">Nur Cafés</option><option value="bike">Nur Radservice</option></select>
               <select id="plannerPoiRadius" aria-label="Umkreis"><option value="300">300 m</option><option value="600" selected>600 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select>
+              <select id="plannerPoiScope" aria-label="Suchbereich"><option value="near" selected>Erste 30 km · schnell</option><option value="all">Gesamte Route · langsamer</option></select>
               <button type="button" id="plannerSearchPoi">⌕ Versorgung suchen</button>
             </div>
             <p class="planner-preview-status" id="plannerPoiStatus">Berechne eine Route, um gespeicherte Stopps zu sehen und neue Versorgung zu suchen.</p>
@@ -554,12 +567,12 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.12.0</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.12.1</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
     <div class="map-search"><div class="search-box"><span>⌕</span><input id="locationSearch" aria-label="Ort weltweit suchen" placeholder="Ort oder Region suchen…" autocomplete="off"><button id="searchLocation" title="Suchen" aria-label="Ort suchen">↵</button></div><button id="mapAdd" class="map-btn" type="button">＋ Ort markieren</button></div>
-    <div class="planner-quickbar" id="plannerQuickBar" hidden aria-label="Kartenansicht des Routenentwurfs"><button type="button" data-planner-mode="surface" aria-pressed="false">🛣 Belag</button><button type="button" data-planner-mode="road" aria-pressed="false">↗ Straße</button><button type="button" data-planner-mode="climb" aria-pressed="false">⛰ Anstiege</button><button type="button" id="plannerQuickPoi">💧 Versorgung</button></div>
+    <div class="planner-quickbar" id="plannerQuickBar" hidden aria-label="Kartenansicht des Routenentwurfs"><button type="button" data-planner-mode="surface" aria-pressed="false">🛣 Belag</button><button type="button" data-planner-mode="road" aria-pressed="false">↗ Straße</button><button type="button" data-planner-mode="climb" aria-pressed="false">⛰ Anstiege</button><button type="button" id="plannerQuickProfile">⛰ Profil</button><button type="button" id="plannerQuickPoi">💧 Versorgung</button></div>
     <div class="planner-map-bar" id="plannerMapBar" hidden aria-label="Routenplanung auf der Karte"><span id="plannerMapHint" class="planner-map-hint">Karte berühren: Start festlegen</span><button type="button" id="plannerMapUndo">↶ Zurück</button><button class="planner-apply" type="button" id="plannerMapCalc">↗ Berechnen</button><button type="button" id="plannerMapList">☷ Punkte</button><button type="button" id="plannerMapFinish">✕ Schließen</button></div>
     <div class="search-results-toolbar" id="searchResultsToolbar" hidden><span id="searchResultsCount">Suchergebnisse</span><button id="clearSearchOnMap" type="button" title="Suchergebnisse von der Karte entfernen">✕ Treffer ausblenden</button></div>
     <label class="map-style-switch" for="mapStyle">🗺️ Karte: <select id="mapStyle" aria-label="Kartenstil wählen"><option value="liberty">Straßenkarte</option><option value="positron">Hell / schlicht</option><option value="topo">Topografie</option></select></label>
@@ -612,6 +625,16 @@
       <div class="stop-profile-list" id="stopProfileList"></div>
       <div class="elevation-foot stop-profile-foot"><span>Stopp anklicken: Karte springt zum Ort · die nächste Stelle auf der Route wird markiert</span><button type="button" id="stopProfileFocusRoute">⌖ Gesamte Route</button></div>
     </section>
+    <section class="elevation-window planner-profile-window" id="plannerProfileWindow" hidden aria-label="Höhenprofil des Routenentwurfs">
+      <div class="elevation-head" id="plannerProfileHandle">
+        <div class="elevation-heading"><span class="elevation-heading-icon">⛰</span><div><h2>Höhenprofil · Routenentwurf</h2><p id="plannerProfileSub">Routenhöhen werden ermittelt …</p></div></div>
+        <div class="elevation-head-actions"><button type="button" class="elevation-close" id="plannerProfileClose" aria-label="Höhenprofil schließen">×</button></div>
+      </div>
+      <div class="elevation-summary planner-profile-summary"><div class="elevation-stat"><b id="plannerProfileKm">–</b><span>km</span></div><div class="elevation-stat"><b id="plannerProfileUp">–</b><span>Hm ↑</span></div><div class="elevation-stat"><b id="plannerProfileClimbs">–</b><span>Anstiege</span></div><div class="elevation-current" id="plannerProfileHoverInfo">Mit dem Finger oder der Maus über die Kurve fahren</div></div>
+      <div class="elevation-chart-shell"><canvas id="plannerProfileCanvas" aria-label="Höhenprofil des neuen Routenentwurfs"></canvas><div class="elevation-no-data" id="plannerProfileNoData" hidden></div></div>
+      <div class="planner-profile-climbs" id="plannerProfileClimbList"></div>
+      <div class="elevation-foot"><span>Kurve berühren: Position auf der Karte markieren</span><button type="button" id="plannerProfileFit">⌖ Gesamte Route</button></div>
+    </section>
     <div class="drop-overlay" id="dropOverlay">↓<div>Garmin-Routen hier ablegen</div></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
@@ -640,6 +663,7 @@
   let plannerActive=false,plannerPoints=[],plannerLine=null,plannerMarkers=null,plannerRoute=null,plannerEditingId=null;
   let plannerRequestId=0,plannerAbort=null,plannerBusy=false,plannerAutoTimer=null,plannerLastRequest=0;
   let plannerPreviewMode=null,plannerPreviewLayer=null,plannerAnalysisAbort=null;
+  let plannerProfileSelected=null,plannerProfileMarker=null,plannerProfileView=null;
   let plannerPoiLayer=null,plannerPoiAbort=null,plannerPoiSerial=0,plannerPoiMatches=new Map(),plannerPoiBusy=false;
   const routeLayers = new Map(),placeLayers=new Map();
   const routeMeasureCache=new WeakMap();
@@ -2752,6 +2776,100 @@
     if(!plannerRoute)return null;
     return {name:$('plannerName').value||'Routenentwurf',segments:[plannerRoute.geometry],metrics:metricsFor([plannerRoute.geometry])};
   }
+  function plannerCloseProfile(){
+    $('plannerProfileWindow').hidden=true;plannerProfileView=null;plannerProfileSelected=null;
+    if(plannerProfileMarker){map.removeLayer(plannerProfileMarker);plannerProfileMarker=null;}
+  }
+  function plannerOpenProfile(){
+    if(!plannerRoute){toast('Bitte zuerst die Route berechnen.',true);return;}
+    closeElevation();closeStopProfile();
+    $('plannerProfileWindow').hidden=false;
+    plannerUpdateProfileWindow();
+    closeMenu();
+  }
+  function plannerUpdateProfileWindow(){
+    if($('plannerProfileWindow').hidden)return;
+    const draft=plannerRoute,profile=draft?.profile;
+    $('plannerProfileKm').textContent=draft?kmFmt(draft.km):'–';
+    $('plannerProfileUp').textContent=draft&&draft.geometry.some(p=>Number.isFinite(p[2]))?Math.round(metricsFor([draft.geometry]).ascent).toLocaleString('de-AT'):'–';
+    $('plannerProfileClimbs').textContent=String(profile?.climbs?.length??'–');
+    $('plannerProfileSub').textContent=draft?.heightSource||'Höhen werden ermittelt …';
+    $('plannerProfileNoData').hidden=!!profile?.drawable;
+    $('plannerProfileNoData').textContent=draft?.heightError?'Höhen konnten nicht geladen werden: '+draft.heightError:'Höhenprofil wird vorbereitet. Routenberechnung ist bereits abgeschlossen.';
+    const list=$('plannerProfileClimbList');list.replaceChildren();
+    for(const [i,c] of (profile?.climbs||[]).entries()){
+      const b=document.createElement('button');b.type='button';b.textContent='⛰ '+(i+1)+' · km '+kmFmt(c.startKm)+' · '+kmFmt(c.lengthKm)+' km · Ø '+c.avgPct.toFixed(1)+' %';
+      b.addEventListener('click',()=>{map.setView([c.start.lat,c.start.lng],Math.max(map.getZoom(),13));plannerProfilePointer(c.start);});list.append(b);
+    }
+    requestAnimationFrame(plannerDrawProfile);
+  }
+  function plannerProfilePointer(sample){
+    if(!sample||!map)return;
+    if(!plannerProfileMarker){plannerProfileMarker=L.circleMarker([sample.lat,sample.lng],{radius:10,color:'#fff',weight:3,fillColor:'#19b6d2',fillOpacity:1,interactive:false}).addTo(map);}
+    else plannerProfileMarker.setLatLng([sample.lat,sample.lng]);
+    plannerProfileMarker.bringToFront?.();plannerProfileSelected=sample;
+    $('plannerProfileHoverInfo').textContent='km '+kmFmt(sample.km)+' · '+Math.round(sample.alt)+' m';
+    plannerDrawProfile();
+  }
+  function plannerDrawProfile(){
+    const canvas=$('plannerProfileCanvas'),profile=plannerRoute?.profile;
+    if($('plannerProfileWindow').hidden||!profile?.drawable)return;
+    const rect=canvas.getBoundingClientRect(),width=Math.round(rect.width),height=Math.round(rect.height);
+    if(width<60||height<60)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const left=49,right=15,top=17,bottom=28,w=width-left-right,h=height-top-bottom;
+    const kmMax=Math.max(.01,profile.km),padding=Math.max(15,(profile.max-profile.min)*.12),lo=profile.min-padding,hi=profile.max+padding;
+    const X=d=>left+Math.max(0,Math.min(1,d/kmMax))*w;
+    const Y=v=>top+h-(v-lo)/(hi-lo)*h;
+    plannerProfileView={left,right,top,bottom,w,h,kmMax,lo,hi};
+    ctx.font='10px sans-serif';ctx.textBaseline='middle';ctx.textAlign='right';
+    for(let i=0;i<5;i++){const m=lo+(hi-lo)*i/4,y=Y(m);ctx.strokeStyle='#39525a';ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(width-right,y);ctx.stroke();ctx.fillStyle='#bad0d0';ctx.fillText(Math.round(m)+' m',left-7,y);}
+    ctx.setLineDash([]);ctx.textBaseline='top';ctx.textAlign='center';
+    for(let i=0;i<=4;i++){ctx.fillStyle='#bad0d0';ctx.fillText(kmFmt(kmMax*i/4)+' km',X(kmMax*i/4),height-bottom+8);}
+    for(const run of profile.runs){
+      if(run.length<2)continue;
+      ctx.beginPath();ctx.moveTo(X(run[0].km),Y(run[0].alt));for(const p of run.slice(1))ctx.lineTo(X(p.km),Y(p.alt));
+      ctx.lineTo(X(run.at(-1).km),top+h);ctx.lineTo(X(run[0].km),top+h);ctx.closePath();
+      ctx.fillStyle='rgba(25,182,210,.17)';ctx.fill();
+      ctx.beginPath();ctx.moveTo(X(run[0].km),Y(run[0].alt));for(const p of run.slice(1))ctx.lineTo(X(p.km),Y(p.alt));
+      ctx.strokeStyle='#19b6d2';ctx.lineWidth=2.7;ctx.lineJoin='round';ctx.stroke();
+    }
+    // Nur erkannte positive Anstiege farbig hervorheben, Abfahrten grau/türkis.
+    for(const grade of profile.gradeSegments||[]){
+      if(!grade.color)continue;
+      if(!(profile.climbs||[]).some(c=>grade.a.km>=c.startKm-0.001&&grade.b.km<=c.endKm+0.001))continue;
+      ctx.beginPath();ctx.moveTo(X(grade.a.km),Y(grade.a.alt));ctx.lineTo(X(grade.b.km),Y(grade.b.alt));ctx.strokeStyle=grade.color;ctx.lineWidth=3.3;ctx.stroke();
+    }
+    if(plannerProfileSelected){const p=plannerProfileSelected,x=X(p.km);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+h);ctx.strokeStyle='#ebf5f4';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(x,Y(p.alt),5,0,2*Math.PI);ctx.fillStyle='#e7ffe1';ctx.fill();}
+  }
+  function plannerInstallProfileControls(){
+    $('plannerOpenProfile').addEventListener('click',plannerOpenProfile);
+    $('plannerQuickProfile').addEventListener('click',plannerOpenProfile);
+    $('plannerProfileClose').addEventListener('click',plannerCloseProfile);
+    $('plannerProfileFit').addEventListener('click',()=>{if(plannerLine)map.fitBounds(plannerLine.getBounds().pad(.1),{maxZoom:13});});
+    const canvas=$('plannerProfileCanvas');
+    const onPointer=e=>{
+      const prof=plannerRoute?.profile,v=plannerProfileView;
+      if(!prof?.drawable||!v)return;
+      const rel=e.clientX-canvas.getBoundingClientRect().left;
+      const km=Math.max(0,Math.min(v.kmMax,(rel-v.left)/v.w*v.kmMax));
+      const points=prof.points;if(!points.length)return;
+      let low=0,high=points.length-1;
+      while(high-low>1){let mid=(low+high)>>1;if(points[mid].km<km)low=mid;else high=mid;}
+      plannerProfilePointer(Math.abs(points[low].km-km)<Math.abs(points[high].km-km)?points[low]:points[high]);
+    };
+    canvas.addEventListener('pointermove',onPointer);canvas.addEventListener('pointerdown',onPointer);
+    canvas.addEventListener('click',e=>{onPointer(e);if(plannerProfileSelected)map.panTo([plannerProfileSelected.lat,plannerProfileSelected.lng]);});
+    window.addEventListener('resize',()=>{if(!$('plannerProfileWindow').hidden)requestAnimationFrame(plannerDrawProfile);});
+    if('ResizeObserver' in window)new ResizeObserver(()=>{if(!$('plannerProfileWindow').hidden)plannerDrawProfile();}).observe(canvas.parentElement);
+    const win=$('plannerProfileWindow'),handle=$('plannerProfileHandle');let drag=null;
+    handle.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;const rect=win.getBoundingClientRect(),parent=$('mapArea').getBoundingClientRect();drag={x:e.clientX,y:e.clientY,left:rect.left-parent.left,top:rect.top-parent.top};handle.setPointerCapture(e.pointerId);e.preventDefault();});
+    handle.addEventListener('pointermove',e=>{if(!drag)return;const p=$('mapArea').getBoundingClientRect();win.style.left=Math.max(0,Math.min(p.width-win.offsetWidth,drag.left+e.clientX-drag.x))+'px';win.style.top=Math.max(0,Math.min(p.height-win.offsetHeight,drag.top+e.clientY-drag.y))+'px';win.style.right='auto';win.style.bottom='auto';});
+    handle.addEventListener('pointerup',()=>drag=null);handle.addEventListener('pointercancel',()=>drag=null);
+  }
+
   function plannerCancelEnrichment(){
     if(plannerAnalysisAbort){plannerAnalysisAbort.abort();plannerAnalysisAbort=null;}
     if(plannerPoiAbort){plannerPoiAbort.abort();plannerPoiAbort=null;}
@@ -2777,7 +2895,8 @@
     if(!map)return;
     if(!plannerPreviewLayer)plannerPreviewLayer=L.layerGroup().addTo(map);
     plannerPreviewLayer.clearLayers();
-    if(plannerLine)plannerLine.setStyle({color:plannerPreviewMode?'#889aa4':'#19b6d2',weight:7,opacity:.98});
+    const ready=plannerPreviewMode==='surface'||plannerPreviewMode==='road'?!!plannerRoute?.surfaceInfo:plannerPreviewMode==='climb'?!!plannerRoute?.profile?.drawable:false;
+    if(plannerLine)plannerLine.setStyle({color:plannerPreviewMode&&ready?'#87959c':'#19b6d2',weight:7,opacity:.98});
     if(!plannerActive||!plannerRoute||!plannerPreviewMode)return;
     const route=plannerDraftRoute();if(!route)return;
     const info=plannerRoute.surfaceInfo,mode=plannerPreviewMode;
@@ -2801,8 +2920,10 @@
       let chain=[],lastColor=null,lastKm=null;
       const flush=()=>{if(chain.length>1)lines.push(L.polyline(chain,{color:lastColor,weight:8,opacity:1,interactive:false,lineJoin:'round',lineCap:'round'}));chain=[];lastColor=null;lastKm=null;};
       for(const item of plannerRoute.profile.gradeSegments||[]){
-        if(!item.color){flush();continue;}
-        if(item.color!==lastColor||lastKm===null||Math.abs(item.a.km-lastKm)>0.00001){flush();lastColor=item.color;chain=[[item.a.lat,item.a.lng]];}
+        const inClimb=(plannerRoute.profile.climbs||[]).some(c=>item.a.km>=c.startKm-0.0001&&item.b.km<=c.endKm+0.0001);
+        const color=inClimb?item.color:null;
+        if(!color){flush();continue;}
+        if(color!==lastColor||lastKm===null||Math.abs(item.a.km-lastKm)>0.00001){flush();lastColor=color;chain=[[item.a.lat,item.a.lng]];}
         chain.push([item.b.lat,item.b.lng]);lastKm=item.b.km;
       }
       flush();
@@ -2889,8 +3010,8 @@
         const withHeights={segments:[draft.geometry]};
         const profile=elevationForRoute(withHeights);
         Object.assign(profile,computeClimbData(profile));draft.profile=profile;
-        plannerRenderOverlay();plannerRenderStats();
-      }catch(e){if(!valid())return;console.warn('Planer Höhenanalyse',e);draft.heightError=e.message;plannerRenderStats();}
+        plannerRenderOverlay();plannerRenderStats();plannerUpdateProfileWindow();
+      }catch(e){if(!valid())return;console.warn('Planer Höhenanalyse',e);draft.heightError=e.message;plannerRenderStats();plannerUpdateProfileWindow();}
     })();
   }
   function plannerAddSavedPois(){
@@ -2924,53 +3045,84 @@
   }
   async function plannerSearchPois(){
     if(!plannerRoute){toast('Zuerst eine Fahrradroute berechnen.',true);return;}
-    if(plannerPoiBusy){plannerPoiAbort?.abort();return;}
+    if(plannerPoiBusy){plannerPoiAbort?.abort();$('plannerPoiStatus').textContent='Suche wird abgebrochen …';return;}
     const draft=plannerRoute,route=plannerDraftRoute(),radius=Number($('plannerPoiRadius').value)||600;
-    const queries=corridorQueries(route,radius,$('plannerPoiCategory').value);
-    if(!queries.length){toast('Zu wenige Streckenpunkte für die Suche.',true);return;}
-    // Öffentliche Overpass-Server sind keine unbegrenzte POI-Datenbank.
-    if(queries.length>16){$('plannerPoiStatus').textContent='Zu lange Route für eine Suche. Bitte Route in kleinere Tagesetappen aufteilen.';return;}
+    const scope=$('plannerPoiScope').value,allQueries=corridorQueries(route,radius,$('plannerPoiCategory').value);
+    if(!allQueries.length){toast('Zu wenige Streckenpunkte für die Suche.',true);return;}
+    // Standard: nur der erste Korridor (etwa 30 km), um an öffentlichen Servern
+    // nicht minutenlang auf zahlreiche nacheinander laufende Abfragen zu warten.
+    if(scope==='all'&&allQueries.length>10){
+      $('plannerPoiStatus').textContent='Diese Strecke benötigt '+allQueries.length+' Abfragen. Bitte in Etappen aufteilen oder „Erste 30 km“ wählen.';return;
+    }
+    const queries=scope==='all'?allQueries:allQueries.slice(0,1);
     const ctrl=new AbortController();plannerPoiAbort=ctrl;const serial=++plannerPoiSerial;
     const current=()=>plannerActive&&draft===plannerRoute&&serial===plannerPoiSerial&&!ctrl.signal.aborted;
     plannerPoiBusy=true;$('plannerSearchPoi').textContent='✕ Suche abbrechen';$('plannerPoiStatus').textContent='Versorgung wird gesucht …';
-    const seen=new Set([...plannerPoiMatches.keys()]);let failures=0;
-    try{
-      for(let i=0;i<queries.length;i++){
-        if(!current())return;
-        $('plannerPoiStatus').textContent='Suche '+(i+1)+'/'+queries.length+' · '+plannerPoiMatches.size+' Orte';
-        let payload=null;
-        for(const endpoint of ['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter']){
-          if(!current())return;
-          try{
-            const res=await fetch(endpoint,{method:'POST',body:new URLSearchParams({data:queries[i]}),signal:ctrl.signal});
-            if(!res.ok)throw Error('HTTP '+res.status);
-            payload=await res.json();break;
-          }catch(err){if(ctrl.signal.aborted)return;console.warn('Versorgungsabfrage',err);}
-        }
-        if(!payload){failures++;continue;}
-        for(const el of payload.elements||[]){
-          const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,id=el.type+'/'+el.id;
-          if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))continue;
-          const hit=nearestRoutePoint({lat,lon},route);
-          if(!hit||hit.offsetM>radius)continue;
-          seen.add(id);
-          const tags=el.tags||{},category=categorisePoi(tags);
-          plannerPoiMatches.set(id,{id,lat,lon,name:tags.name||categories[category]?.[1]||'Versorgung',category,hit,source:'osm'});
-          if(plannerPoiMatches.size>=180)break;
-        }
-        plannerRenderPoiResults();
+    const seen=new Set([...plannerPoiMatches.keys()]);let failures=0,completed=0;
+    const addPayload=payload=>{
+      for(const el of payload.elements||[]){
+        const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,id=el.type+'/'+el.id;
+        if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))continue;
+        const hit=nearestRoutePoint({lat,lon},route);
+        if(!hit||hit.offsetM>radius)continue;
+        seen.add(id);
+        const tags=el.tags||{},category=categorisePoi(tags);
+        plannerPoiMatches.set(id,{id,lat,lon,name:tags.name||categories[category]?.[1]||'Versorgung',category,hit,source:'osm'});
         if(plannerPoiMatches.size>=180)break;
-        if(i<queries.length-1)await new Promise(r=>setTimeout(r,850));
       }
-      if(current())$('plannerPoiStatus').textContent=plannerPoiMatches.size+' Orte gefunden'+(failures?' · '+failures+' Abschnitte nicht erreichbar':'')+' · Antippen, um sie als Zwischenziel einzufügen.';
-    }finally{
-      if(serial===plannerPoiSerial){plannerPoiBusy=false;plannerPoiAbort=null;$('plannerSearchPoi').textContent='⌕ Versorgung suchen';}
+      plannerRenderPoiResults();
+    };
+    async function fetchBounded(query){
+      let lastError;
+      for(const endpoint of ['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter']){
+        if(ctrl.signal.aborted)throw new DOMException('Abgebrochen','AbortError');
+        const sub=new AbortController(),abort=()=>sub.abort();ctrl.signal.addEventListener('abort',abort,{once:true});
+        const timer=setTimeout(()=>sub.abort(),10500);
+        try{
+          const res=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams({data:query}),signal:sub.signal});
+          if(!res.ok)throw Error('HTTP '+res.status);
+          const payload=await res.json();
+          if(!Array.isArray(payload?.elements))throw Error('Ungültige OSM-Antwort');
+          return payload;
+        }catch(e){if(ctrl.signal.aborted)throw e;lastError=e;}
+        finally{clearTimeout(timer);ctrl.signal.removeEventListener('abort',abort);}
+      }
+      throw lastError||Error('Versorgungssuche momentan nicht erreichbar');
+    }
+    try{
+      // Maximal zwei gleichzeitige Anfragen für die ganze Route; sichtbare Treffer
+      // sofort ergänzen, nicht erst am Ende einer langen Abfragefolge.
+      let cursor=0;
+      const worker=async()=>{
+        while(cursor<queries.length&&current()&&plannerPoiMatches.size<180){
+          const idx=cursor++;const query=queries[idx];
+          try{
+            const payload=await fetchBounded(query);
+            if(!current())return;
+            addPayload(payload);
+          }catch(e){if(ctrl.signal.aborted)return;failures++;console.warn('Versorgungsabfrage',e);}
+          completed++;
+          if(current())$('plannerPoiStatus').textContent='Abschnitte '+completed+'/'+queries.length+' geprüft · '+plannerPoiMatches.size+' Orte gefunden'+(failures?' · '+failures+' fehlgeschlagen':'');
+        }
+      };
+      await Promise.all(Array.from({length:Math.min(2,queries.length)},()=>worker()));
+      if(current()){
+        $('plannerPoiStatus').textContent=plannerPoiMatches.size+' Orte im Suchbereich · '+(scope==='all'?'gesamte Route':'erste ca. 30 km')+(failures?' · '+failures+' Abfragen fehlgeschlagen':'')+'.';
+      }
+    }catch(e){if(!ctrl.signal.aborted)console.warn('Versorgungssuche',e);}
+    finally{
+      if(serial===plannerPoiSerial){
+        const cancelled=ctrl.signal.aborted;
+        plannerPoiBusy=false;plannerPoiAbort=null;$('plannerSearchPoi').textContent='⌕ Versorgung suchen';
+        if(cancelled)$('plannerPoiStatus').textContent='Suche abgebrochen · '+plannerPoiMatches.size+' bereits gefundene Orte bleiben sichtbar.';
+      }
     }
   }
 
   // --- Routenplaner: Entwürfe bleiben flüchtig, erst "Speichern" übernimmt sie in die Routenbibliothek. ---
   function plannerInfo(message,isError=false){const el=$('plannerStatus');el.textContent=message;el.classList.toggle('error',isError);}
   function plannerInvalidate(){
+    plannerCloseProfile();
     plannerRequestId++;
     if(plannerAbort){plannerAbort.abort();plannerAbort=null;}
     clearTimeout(plannerAutoTimer);plannerBusy=false;plannerRoute=null;
@@ -3050,6 +3202,7 @@
     closeMenu();map.closePopup();
   }
   function closePlanner(){
+    plannerCloseProfile();
     plannerActive=false;
     surfaceRenderOverlay();refreshRouteGradeDisplay();
     clearTimeout(plannerAutoTimer);plannerRequestId++;if(plannerAbort){plannerAbort.abort();plannerAbort=null;}
@@ -3136,12 +3289,15 @@
       plannerRoute={...result,points,provider:$('plannerProvider').value,bike:$('plannerBike').value};
       if(plannerLine)map.removeLayer(plannerLine);
       plannerLine=L.polyline(result.geometry.map(p=>[p[0],p[1]]),{color:'#19b6d2',weight:7,opacity:.97,interactive:false,lineJoin:'round',lineCap:'round'}).addTo(map);
-      plannerLine.bringToFront();plannerMarkers.eachLayer(m=>m.bringToFront());
+      plannerLine.bringToFront();
+      // Leaflet-Marker haben keine bringToFront()-Methode.
+      // Der hohe zIndexOffset wird bereits beim Erzeugen der Marker gesetzt.
+      plannerMarkers?.eachLayer(m=>m.setZIndexOffset?.(1200));
       const secs=Number(result.seconds),hasTime=Number.isFinite(secs)&&secs>0;
       $('plannerSummary').hidden=false;
       $('plannerSummary').innerHTML='<b>'+result.km.toLocaleString('de-AT',{maximumFractionDigits:1})+' km</b> · '+points.length+' Routenpunkte'+(hasTime?' · ca. '+Math.round(secs/60)+' min Fahrzeit':'')+'<div style="font-size:10px;color:#a6c1c6;margin-top:3px">Berechnet mit '+(plannerRoute.provider==='ors'?'openrouteservice':'Valhalla')+' · Höhenmeter nur bei gelieferten Höhenwerten.</div>';
       plannerInfo('Route berechnet. Jetzt speichern oder als GPX exportieren.');
-      plannerStartEnrichment(serial);
+      try{plannerStartEnrichment(serial);}catch(enrichError){console.warn('Zusatzanalysen nicht gestartet',enrichError);$('plannerPreviewStatus').textContent='Route ist berechnet; Zusatzanalysen sind vorübergehend nicht verfügbar.';}
       if(!automatic){map.fitBounds(plannerLine.getBounds().pad(.13),{maxZoom:14});closeMenu();}
     }catch(error){
       if(serial!==plannerRequestId||error.name==='AbortError')return;
@@ -3189,6 +3345,7 @@
   function installPlannerControls(){
     plannerPoiLayer=L.layerGroup().addTo(map);
     plannerPreviewLayer=L.layerGroup().addTo(map);
+    plannerInstallProfileControls();
     document.querySelectorAll('[data-planner-mode]').forEach(button=>button.addEventListener('click',()=>plannerSetMode(button.dataset.plannerMode)));
     $('plannerQuickPoi').addEventListener('click',()=>{plannerShowSidebar();setTimeout(()=>$('plannerPoiStatus').scrollIntoView({block:'center',behavior:'smooth'}),260);});
     $('plannerSearchPoi').addEventListener('click',plannerSearchPois);
