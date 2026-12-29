@@ -207,7 +207,7 @@
       .climb-card{min-width:174px;max-width:205px;min-height:92px;padding:8px 10px}
     }
 
-    /* V1.9.9 – wetterbasierte Live-Windanzeige, unabhängig vom Steigungsmodus. */
+    /* V1.10.0 – wetterbasierte Live-Windanzeige, unabhängig vom Steigungsmodus. */
     .wind-toggle-map{position:absolute;z-index:485;top:147px;right:17px;border:1px solid #9caeb2;background:#16323b;color:#eff8f4;box-shadow:0 10px 24px #0005;border-radius:11px;padding:10px 13px;font-size:12px;font-weight:800;min-height:42px;touch-action:manipulation}
     .wind-toggle-map[aria-pressed="true"]{background:#bced91;color:#173025;border-color:#94be6a}
     .wind-card{position:absolute;z-index:482;top:199px;right:17px;width:min(310px,calc(100% - 24px));border-radius:15px;background:#10262eea;color:#ecf5f3;backdrop-filter:blur(9px);box-shadow:0 14px 37px #0007;border:1px solid #4f7480;padding:12px 13px;font-size:12px;line-height:1.45}
@@ -221,7 +221,7 @@
     @media(max-width:710px){#mapArea:not(.wind-active) .detour-hide-map{top:235px;right:10px;left:auto}.wind-toggle-map{top:185px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.wind-card{top:235px;right:10px;width:min(290px,calc(100% - 20px));padding:10px 11px}.wind-card .wind-card-status{font-size:10px}#mapArea.wind-active .detour-hide-map{top:auto;bottom:55px;right:10px;left:auto}}
     @media(max-width:370px){.wind-card{width:calc(100% - 20px)}.wind-toggle-map{top:185px}}
 
-    /* V1.9.9: Straßenbelag entlang ausgewählter Garmin-Routen. */
+    /* V1.10.0: Straßenbelag entlang ausgewählter Garmin-Routen. */
     .surface-toggle-map{position:absolute;z-index:485;top:194px;right:17px;border:1px solid #9caeb2;background:#16323b;color:#eff8f4;box-shadow:0 10px 24px #0005;border-radius:11px;padding:10px 13px;font-size:12px;font-weight:800;min-height:42px;touch-action:manipulation}
     .surface-toggle-map[aria-pressed="true"]{background:#bced91;color:#173025;border-color:#94be6a}
     .surface-summary-map{position:absolute;z-index:483;right:17px;bottom:72px;width:min(338px,calc(100% - 24px));max-height:min(310px,38vh);overflow-y:auto;border-radius:15px;border:1px solid #4d727b;background:#10262eef;color:#eef8f3;padding:12px 13px;box-shadow:0 15px 40px #0008;backdrop-filter:blur(8px);font-size:12px}
@@ -232,7 +232,7 @@
     @media(max-width:710px){.surface-toggle-map{top:233px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.surface-summary-map{right:10px;bottom:62px;width:min(290px,calc(100% - 20px));max-height:min(280px,35vh);padding:10px 11px}#mapArea.surface-active .wind-card{top:282px}#mapArea.surface-active .detour-hide-map{top:auto;bottom:58px;right:10px}}
     @media(max-width:370px){.surface-toggle-map{top:233px}}
 
-    /* V1.9.9: Hauptnavigation aufgeräumt, Cloud/Hilfe hinter einem Menü. */
+    /* V1.10.0: Hauptnavigation aufgeräumt, Cloud/Hilfe hinter einem Menü. */
     .tabs{grid-template-columns:repeat(4,minmax(0,1fr));position:relative;overflow:visible}
     .settings-tab-wrap{position:relative;min-width:0}
     .settings-tab{width:100%;height:100%;min-height:43px}
@@ -261,6 +261,47 @@
     .road-class-row i{width:9px;height:9px;display:block;border-radius:2px;flex-shrink:0}
     .road-class-row span{flex:1}.road-class-row b{min-width:42px;text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
     @media(max-width:500px){.settings-tab-label{display:none}.settings-tab{font-size:22px;padding:7px 4px}.settings-menu{width:min(270px,82vw)}}
+
+
+    /* V1.10: Routenbibliothek statt langer ausgeklappter Karten */
+    #uploadZone[hidden]{display:none!important}
+    .route-library-toolbar{display:flex;gap:7px;align-items:center;margin-top:12px}
+    .route-library-toolbar input{min-width:0;flex:1;background:#11252d;color:#eef8f3;border:1px solid #49646d;border-radius:10px;padding:10px 11px;font-size:12px;height:40px}
+    .route-library-toolbar button{flex:none;padding:0 12px;min-height:40px;white-space:nowrap;font-size:11px}
+    .route-sort-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px;color:#93acb5;font-size:10px}
+    .route-sort-row select{background:#193039;color:#e3f1ec;border:1px solid #41616a;border-radius:8px;padding:6px 7px;font-size:10.5px;max-width:57%}
+    .route-list{margin-top:10px;gap:7px}
+    .route-card.compact{padding:0;overflow:hidden;border-radius:12px;background:#192e37}
+    .route-card.compact.selected{border-color:#b9e88f}
+    .route-card.compact .route-compact-top{display:flex;gap:6px;align-items:stretch;padding:6px 6px 6px 8px}
+    .route-expand{display:flex;align-items:center;gap:9px;min-width:0;flex:1;text-align:left;background:transparent;color:#eaf5f0;border:0;border-radius:9px;padding:7px 4px;min-height:47px}
+    .route-expand:hover{background:#25424c}
+    .route-dot{width:12px;height:27px;border-radius:5px;flex-shrink:0}
+    .route-compact-name{display:block;font-weight:790;font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%}
+    .route-compact-meta{display:block;color:#9fb6bf;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+    .route-compact-text{min-width:0;flex:1}
+    .route-chevron{color:#b4cad0;font-size:16px;flex:none;margin-left:3px}
+    .route-compact-control{align-self:center;flex:none;width:34px;height:35px;background:#243c45;color:#edf6f1;border:1px solid #4b646e;border-radius:9px;font-size:15px;display:grid;place-items:center;line-height:1}
+    .route-compact-control:hover{background:#355760}.route-compact-control.pin{color:#9aaeb4}.route-compact-control.pin[aria-pressed=true]{color:#e6d16a;background:#3c4140}
+    .route-compact-control.is-hidden{opacity:.55}
+    .route-card-body{border-top:1px solid #34525c;padding:11px 12px 12px;background:#142b34}
+    .route-card-body[hidden]{display:none!important}
+    .route-card-body .route-compact-intro{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#9fb6bf;font-size:10.5px;margin-bottom:8px}
+    .route-card-body .route-compact-intro input{height:27px;width:33px;padding:1px;cursor:pointer;background:transparent;border:0}
+    .route-card-body .route-actions{margin-top:11px}
+    .route-card-body .route-actions .small-btn{min-height:33px}
+    .route-analysis-tabbar{display:flex;gap:5px;align-items:center;margin-top:10px}
+    .route-analysis-tabbar button{flex:1;min-width:0;background:#233e48;color:#c4d6db;border:1px solid #44616c;border-radius:8px;padding:8px 7px;font-weight:750;font-size:10px}
+    .route-analysis-tabbar button[aria-pressed="true"]{background:#bce990;color:#173124;border-color:#99ca75}
+    .route-card-body .road-stat-compact{margin-top:8px}
+    .route-analysis-mini{font-size:10.5px;color:#abc1c6;margin-top:7px;line-height:1.55}
+    /* Nie Belag und Straßenart gleichzeitig: exklusive Schalter. */
+    .road-view-switch{position:absolute;z-index:485;top:194px;right:17px;display:flex;gap:6px;max-width:calc(100% - 24px)}
+    .road-view-switch .surface-toggle-map{position:static;top:auto;right:auto;display:block;padding:9px 11px;min-height:42px;font-size:11.5px;white-space:nowrap}
+    .road-view-switch .surface-toggle-map[aria-pressed="true"]{background:#bced91;color:#173025;border-color:#94be6a}
+    @media(max-width:710px){.road-view-switch{top:233px;right:10px;gap:5px}.road-view-switch .surface-toggle-map{position:static;top:auto;right:auto;min-height:42px;font-size:10.5px;padding:8px 9px}}
+    @media(max-width:390px){.route-card.compact .route-compact-top{padding:5px}.route-expand{gap:6px}.route-compact-control{width:32px}.road-view-switch .surface-toggle-map{font-size:10px;padding:7px 8px}}
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -306,6 +347,11 @@
         <div class="upload-icon">📍</div><strong>GPX, TCX oder FIT hier ablegen</strong>
         <p>Oder klicken und mehrere Garmin-Routen auswählen.</p>
       </div>
+      <div class="route-library-toolbar">
+        <input id="routeSearch" type="search" placeholder="⌕ Strecke suchen …" aria-label="Garmin-Routen nach Name durchsuchen" autocomplete="off">
+        <button type="button" class="btn primary" id="routeImportSmall" title="Weitere GPX-, TCX- oder FIT-Dateien importieren">＋ Import</button>
+      </div>
+      <div class="route-sort-row"><span id="routeShownCount" aria-live="polite">0 Strecken</span><select id="routeSort" aria-label="Routen sortieren"><option value="latest">Neueste zuerst</option><option value="name">Nach Name</option><option value="distance">Nach Kilometern</option></select></div>
       <div class="route-list" id="routeList"><div class="empty">Deine importierten Routen erscheinen hier. Du kannst mehrere Strecken gleichzeitig auf der Weltkarte anzeigen.</div></div>
       <div class="file-help"><strong>Garmin-Tipp:</strong> In Garmin Connect eine Strecke öffnen und als GPX herunterladen. Auch TCX- und FIT-Streckendateien mit GPS-Punkten werden unterstützt.</div>
     </section>
@@ -405,7 +451,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.9.9</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.10.0</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -413,13 +459,14 @@
     <div class="search-results-toolbar" id="searchResultsToolbar" hidden><span id="searchResultsCount">Suchergebnisse</span><button id="clearSearchOnMap" type="button" title="Suchergebnisse von der Karte entfernen">✕ Treffer ausblenden</button></div>
     <label class="map-style-switch" for="mapStyle">🗺️ Karte: <select id="mapStyle" aria-label="Kartenstil wählen"><option value="liberty">Straßenkarte</option><option value="positron">Hell / schlicht</option><option value="topo">Topografie</option></select></label>
     <button class="wind-toggle-map" id="weatherToggle" type="button" aria-pressed="false" title="Aktuellen Wind und Wetter entlang der ausgewählten Route anzeigen">🌬 Wetter & Wind: Aus</button>
-    <button class="surface-toggle-map" id="surfaceToggle" type="button" aria-pressed="false" title="Straßenanalyse der Route ein- und ausblenden; die Erfassung beginnt automatisch beim Import">🛣 Straßenanalyse: Aus</button>
+    <div class="road-view-switch" role="group" aria-label="Straßenfarben auf der Karte: höchstens eine Ansicht aktivieren">
+      <button class="surface-toggle-map" id="surfaceToggle" type="button" aria-pressed="false" title="Straßenbelag auf der Karte ein- und ausschalten">🛣 Belag</button>
+      <button class="surface-toggle-map" id="roadTypeToggle" type="button" aria-pressed="false" title="Straßenarten auf der Karte ein- und ausschalten">↗ Straßenart</button>
+    </div>
     <section class="surface-summary-map" id="surfaceCard" hidden aria-label="Straßenbelag der ausgewählten Route">
       <div class="surface-summary-head"><strong>🛣 Straßenanalyse der Tour</strong><button type="button" id="surfaceReload">⟳ Neu prüfen</button></div>
       <p class="surface-status" id="surfaceStatus" role="status">Die Analyse startet automatisch beim Laden einer Route.</p>
-      <label class="road-map-mode-label" for="surfaceMapMode">Kartenfarben
-        <select id="surfaceMapMode" aria-label="Wählen, ob Belag oder Straßenarten auf der Karte eingefärbt werden"><option value="surface">Straßenbelag</option><option value="road">Straßenart</option></select>
-      </label>
+      <div class="road-map-mode-label" id="surfaceModeLabel">Straßenbelag · nur diese Kartenansicht aktiv</div>
       <div id="surfaceStats"></div>
       <p class="surface-small">Streckenanteile nach Kilometern. Fehlende OSM-Daten bleiben „Unbekannt“. Die Straßentypen folgen der OSM-Klassifizierung, nicht zwingend offiziellen österreichischen Straßenkategorien. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>.</p>
     </section>
@@ -477,6 +524,7 @@
   const colorCycle = ['#fa725d','#3caad4','#a3c95b','#a991ea','#efb74b','#ec78b7','#5bd5b5','#d8824a'];
   const categories = {fuel:['⛽','Tankstelle'],shop:['🛒','Einkauf'],water:['💧','Trinkwasser'],cafe:['☕','Café / Essen'],hotel:['🏠','Unterkunft'],bike:['🔧','Fahrradservice'],other:['📌','Sonstiges']};
   const state = {routes:[],places:[],selectedRoute:null};
+  let routeExpandedId=undefined, routeSearchQuery='', routeSortMode='latest', routeDetailsMode='surface';
   const routeLayers = new Map(),placeLayers=new Map();
   const routeMeasureCache=new WeakMap();
   let stopLinkLine=null,stopLinkPoint=null;
@@ -1610,6 +1658,28 @@
     unknown:{label:'Unbekannt',color:'#8997a2',index:10}
   };
   const ROAD_CODES=Object.keys(ROAD_TYPES);
+  // Präsentation: vorhandene OSM-Codes aus älteren Backups bleiben gültig.
+  // Nur B/L mit passender ref sind offiziell eindeutig; der Rest ist funktional gruppiert.
+  const ROAD_VIEW_TYPES={
+    b:{label:'Bundes-/Hauptstraße',color:'#ef736b'},
+    l:{label:'Landes-/Regionalstraße',color:'#e4a654'},
+    cycleway:{label:'Radweg',color:'#6bd4ae'},
+    other:{label:'Nebenstraße / Weg',color:'#88b5d8'},
+    unknown:{label:'Unbekannt',color:'#8997a2'}
+  };
+  const ROAD_VIEW_CODES=Object.keys(ROAD_VIEW_TYPES);
+  function roadViewGroup(code){
+    if(code==='b'||code==='main')return 'b';
+    if(code==='l'||code==='regional'||code==='local')return 'l';
+    if(code==='cycleway')return 'cycleway';
+    if(code==='unknown'||!code)return 'unknown';
+    return 'other';
+  }
+  function groupedRoadTotals(info){
+    const totals=Object.fromEntries(ROAD_VIEW_CODES.map(code=>[code,0]));
+    for(const code of ROAD_CODES)totals[roadViewGroup(code)]+=Number(info?.roadTotals?.[code])||0;
+    return totals;
+  }
   let surfaceMapMode='surface';
   const roadQueue=[];const roadQueued=new Set();const roadFailure=new Set();const roadProgress=new Map();
   let roadWorkerActive=false;
@@ -1789,43 +1859,44 @@
     const total=Number(info.total)||0;
     return codes.map(k=>'<div class="road-class-row"><i style="background:'+types[k].color+'"></i><span>'+escapeHtml(types[k].label)+'</span><b>'+roadPercent(Number(totals?.[k])||0,total).toLocaleString('de-AT',{maximumFractionDigits:1})+' %</b></div>').join('');
   }
-  function surfaceStatsMarkup(info,compact=false){
+  function surfaceStatsMarkup(info,compact=false,mode='surface'){
     if(!info)return '';
     const old=!hasRoadInfo(info),total=Number(info.total)||0;
-    const known=total-(info.totals?.unknown||0);
-    const top=roadStrip(info,SURFACE_CODES,SURFACE_TYPES,info.totals)+roadInline(info,SURFACE_CODES,SURFACE_TYPES,info.totals,compact?3:5);
-    const road=old?'<div class="road-status-chip">Straßenklassen werden neu erfasst …</div>':
-      roadStrip(info,ROAD_CODES,ROAD_TYPES,info.roadTotals)+roadInline(info,ROAD_CODES,ROAD_TYPES,info.roadTotals,compact?3:5);
-    const refs=!old&&info.topRefs?.length?'<div class="road-caption">OSM-Straßennummern: '+info.topRefs.slice(0,4).map(x=>escapeHtml(x[0])).join(' · ')+'</div>':'';
-    const note='<div class="road-caption">Belag erfasst: '+kmFmt(known)+' / '+kmFmt(total)+' km'+
-      (info.inferredKm?' · '+kmFmt(info.inferredKm)+' km aus Wegfestigkeit geschätzt':'')+
-      (info.partial?' · Daten teilweise unvollständig':'')+'</div>';
-    if(compact){
-      return '<div class="road-stat-compact"><div class="road-analysis-heading">🛣 Belag</div>'+top+
-        '<div class="road-analysis-heading">↗ Straßenart</div>'+road+refs+note+
-        '<details class="road-details"><summary>Alle Prozentwerte anzeigen</summary>'+roadRows(info,SURFACE_CODES,SURFACE_TYPES,info.totals)+
-        (old?'':roadRows(info,ROAD_CODES,ROAD_TYPES,info.roadTotals))+'</details></div>';
-    }
-    return '<div class="road-analysis-heading">Straßenbelag <small>Streckenanteil</small></div>'+top+
-      '<div class="road-analysis-heading">Straßenart <small>OSM highway</small></div>'+road+refs+note+
-      '<details class="road-details"><summary>Alle Anteile im Detail</summary>'+roadRows(info,SURFACE_CODES,SURFACE_TYPES,info.totals)+
-      (old?'':roadRows(info,ROAD_CODES,ROAD_TYPES,info.roadTotals))+'</details>';
+    if(mode==='road'&&old)return '<div class="road-status-chip">Straßenarten werden noch analysiert …</div>';
+    const road=mode==='road';
+    const types=road?ROAD_VIEW_TYPES:SURFACE_TYPES;
+    const codes=road?ROAD_VIEW_CODES:SURFACE_CODES;
+    const totals=road?groupedRoadTotals(info):info.totals;
+    const heading=road?'↗ Straßenart':'🛣 Straßenbelag';
+    const bar=roadStrip(info,codes,types,totals)+roadInline(info,codes,types,totals,compact?4:5);
+    const note=road?'Die Klassen sind vereinfacht; B/L folgt der OSM-Ref, weitere Straßen sind nach OSM-Bedeutung gruppiert.':
+      'Belag erfasst: '+kmFmt(Math.max(0,total-(info.totals?.unknown||0)))+' / '+kmFmt(total)+' km'+
+      (info.inferredKm?' · '+kmFmt(info.inferredKm)+' km geschätzt':'')+
+      (info.partial?' · teilweise unvollständig':'');
+    const refs=road&&info.topRefs?.length?'<div class="road-caption">Straßennummern: '+info.topRefs.slice(0,4).map(x=>escapeHtml(x[0])).join(' · ')+'</div>':'';
+    const stats='<div class="road-analysis-heading">'+heading+(compact?'':' <small>Streckenanteil</small>')+'</div>'+bar+refs+
+      '<div class="road-caption">'+escapeHtml(note)+'</div>'+
+      '<details class="road-details"><summary>Alle Anteile anzeigen</summary>'+roadRows(info,codes,types,totals)+'</details>';
+    return compact?'<div class="road-stat-compact">'+stats+'</div>':stats;
   }
   function surfaceUpdateUi(status){
     const route=activeStopRoute();
-    $('surfaceToggle').setAttribute('aria-pressed',String(surfaceEnabled));
-    $('surfaceToggle').textContent=surfaceEnabled?'🛣 Straßenanalyse: An':'🛣 Straßenanalyse: Aus';
+    $('surfaceToggle').setAttribute('aria-pressed',String(surfaceEnabled&&surfaceMapMode==='surface'));
+    $('roadTypeToggle').setAttribute('aria-pressed',String(surfaceEnabled&&surfaceMapMode==='road'));
+    $('surfaceToggle').textContent='🛣 Belag';
+    $('roadTypeToggle').textContent='↗ Straßenart';
     $('mapArea').classList.toggle('surface-active',surfaceEnabled);
     $('surfaceCard').hidden=!surfaceEnabled;
     $('surfaceReload').disabled=!route;
-    $('surfaceMapMode').value=surfaceMapMode;
-    $('surfaceStats').innerHTML=route?.surfaceInfo?surfaceStatsMarkup(route.surfaceInfo):'';
+    $('surfaceModeLabel').textContent=surfaceMapMode==='road'?'Aktiv: Straßenart (Belag ausgeblendet)':'Aktiv: Straßenbelag (Straßenart ausgeblendet)';
+    $('surfaceStats').innerHTML=route?.surfaceInfo?surfaceStatsMarkup(route.surfaceInfo,false,surfaceMapMode):'';
     if(status!==undefined)$('surfaceStatus').textContent=status;
     else if(!route)$('surfaceStatus').textContent='Zuerst eine Garmin-Route laden.';
     else if(roadProgress.has(route.id))$('surfaceStatus').textContent=roadProgress.get(route.id);
     else if(route.surfaceInfo){
-      const info=route.surfaceInfo,known=Math.max(0,(info.total||0)-(info.totals?.unknown||0));
-      $('surfaceStatus').textContent='Route: '+route.name+' · '+kmFmt(known)+' von '+kmFmt(info.total)+' km Belagsinformationen'+(info.partial?' · teilweise unvollständig':'')+'.';
+      const info=route.surfaceInfo,roads=surfaceMapMode==='road',totals=roads?groupedRoadTotals(info):info.totals;
+      const known=Math.max(0,(info.total||0)-(totals?.unknown||0));
+      $('surfaceStatus').textContent='Route: '+route.name+' · '+kmFmt(known)+' von '+kmFmt(info.total)+' km '+(roads?'Straßenklassifizierung':'Belagsinformationen')+(info.partial?' · teilweise unvollständig':'')+'.';
     }else $('surfaceStatus').textContent='Erfassung startet automatisch nach dem Streckenimport.';
   }
   function surfaceClearOverlay(){if(map&&surfaceOverlay){map.removeLayer(surfaceOverlay);surfaceOverlay=null;}}
@@ -1833,15 +1904,18 @@
     surfaceClearOverlay();if(!surfaceEnabled||!map)return;
     const route=activeStopRoute();if(!route?.surfaceInfo||route.visible===false)return;
     const info=route.surfaceInfo;
-    const roads=surfaceMapMode==='road'&&hasRoadInfo(info);
-    const types=roads?ROAD_TYPES:SURFACE_TYPES, codebook=roads?ROAD_CODES:SURFACE_CODES;
+    if(surfaceMapMode==='road'&&!hasRoadInfo(info))return;
+    const roads=surfaceMapMode==='road';
+    const types=roads?ROAD_VIEW_TYPES:SURFACE_TYPES, codebook=roads?ROAD_CODES:SURFACE_CODES;
     const overlays=[];
     for(let si=0;si<route.segments.length;si++){
       const seg=route.segments[si],codes=roads?info.roadCodes?.[si]:info.codes?.[si];if(!codes||codes.length!==seg.length-1)continue;
       let chain=null,prevCode=-1;
-      const flush=()=>{if(chain?.length>1)overlays.push(L.polyline(chain,{color:types[codebook[prevCode]||'unknown'].color,weight:8,opacity:.94,lineJoin:'round',lineCap:'round',interactive:false,smoothFactor:0}));chain=null;};
+      const flush=()=>{if(chain?.length>1)overlays.push(L.polyline(chain,{color:types[(roads?ROAD_VIEW_CODES:codebook)[prevCode]||'unknown'].color,weight:8,opacity:.94,lineJoin:'round',lineCap:'round',interactive:false,smoothFactor:0}));chain=null;};
       for(let i=1;i<seg.length;i++){
-        const km=distance(seg[i-1],seg[i]);const code=km<20?codes[i-1]:codebook.indexOf('unknown');
+        const km=distance(seg[i-1],seg[i]);
+        const sourceCode=km<20?codes[i-1]:codebook.indexOf('unknown');
+        const code=roads?ROAD_VIEW_CODES.indexOf(roadViewGroup(codebook[sourceCode])):sourceCode;
         if(code!==prevCode||km>=20){flush();prevCode=code;chain=[[seg[i-1][0],seg[i-1][1]]];}
         chain.push([seg[i][0],seg[i][1]]);
       }
@@ -1919,10 +1993,11 @@
   function surfaceAnalyzeRoute(route,{force=false}={}){
     queueRoadAnalysis(route,{force,priority:force});
   }
-  function surfaceToggle(){
-    surfaceEnabled=!surfaceEnabled;
+  function setSurfaceDisplay(mode){
+    // Gleicher Button schaltet aus; anderer Button wechselt exklusiv die Darstellung.
+    if(surfaceEnabled&&surfaceMapMode===mode)surfaceEnabled=false;
+    else{surfaceEnabled=true;surfaceMapMode=mode;}
     refreshRouteGradeDisplay();surfaceUpdateUi();surfaceRenderOverlay();
-    // Die Analyse läuft unabhängig vom Schalter weiter und wird gespeichert.
     if(surfaceEnabled)queueMissingRoadAnalyses();
   }
   function surfaceOnRouteChanged(){
@@ -1930,8 +2005,8 @@
     const route=activeStopRoute();if(route)queueRoadAnalysis(route);
   }
   function installSurfaceControls(){
-    $('surfaceToggle').addEventListener('click',surfaceToggle);
-    $('surfaceMapMode').addEventListener('change',e=>{surfaceMapMode=e.target.value==='road'?'road':'surface';surfaceRenderOverlay();});
+    $('surfaceToggle').addEventListener('click',()=>setSurfaceDisplay('surface'));
+    $('roadTypeToggle').addEventListener('click',()=>setSurfaceDisplay('road'));
     $('surfaceReload').addEventListener('click',()=>{const r=activeStopRoute();if(r){r.surfaceInfo=null;surfaceRenderOverlay();roadProgress.delete(r.id);queueRoadAnalysis(r,{force:true,priority:true});toast('Neue Straßenanalyse vorgemerkt.');}});
     surfaceUpdateUi();
   }
@@ -2002,11 +2077,68 @@
     surfaceRenderOverlay();
   }
   function focusRoute(r){const g=routeLayers.get(r.id);if(!g||r.visible===false||g.getLayers().length===0)return;highlightRoute(r.id);renderRouteList();const bounds=g.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.15),{maxZoom:13,animate:true});closeMenu();}
-  function renderRouteList(){const list=$('routeList');list.replaceChildren();if(!state.routes.length)list.innerHTML='<div class="empty">Keine Routen geladen. Importiere eine GPX-, TCX- oder FIT-Datei aus Garmin Connect.</div>';
-    state.routes.forEach(r=>{const el=document.createElement('div');el.dataset.id=r.id;el.className='route-card'+(r.id===state.selectedRoute?' selected':'');el.innerHTML='<div class="route-top"><input type="color" class="route-color" title="Routenfarbe ändern" aria-label="Routenfarbe ändern" value="'+escapeHtml(r.color)+'"><div class="route-title" title="Auf die Route zoomen">'+escapeHtml(r.name)+'</div><button class="small-btn eye" data-action="visible" title="Ein- / ausblenden">'+(r.visible===false?'◌':'◉')+'</button></div><div class="route-meta">'+kmFmt(r.metrics.dist)+' km'+(r.metrics.hasElevation?' · ca. '+r.metrics.ascent+' Hm ↑':'')+' · '+r.metrics.n.toLocaleString('de-AT')+' Punkte</div>'+(r.surfaceInfo?surfaceStatsMarkup(r.surfaceInfo,true):'<div class="road-status-chip">'+escapeHtml(roadProgress.get(r.id)||'Straßenanalyse startet automatisch …')+'</div>')+'<div class="route-actions"><button class="small-btn" data-action="focus">⌖ Anzeigen</button><button class="small-btn" data-action="profile">⛰ Höhenprofil</button><button class="small-btn" data-action="stops">📍 Stopps</button><button class="small-btn" data-action="rename">✎ Name</button><button class="small-btn danger" data-action="delete">✕ Entfernen</button></div>';
-      el.querySelector('.route-title').addEventListener('click',()=>focusRoute(r));el.querySelector('input').addEventListener('input',e=>{r.color=e.target.value;drawRoutes();scheduleSave()});
-      el.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.action;if(!action)return;if(action==='focus'){if(r.visible===false){r.visible=true;drawRoutes();}focusRoute(r);}else if(action==='profile'){showElevation(r.id);}else if(action==='stops'){showStopProfile(r.id);}else if(action==='rename'){const s=prompt('Neuer Name für die Route:',r.name);if(s?.trim()){r.name=s.trim().slice(0,150);refresh();}}else if(action==='delete'){if(confirm('Route „'+r.name+'“ entfernen?')){clearStopLink();clearDetourLine();for(const key of detourResults.keys())if(key.split('|')[0]===r.id)detourResults.delete(key);state.routes=state.routes.filter(x=>x.id!==r.id);if(state.selectedRoute===r.id)state.selectedRoute=state.routes[0]?.id||null;surfaceOnRouteChanged();refresh();}}else if(action==='visible'){r.visible=r.visible===false;drawRoutes();renderRouteList();surfaceRenderOverlay();scheduleSave();}});list.append(el)});
-    $('routeCount').textContent=state.routes.length+' geladen';$('statRoutes').textContent=state.routes.length;$('statKm').textContent=kmFmt(state.routes.reduce((sum,r)=>sum+num(r.metrics.dist),0));
+  function renderRouteList(){
+    const list=$('routeList');list.replaceChildren();
+    $('uploadZone').hidden=state.routes.length>0;
+    $('routeCount').textContent=state.routes.length+' geladen';
+    $('statRoutes').textContent=state.routes.length;
+    $('statKm').textContent=kmFmt(state.routes.reduce((sum,r)=>sum+num(r.metrics.dist),0));
+    if(routeExpandedId===undefined)routeExpandedId=state.selectedRoute||state.routes[0]?.id||null;
+    if(routeExpandedId&&!state.routes.some(r=>r.id===routeExpandedId))routeExpandedId=state.selectedRoute||state.routes[0]?.id||null;
+    let rows=state.routes.map((r,index)=>({r,index})).filter(({r})=>r.name.toLocaleLowerCase('de').includes(routeSearchQuery));
+    rows.sort((a,b)=>{
+      const pins=Number(Boolean(b.r.pinned))-Number(Boolean(a.r.pinned));if(pins)return pins;
+      if(routeSortMode==='name')return a.r.name.localeCompare(b.r.name,'de');
+      if(routeSortMode==='distance')return (b.r.metrics?.dist||0)-(a.r.metrics?.dist||0);
+      return b.index-a.index;
+    });
+    $('routeShownCount').textContent=rows.length===state.routes.length?(rows.length+' Strecken'):(rows.length+' von '+state.routes.length+' Strecken');
+    if(!rows.length){list.innerHTML='<div class="empty">'+(state.routes.length?'Keine passende Strecke gefunden.':'Noch keine Routen geladen. Importiere eine GPX-, TCX- oder FIT-Datei aus Garmin Connect.')+'</div>';return;}
+    rows.forEach(({r})=>{
+      const expanded=routeExpandedId===r.id;
+      const el=document.createElement('article');el.dataset.id=r.id;
+      el.className='route-card compact'+(r.id===state.selectedRoute?' selected':'');
+      const km=kmFmt(r.metrics?.dist||0)+' km';
+      const hm=r.metrics?.hasElevation?' · '+num(r.metrics.ascent).toLocaleString('de-AT')+' Hm ↑':'';
+      const analysed=hasRoadInfo(r.surfaceInfo);
+      const note=analysed?' · Straßenanalyse ✓':roadProgress.has(r.id)?' · Analyse läuft':' ';
+      const body=expanded?'<div class="route-card-body" id="route-body-'+escapeHtml(r.id)+'">'+
+        '<div class="route-compact-intro"><span>'+num(r.metrics?.n).toLocaleString('de-AT')+' GPS-Punkte · '+(r.visible===false?'ausgeblendet':'auf Karte sichtbar')+'</span><label title="Linienfarbe"><input type="color" class="route-color" value="'+escapeHtml(r.color)+'" aria-label="Routenfarbe ändern"></label></div>'+
+        (r.surfaceInfo?'<div class="route-analysis-tabbar" role="group" aria-label="Straßenauswertung auswählen"><button type="button" data-action="surface" aria-pressed="'+String(routeDetailsMode==='surface')+'">🛣 Belag</button><button type="button" data-action="road" aria-pressed="'+String(routeDetailsMode==='road')+'">↗ Straßenart</button></div>'+surfaceStatsMarkup(r.surfaceInfo,true,routeDetailsMode):
+           '<div class="road-status-chip">'+escapeHtml(roadProgress.get(r.id)||'Straßenanalyse startet automatisch …')+'</div>')+
+        '<div class="route-actions"><button class="small-btn" data-action="focus" type="button">⌖ Anzeigen</button><button class="small-btn" data-action="profile" type="button">⛰ Höhenprofil</button><button class="small-btn" data-action="stops" type="button">📍 Stopps</button><button class="small-btn" data-action="rename" type="button">✎ Name</button><button class="small-btn danger" data-action="delete" type="button">✕ Entfernen</button></div></div>':'';
+      el.innerHTML='<div class="route-compact-top">'+
+        '<button type="button" class="route-expand" data-action="expand" aria-expanded="'+String(expanded)+'" title="Details öffnen oder schließen"><span class="route-dot" style="background:'+escapeHtml(r.color)+'"></span><span class="route-compact-text"><span class="route-compact-name">'+escapeHtml(r.name)+'</span><span class="route-compact-meta">'+km+hm+note+'</span></span><span class="route-chevron">'+(expanded?'⌃':'⌄')+'</span></button>'+
+        '<button type="button" class="route-compact-control pin" data-action="pin" aria-pressed="'+String(Boolean(r.pinned))+'" title="Als Favorit markieren oder entfernen">'+(r.pinned?'★':'☆')+'</button>'+
+        '<button type="button" class="route-compact-control eye'+(r.visible===false?' is-hidden':'')+'" data-action="visible" aria-label="Route '+(r.visible===false?'einblenden':'ausblenden')+'" title="Auf der Karte ein- oder ausblenden">'+(r.visible===false?'◌':'◉')+'</button></div>'+body;
+      el.addEventListener('input',e=>{
+        if(!e.target.matches('input.route-color'))return;
+        r.color=e.target.value;const dot=el.querySelector('.route-dot');if(dot)dot.style.background=r.color;
+        drawRoutes();scheduleSave();
+      });
+      el.addEventListener('click',e=>{
+        const action=e.target.closest('button[data-action]')?.dataset.action;if(!action)return;
+        if(action==='expand'){
+          routeExpandedId=expanded?null:r.id;
+          if(!expanded)highlightRoute(r.id);
+          renderRouteList();
+        }else if(action==='pin'){r.pinned=!r.pinned;renderRouteList();scheduleSave();}
+        else if(action==='visible'){r.visible=r.visible===false;drawRoutes();renderRouteList();surfaceRenderOverlay();scheduleSave();}
+        else if(action==='focus'){if(r.visible===false){r.visible=true;drawRoutes();}focusRoute(r);}
+        else if(action==='profile'){showElevation(r.id);}
+        else if(action==='stops'){showStopProfile(r.id);}
+        else if(action==='surface'||action==='road'){routeDetailsMode=action;renderRouteList();}
+        else if(action==='rename'){const s=prompt('Neuer Name für die Route:',r.name);if(s?.trim()){r.name=s.trim().slice(0,150);refresh();}}
+        else if(action==='delete'&&confirm('Route „'+r.name+'“ entfernen?')){
+          clearStopLink();clearDetourLine();for(const key of detourResults.keys())if(key.split('|')[0]===r.id)detourResults.delete(key);
+          state.routes=state.routes.filter(x=>x.id!==r.id);
+          if(state.selectedRoute===r.id)state.selectedRoute=state.routes[0]?.id||null;
+          if(routeExpandedId===r.id)routeExpandedId=state.selectedRoute||null;
+          surfaceOnRouteChanged();refresh();
+        }
+      });
+      list.append(el);
+    });
   }
   function refresh(){drawRoutes();renderRouteList();renderPlaces();surfaceUpdateUi();queueMissingRoadAnalyses();if(weatherEnabled)weatherOnRouteChanged();if(elevationRouteId){if(!state.routes.some(r=>r.id===elevationRouteId))closeElevation();else showElevation(elevationRouteId,{fit:false});}if(!$('stopProfileWindow').hidden){if(!state.routes.some(r=>r.id===stopProfileRouteId))closeStopProfile();else renderStopProfile();}scheduleSave();}
   function getDescendant(parent,name){return Array.from(parent.getElementsByTagNameNS('*',name));}
@@ -2034,7 +2166,7 @@
   function parseXML(text){const d=new DOMParser().parseFromString(text,'application/xml');if(d.querySelector('parsererror'))throw Error('Die XML-Datei konnte nicht gelesen werden.');return d;}
   async function parseFile(file){const name=plainName(file.name);if(file.size>70*1024*1024)throw Error('Datei ist zu groß (maximal 70 MB).');const ext=file.name.split('.').pop().toLowerCase();if(ext==='fit')return parseFit(await file.arrayBuffer(),name);const xml=parseXML(await file.text());if(xml.documentElement.localName.toLowerCase()==='gpx'||ext==='gpx')return parseGpx(xml,name);if(xml.documentElement.localName.toLowerCase()==='trainingcenterdatabase'||ext==='tcx')return parseTcx(xml,name);throw Error('Kein GPX- oder TCX-Format erkannt.');}
   async function importRoutes(files){if(!files?.length)return;const errors=[];const added=[];for(const file of [...files]){try{const results=await parseFile(file);if(!results.length){errors.push(file.name+': keine GPS-Strecke mit mindestens zwei Punkten gefunden.');continue;}for(const rt of results){const metrics=metricsFor(rt.segments);const r={id:uid(),name:rt.name||plainName(file.name),segments:rt.segments,color:colorCycle[state.routes.length%colorCycle.length],metrics,visible:true};state.routes.push(r);added.push(r);}}catch(e){errors.push(file.name+': '+e.message);}}
-    $('routeFiles').value='';if(added.length){clearStopLink();state.selectedRoute=added[added.length-1].id;refresh();const group=routeLayers.get(state.selectedRoute);if(group?.getBounds().isValid())map.fitBounds(group.getBounds().pad(.17),{maxZoom:12});selectTab('routes');closeMenu();toast(added.length+' Route(n) geladen. Du kannst sie einzeln anzeigen und vergleichen.');}
+    $('routeFiles').value='';if(added.length){clearStopLink();state.selectedRoute=added[added.length-1].id;routeExpandedId=state.selectedRoute;routeSearchQuery='';$('routeSearch').value='';refresh();const group=routeLayers.get(state.selectedRoute);if(group?.getBounds().isValid())map.fitBounds(group.getBounds().pad(.17),{maxZoom:12});selectTab('routes');closeMenu();toast(added.length+' Route(n) geladen. Du kannst sie einzeln anzeigen und vergleichen.');}
     if(errors.length){toast(errors.slice(0,2).join(' · ')+(errors.length>2?' …':''),true);console.warn('Importfehler:',errors)}
   }
   async function searchLocation(){const q=$('locationSearch').value.trim();if(!q)return;const b=$('searchLocation');b.disabled=true;b.textContent='…';try{const res=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({format:'jsonv2',q,limit:'5',addressdetails:'0'}).toString(),{headers:{'Accept':'application/json'}});if(!res.ok)throw Error('Suchdienst nicht erreichbar');const locations=await res.json();if(!locations.length){toast('Keinen passenden Ort gefunden.',true);return;}const first=locations[0];const bb=first.boundingbox?.map(Number);if(bb?.every(Number.isFinite)){map.fitBounds([[bb[0],bb[2]],[bb[1],bb[3]]],{maxZoom:13});}else map.setView([Number(first.lat),Number(first.lon)],11);closeMenu();toast('Gefunden: '+first.display_name.split(',').slice(0,3).join(','));}catch(e){toast('Ortssuche fehlgeschlagen: '+e.message,true);}finally{b.disabled=false;b.textContent='↵';}}
@@ -2395,6 +2527,9 @@
     $('findRoutePois').addEventListener('click',findPoisAlongRoute);
     $('detourProvider').addEventListener('change',e=>{$('orsKeyWrap').hidden=e.target.value!=='ors';clearDetourLine();renderPlaces();});
     $('filterPlaces').addEventListener('change',renderPlaces);$('searchPois').addEventListener('click',findPois);$('clearSearchInSidebar').addEventListener('click',()=>clearPoiResults());$('clearSearchOnMap').addEventListener('click',()=>clearPoiResults());
+    $('routeSearch').addEventListener('input',e=>{routeSearchQuery=e.target.value.trim().toLocaleLowerCase('de');renderRouteList();});
+    $('routeSort').addEventListener('change',e=>{routeSortMode=e.target.value;renderRouteList();});
+    $('routeImportSmall').addEventListener('click',()=>$('routeFiles').click());
     $('headerUpload').addEventListener('click',()=>$('routeFiles').click());$('uploadZone').addEventListener('click',()=>$('routeFiles').click());$('uploadZone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('routeFiles').click();}});$('routeFiles').addEventListener('change',e=>importRoutes(e.target.files));
     $('saveBackup').addEventListener('click',saveBackup);$('loadBackup').addEventListener('click',()=>$('backupFile').click());$('backupFile').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''});
     $('searchLocation').addEventListener('keydown',e=>{if(e.key==='Enter')searchLocation()});$('searchLocation').addEventListener('click',e=>e.stopPropagation());$('searchLocation').addEventListener('mousedown',e=>e.stopPropagation());
