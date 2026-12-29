@@ -126,7 +126,7 @@
     .route-found-row button.ghost{background:#193840;border-color:#41616c}
 
 
-    /* V1.11.0 – Navigationsroute von der aktuellen GPS-Position zur Versorgung. */
+    /* V1.12.0 – Navigationsroute von der aktuellen GPS-Position zur Versorgung. */
     .live-route-map{position:absolute;z-index:970;bottom:23px;left:18px;width:min(365px,calc(100% - 36px));max-height:min(350px,60vh);overflow-y:auto;background:#112831f5;border:1px solid #679697;border-radius:16px;box-shadow:0 15px 50px #000b;padding:12px 14px;color:#eef6f4;backdrop-filter:blur(8px)}
     .live-route-map[hidden]{display:none!important}.live-route-map-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.live-route-map-title strong{font-size:13px;overflow-wrap:anywhere;line-height:1.45}.live-route-map .live-route-close{flex:none;background:#294850;border:1px solid #4d727c;color:#fff;border-radius:8px;min-height:36px;min-width:36px;font-size:19px;cursor:pointer}
     .live-route-stats{display:flex;gap:8px;margin:9px 0}.live-route-stats span{font-size:12px;background:#1a3b44;border-radius:8px;padding:8px 10px;font-weight:750}.live-route-note{font-size:10px;line-height:1.5;color:#bacfd2;margin:8px 0}
@@ -343,6 +343,33 @@
     .planner-map-bar button:disabled,.planner-controls button:disabled{opacity:.52}
     @media(max-width:780px){.planner-map-bar{bottom:59px;gap:5px;padding:8px}.planner-map-bar button{font-size:10px;padding:8px;min-height:41px}.planner-launch{display:block}.planner-launch .btn{width:100%}.planner-launch-note{margin-top:5px}.planner-steps{max-height:160px}}
 
+
+    /* V1.12 · kompakte Live-Analyse im Routenplaner */
+    #mapArea.planner-active .road-view-switch,#mapArea.planner-active .surface-summary-map{display:none!important}
+    .planner-marker.via{background:#96dce5}
+    .planner-preview-box{margin:11px 0;padding:11px;border:1px solid #47717a;border-radius:13px;background:#102832}
+    .planner-preview-head{font-size:12px;font-weight:800;color:#e3f7ef;margin-bottom:8px}
+    .planner-preview-buttons{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+    .planner-preview-buttons button,.planner-quickbar button{border:1px solid #476873;background:#1a3a44;color:#e1eff0;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:750;min-height:39px;touch-action:manipulation}
+    .planner-preview-buttons button[aria-pressed="true"],.planner-quickbar button[aria-pressed="true"]{background:#89dfdf;color:#092d34;border-color:#bcf5f2}
+    .planner-preview-buttons button:disabled,.planner-quickbar button:disabled{opacity:.5}
+    .planner-preview-status{font-size:10px;color:#b1cccf;line-height:1.55;padding:5px 0}
+    .planner-preview-stats{font-size:11px;color:#dcece9;line-height:1.5;max-height:230px;overflow:auto}
+    .planner-preview-stats .road-stat-compact{margin:8px 0}
+    .planner-climb-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin-top:8px}
+    .planner-climb-preview button{border:1px solid #4e6a76;border-radius:9px;background:#1d3b44;color:#d5f1ed;padding:8px 9px;text-align:left;font-size:11px;line-height:1.55}
+    .planner-poi-panel{margin:12px 0 2px;padding:10px;border:1px solid #415d67;border-radius:12px;background:#142b34}
+    .planner-poi-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .planner-poi-controls select{flex:1;min-width:110px;padding:9px 8px;border:1px solid #50717c;border-radius:8px;background:#0d222b;color:white;font-size:11px}
+    .planner-poi-controls button{min-height:39px;padding:8px 10px;border:1px solid #5b7d75;border-radius:9px;background:#2c5551;color:#e8f4ef;font-size:11px;font-weight:750}
+    .planner-poi-items{max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+    .planner-poi-item{border:1px solid #3b5860;border-radius:9px;padding:8px;background:#0e2630;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 9px;align-items:center}
+    .planner-poi-item strong{display:block;color:#e5f5ee;font-size:11px;overflow-wrap:anywhere}.planner-poi-item small{display:block;color:#abc4c9;font-size:10px;margin-top:3px}
+    .planner-poi-item-actions{display:flex;gap:5px}.planner-poi-item-actions button{background:#29434c;color:#e8f7f6;border:1px solid #56727b;border-radius:7px;min-height:33px;padding:6px;font-size:10px;font-weight:750}
+    .planner-quickbar{position:absolute;z-index:741;bottom:153px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 8px;background:#122831ee;color:#d9eeeb;border:1px solid #4e7077;box-shadow:0 10px 24px #0007;border-radius:12px;max-width:calc(100% - 18px);backdrop-filter:blur(8px)}
+    .planner-quickbar[hidden]{display:none!important}.planner-quickbar button{white-space:nowrap;min-height:36px;padding:7px 9px}
+    @media(max-width:780px){.planner-quickbar{bottom:171px;gap:4px;padding:5px;max-width:calc(100% - 12px);width:max-content}.planner-quickbar button{font-size:10px;min-height:39px;padding:7px 8px}.planner-preview-box{padding:9px}.planner-poi-items{max-height:180px}}
+    @media(max-width:385px){.planner-quickbar{bottom:186px}.planner-quickbar button{font-size:9.5px;padding:7px 6px}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -394,6 +421,26 @@
         <div class="planner-steps" id="plannerSteps"><div class="empty">Noch keine Punkte gesetzt.</div></div>
         <div class="planner-controls"><button type="button" class="btn" id="plannerGps">⌖ GPS als Start</button><button type="button" class="btn" id="plannerUndo">↶ Rückgängig</button><button type="button" class="btn" id="plannerSwap">⇆ Start/Ziel</button><button type="button" class="btn" id="plannerReset">✕ Leeren</button></div>
         <div class="planner-summary" id="plannerSummary" hidden></div>
+        <section class="planner-preview-box" id="plannerPreviewBox" aria-label="Kartenanalyse des Routenentwurfs">
+          <div class="planner-preview-head">🗺 Routenanalyse beim Planen</div>
+          <div class="planner-preview-buttons" id="plannerPreviewButtons">
+            <button type="button" data-planner-mode="surface" aria-pressed="false">🛣 Belag</button>
+            <button type="button" data-planner-mode="road" aria-pressed="false">↗ Straßenart</button>
+            <button type="button" data-planner-mode="climb" aria-pressed="false">⛰ Anstiege</button>
+          </div>
+          <div class="planner-preview-status" id="plannerPreviewStatus">Nach der Berechnung werden Belag, Straßenart und Anstiege geladen. Mit den drei Schaltern wechselst du die Kartenfarben.</div>
+          <div class="planner-preview-stats" id="plannerPreviewStats"></div>
+          <section class="planner-poi-panel" aria-label="Versorgungsstellen beim Planen">
+            <strong>💧 Versorgung entlang der neuen Route</strong>
+            <div class="planner-poi-controls">
+              <select id="plannerPoiCategory" aria-label="Versorgungsart"><option value="essentials">Wasser, Einkauf, Tankstellen</option><option value="all">Alle Versorgungsarten</option><option value="water">Nur Trinkwasser</option><option value="shop">Nur Supermärkte</option><option value="fuel">Nur Tankstellen</option><option value="cafe">Nur Cafés</option><option value="bike">Nur Radservice</option></select>
+              <select id="plannerPoiRadius" aria-label="Umkreis"><option value="300">300 m</option><option value="600" selected>600 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select>
+              <button type="button" id="plannerSearchPoi">⌕ Versorgung suchen</button>
+            </div>
+            <p class="planner-preview-status" id="plannerPoiStatus">Berechne eine Route, um gespeicherte Stopps zu sehen und neue Versorgung zu suchen.</p>
+            <div class="planner-poi-items" id="plannerPoiItems"></div>
+          </section>
+        </section>
         <p class="planner-status" id="plannerStatus" role="status">Klicke zum Planen auf die Karte.</p>
         <div class="planner-controls"><button type="button" class="btn primary" id="plannerCalculate">↗ Fahrradroute berechnen</button><button type="button" class="btn" id="plannerSave">✓ Route speichern</button><button type="button" class="btn" id="plannerGpx">↓ GPX exportieren</button></div>
       </section>
@@ -507,11 +554,12 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.11.0</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.12.0</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
     <div class="map-search"><div class="search-box"><span>⌕</span><input id="locationSearch" aria-label="Ort weltweit suchen" placeholder="Ort oder Region suchen…" autocomplete="off"><button id="searchLocation" title="Suchen" aria-label="Ort suchen">↵</button></div><button id="mapAdd" class="map-btn" type="button">＋ Ort markieren</button></div>
+    <div class="planner-quickbar" id="plannerQuickBar" hidden aria-label="Kartenansicht des Routenentwurfs"><button type="button" data-planner-mode="surface" aria-pressed="false">🛣 Belag</button><button type="button" data-planner-mode="road" aria-pressed="false">↗ Straße</button><button type="button" data-planner-mode="climb" aria-pressed="false">⛰ Anstiege</button><button type="button" id="plannerQuickPoi">💧 Versorgung</button></div>
     <div class="planner-map-bar" id="plannerMapBar" hidden aria-label="Routenplanung auf der Karte"><span id="plannerMapHint" class="planner-map-hint">Karte berühren: Start festlegen</span><button type="button" id="plannerMapUndo">↶ Zurück</button><button class="planner-apply" type="button" id="plannerMapCalc">↗ Berechnen</button><button type="button" id="plannerMapList">☷ Punkte</button><button type="button" id="plannerMapFinish">✕ Schließen</button></div>
     <div class="search-results-toolbar" id="searchResultsToolbar" hidden><span id="searchResultsCount">Suchergebnisse</span><button id="clearSearchOnMap" type="button" title="Suchergebnisse von der Karte entfernen">✕ Treffer ausblenden</button></div>
     <label class="map-style-switch" for="mapStyle">🗺️ Karte: <select id="mapStyle" aria-label="Kartenstil wählen"><option value="liberty">Straßenkarte</option><option value="positron">Hell / schlicht</option><option value="topo">Topografie</option></select></label>
@@ -591,6 +639,8 @@
   let routeExpandedId=undefined, routeSearchQuery='', routeSortMode='latest', routeDetailsMode='surface';
   let plannerActive=false,plannerPoints=[],plannerLine=null,plannerMarkers=null,plannerRoute=null,plannerEditingId=null;
   let plannerRequestId=0,plannerAbort=null,plannerBusy=false,plannerAutoTimer=null,plannerLastRequest=0;
+  let plannerPreviewMode=null,plannerPreviewLayer=null,plannerAnalysisAbort=null;
+  let plannerPoiLayer=null,plannerPoiAbort=null,plannerPoiSerial=0,plannerPoiMatches=new Map(),plannerPoiBusy=false;
   const routeLayers = new Map(),placeLayers=new Map();
   const routeMeasureCache=new WeakMap();
   let stopLinkLine=null,stopLinkPoint=null;
@@ -1970,7 +2020,7 @@
   }
   function surfaceClearOverlay(){if(map&&surfaceOverlay){map.removeLayer(surfaceOverlay);surfaceOverlay=null;}}
   function surfaceRenderOverlay(){
-    surfaceClearOverlay();if(!surfaceEnabled||!map)return;
+    surfaceClearOverlay();if(!surfaceEnabled||!map||plannerActive)return;
     const route=activeStopRoute();if(!route?.surfaceInfo||route.visible===false)return;
     const info=route.surfaceInfo;
     if(surfaceMapMode==='road'&&!hasRoadInfo(info))return;
@@ -2036,22 +2086,24 @@
       }
     }finally{roadWorkerActive=false;surfaceRouteId=null;surfaceUpdateUi();}
   }
-  async function surfaceAnalyzeRouteDirect(route,id){
+  async function surfaceAnalyzeRouteDirect(route,id,{draft=false,signal=null,progress=null}={}){
     const points=surfaceRoutePoints(route);
     if(points.length<2)throw Error('Nicht genug GPS-Punkte');
     const batchSize=65,blocks=Math.ceil(points.length/(batchSize-1)),seen=new Set(),ways=[];
     let succeeded=0,failed=0,consecutiveFails=0;
     for(let bi=0;bi<blocks;bi++){
-      if(!state.routes.includes(route))return null;
+      if(signal?.aborted)throw new DOMException('Abgebrochen','AbortError');
+      if(!draft&&!state.routes.includes(route))return null;
       const slice=points.slice(bi*(batchSize-1),bi*(batchSize-1)+batchSize);
       if(slice.length<2)continue;
-      roadProgress.set(id,'Straßenanalyse '+(bi+1)+'/'+blocks+' · '+route.name);
-      if(id===activeStopRoute()?.id)surfaceUpdateUi();
+      const msg='Straßenanalyse '+(bi+1)+'/'+blocks+' · '+route.name;
+      if(draft)progress?.(msg);
+      else{roadProgress.set(id,msg);if(id===activeStopRoute()?.id)surfaceUpdateUi();}
       try{
-        const elements=await surfaceFetchWays(slice,null);
+        const elements=await surfaceFetchWays(slice,signal);
         succeeded++;consecutiveFails=0;
         for(const way of elements){if(way.type!=='way'||!way.id||seen.has(way.id)||!Array.isArray(way.geometry))continue;seen.add(way.id);ways.push(way);}
-      }catch(err){failed++;consecutiveFails++;console.warn('OSM-Straßenabfrage',bi,err);if(consecutiveFails>=2)break;}
+      }catch(err){if(signal?.aborted)throw err;failed++;consecutiveFails++;console.warn('OSM-Straßenabfrage',bi,err);if(consecutiveFails>=2)break;}
       if(bi+1<blocks)await new Promise(r=>setTimeout(r,420));
     }
     if(!succeeded)throw Error('OpenStreetMap/Overpass nicht erreichbar');
@@ -2088,7 +2140,7 @@
       // Nur die zusätzlich gezeichneten, nicht anklickbaren Farbstücke entfernen.
       // Die Originalroute samt Popup bleibt bestehen.
       for(const layer of group.getLayers())if(layer._veloGradeOverlay)group.removeLayer(layer);
-      const active=elevationGradeColors && !surfaceEnabled && rid===state.selectedRoute && route.metrics?.hasElevation;
+      const active=elevationGradeColors && !surfaceEnabled && !plannerActive && rid===state.selectedRoute && route.metrics?.hasElevation;
       for(const layer of group.getLayers()){
         if(!layer._veloRouteBase)continue;
         layer.setStyle({color:active?neutralGradeColor:route.color,
@@ -2695,12 +2747,234 @@
   function saveBackup(){const date=new Date().toISOString().slice(0,10);download('VeloAtlas-Urlaubsplanung-'+date+'.json',JSON.stringify(exportObject()),'application/json');toast('Backup heruntergeladen. Die JSON-Datei enthält deine Routen und Stopps.');}
   async function importBackup(file){try{if(file.size>100*1024*1024)throw Error('Backup ist zu groß.');const loaded=JSON.parse(await file.text());if(loaded?.app!=='VeloAtlas'||!Array.isArray(loaded.routes)||!Array.isArray(loaded.places))throw Error('Keine gültige VeloAtlas-Backup-Datei.');if(loaded.routes.some(r=>!validRoute(r))||loaded.places.some(p=>!validPlace(p)))throw Error('Backup enthält ungültige Orts- oder Routendaten.');if(state.routes.length+state.places.length&&!confirm('Aktuelle Planung durch das Backup ersetzen?'))return;clearStopLink();const routeIDs=new Map(),placeIDs=new Map();state.routes=loaded.routes.map(r=>{const id=uid();routeIDs.set(r.id,id);return {...r,id,color:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:colorCycle[0],metrics:metricsFor(r.segments),visible:r.visible!==false}});state.places=loaded.places.map(p=>{const id=uid();placeIDs.set(p.id,id);return {...p,id,category:categories[p.category]?p.category:'other'}});state.selectedRoute=state.routes[0]?.id||null;detourResults.clear();for(const entry of (Array.isArray(loaded.detours)?loaded.detours:[])){if(!Array.isArray(entry)||entry.length!==2)continue;const [k,v]=entry;if(typeof k!=='string'||!Number.isFinite(v?.km)||v.km<0||v.km>500)continue;const parts=k.split('|');if(parts.length!==5||!routeIDs.has(parts[0])||!placeIDs.has(parts[1]))continue;parts[0]=routeIDs.get(parts[0]);parts[1]=placeIDs.get(parts[1]);detourResults.set(parts.join('|'),{...v,routeId:parts[0],placeId:parts[1]});}refresh();if(Array.isArray(loaded.view?.center)&&loaded.view.center.length===2&&loaded.view.center.every(Number.isFinite)&&Number.isFinite(loaded.view.zoom))map.setView(loaded.view.center,loaded.view.zoom);else if(state.routes.length)focusRoute(state.routes[0]);toast('Backup geladen: '+state.routes.length+' Routen und '+state.places.length+' Stopps.');}catch(e){toast('Backup konnte nicht geladen werden: '+e.message,true);}}
 
+  // --- Routenplaner Live-Vorschau: Belag, Straßenart, Anstiege und Versorgung ---
+  function plannerDraftRoute(){
+    if(!plannerRoute)return null;
+    return {name:$('plannerName').value||'Routenentwurf',segments:[plannerRoute.geometry],metrics:metricsFor([plannerRoute.geometry])};
+  }
+  function plannerCancelEnrichment(){
+    if(plannerAnalysisAbort){plannerAnalysisAbort.abort();plannerAnalysisAbort=null;}
+    if(plannerPoiAbort){plannerPoiAbort.abort();plannerPoiAbort=null;}
+    plannerPoiSerial++;plannerPoiBusy=false;
+    plannerPoiMatches.clear();
+    plannerPoiLayer?.clearLayers();
+    plannerPreviewLayer?.clearLayers();
+    $('plannerPoiItems').replaceChildren();
+    $('plannerPoiStatus').textContent='Route berechnen, um Versorgung entlang der Strecke zu finden.';
+    $('plannerPreviewStats').replaceChildren();
+    $('plannerPreviewStatus').textContent='Nach der Berechnung werden Straßen und Anstiege analysiert.';
+    $('plannerSearchPoi').disabled=false;$('plannerSearchPoi').textContent='⌕ Versorgung suchen';
+    plannerUpdateModeButtons();
+  }
+  function plannerUpdateModeButtons(){
+    document.querySelectorAll('[data-planner-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(plannerPreviewMode===btn.dataset.plannerMode)));
+  }
+  function plannerSetMode(mode){
+    plannerPreviewMode=plannerPreviewMode===mode?null:mode;
+    plannerUpdateModeButtons();plannerRenderOverlay();plannerRenderStats();
+  }
+  function plannerRenderOverlay(){
+    if(!map)return;
+    if(!plannerPreviewLayer)plannerPreviewLayer=L.layerGroup().addTo(map);
+    plannerPreviewLayer.clearLayers();
+    if(plannerLine)plannerLine.setStyle({color:plannerPreviewMode?'#889aa4':'#19b6d2',weight:7,opacity:.98});
+    if(!plannerActive||!plannerRoute||!plannerPreviewMode)return;
+    const route=plannerDraftRoute();if(!route)return;
+    const info=plannerRoute.surfaceInfo,mode=plannerPreviewMode;
+    const lines=[];
+    if((mode==='surface'||mode==='road')&&info){
+      const isRoad=mode==='road',codebook=isRoad?ROAD_CODES:SURFACE_CODES,colors=isRoad?ROAD_VIEW_TYPES:SURFACE_TYPES;
+      const codes=isRoad?info.roadCodes?.[0]:info.codes?.[0],seg=route.segments[0];
+      if(Array.isArray(codes)&&codes.length===seg.length-1){
+        let chain=[],lastColor=null;
+        const flush=()=>{if(chain.length>1)lines.push(L.polyline(chain,{color:lastColor,weight:8,opacity:.96,interactive:false,lineCap:'round',lineJoin:'round'}));chain=[];};
+        for(let i=1;i<seg.length;i++){
+          const source=codebook[codes[i-1]]||'unknown';
+          const category=isRoad?roadViewGroup(source):source;
+          const color=colors[category]?.color||'#8997a2';
+          if(color!==lastColor||distance(seg[i-1],seg[i])>.5){flush();chain=[[seg[i-1][0],seg[i-1][1]]];lastColor=color;}
+          chain.push([seg[i][0],seg[i][1]]);
+        }
+        flush();
+      }
+    }else if(mode==='climb'&&plannerRoute.profile){
+      let chain=[],lastColor=null,lastKm=null;
+      const flush=()=>{if(chain.length>1)lines.push(L.polyline(chain,{color:lastColor,weight:8,opacity:1,interactive:false,lineJoin:'round',lineCap:'round'}));chain=[];lastColor=null;lastKm=null;};
+      for(const item of plannerRoute.profile.gradeSegments||[]){
+        if(!item.color){flush();continue;}
+        if(item.color!==lastColor||lastKm===null||Math.abs(item.a.km-lastKm)>0.00001){flush();lastColor=item.color;chain=[[item.a.lat,item.a.lng]];}
+        chain.push([item.b.lat,item.b.lng]);lastKm=item.b.km;
+      }
+      flush();
+    }
+    lines.forEach(line=>line.addTo(plannerPreviewLayer));
+    plannerPreviewLayer.bringToFront?.();plannerMarkers?.eachLayer(m=>m.bringToFront?.());
+  }
+  function plannerRenderStats(){
+    const root=$('plannerPreviewStats');root.replaceChildren();
+    if(!plannerRoute){root.textContent='Noch kein berechneter Entwurf.';return;}
+    const info=plannerRoute.surfaceInfo,profile=plannerRoute.profile;
+    let html='';
+    if(plannerPreviewMode==='surface')html=info?surfaceStatsMarkup(info,true,'surface'):'Straßenbelag wird ermittelt oder ist momentan nicht verfügbar.';
+    else if(plannerPreviewMode==='road')html=info?surfaceStatsMarkup(info,true,'road'):'Straßenarten werden ermittelt oder sind momentan nicht verfügbar.';
+    else if(plannerPreviewMode==='climb'){
+      if(profile?.drawable){
+        const climbs=profile.climbs||[];
+        html='<b>'+climbs.length+' erkannte Anstiege</b> · Höhendaten aus '+escapeHtml(plannerRoute.heightSource||'Routingdienst')+ '.<div class="planner-climb-preview">'+
+          (climbs.length?climbs.map((c,i)=>'<button type="button" data-p-climb="'+i+'"><strong>⛰ Anstieg '+(i+1)+'</strong><br>ab km '+kmFmt(c.startKm)+' · '+kmFmt(c.lengthKm)+' km<br>Ø '+c.avgPct.toFixed(1)+' % · '+Math.round(c.gainM)+' Hm</button>').join(''):'Keine längeren Anstiege nach den aktuellen Grenzwerten erkannt.')+'</div>';
+      }else html='Höhendaten werden ermittelt oder sind momentan nicht verfügbar.';
+    }else html='<span style="color:#a7c7c9">Türkise Linie: Routenentwurf. Belag, Straßenart und Anstiege lassen sich oben einzeln einschalten.</span>';
+    root.innerHTML=html;
+  }
+  // Geländehöhen stichprobenartig entlang der Strecke anfragen und linear ergänzen.
+  // 90-m-DEM: echte Kurzrampen werden nicht zuverlässig aufgelöst.
+  async function plannerFillHeights(geometry,signal){
+    const cumulative=[0];for(let i=1;i<geometry.length;i++)cumulative.push(cumulative[i-1]+distance(geometry[i-1],geometry[i]));
+    const total=cumulative.at(-1),count=Math.max(2,Math.min(190,Math.ceil(total/.30)+1));
+    const samples=[];let cursor=0;
+    for(let i=0;i<count;i++){
+      const target=total*i/(count-1);
+      while(cursor<cumulative.length-2&&cumulative[cursor+1]<target)cursor++;
+      const d=cumulative[cursor+1]-cumulative[cursor]||1,t=Math.max(0,Math.min(1,(target-cumulative[cursor])/d));
+      samples.push({km:target,lat:geometry[cursor][0]+t*(geometry[cursor+1][0]-geometry[cursor][0]),lon:geometry[cursor][1]+t*(geometry[cursor+1][1]-geometry[cursor][1])});
+    }
+    const heights=[];
+    for(let i=0;i<samples.length;i+=75){
+      if(signal.aborted)throw new DOMException('Abgebrochen','AbortError');
+      const batch=samples.slice(i,i+75);
+      const q='latitude='+batch.map(p=>p.lat.toFixed(5)).join(',')+'&longitude='+batch.map(p=>p.lon.toFixed(5)).join(',');
+      const response=await fetch('https://api.open-meteo.com/v1/elevation?'+q,{signal});
+      if(!response.ok)throw Error('Höhendienst HTTP '+response.status);
+      const data=await response.json();
+      if(!Array.isArray(data.elevation)||data.elevation.length!==batch.length)throw Error('Ungültige Höhenantwort');
+      heights.push(...data.elevation.map(Number));
+    }
+    if(heights.some(h=>!Number.isFinite(h)||h< -500||h>9000))throw Error('Geländehöhen unvollständig');
+    let j=0;
+    return geometry.map((p,i)=>{
+      const x=cumulative[i];while(j<samples.length-2&&samples[j+1].km<x)j++;
+      const t=Math.max(0,Math.min(1,(x-samples[j].km)/(samples[j+1].km-samples[j].km||1)));
+      return [p[0],p[1],heights[j]+t*(heights[j+1]-heights[j])];
+    });
+  }
+  function plannerStartEnrichment(serial){
+    if(!plannerRoute)return;
+    if(plannerAnalysisAbort)plannerAnalysisAbort.abort();
+    const controller=new AbortController();plannerAnalysisAbort=controller;
+    const draft=plannerRoute;
+    const valid=()=>plannerActive&&plannerRoute===draft&&plannerRequestId===serial&&!controller.signal.aborted;
+    plannerPoiMatches.clear();plannerPoiLayer?.clearLayers();plannerRenderPoiResults();
+    $('plannerPreviewStatus').textContent='Straßenanalyse und Höhenwerte werden geladen …';
+    plannerRenderStats();plannerRenderOverlay();
+    // Gespeicherte Stopps sind sofort sichtbar. OSM-Orte folgen nur auf ausdrückliche Suche.
+    plannerAddSavedPois();
+    const draftRoute=plannerDraftRoute();
+    (async()=>{
+      try{
+        const info=await surfaceAnalyzeRouteDirect(draftRoute,'planner-draft',{draft:true,signal:controller.signal,progress:s=>{if(valid())$('plannerPreviewStatus').textContent=s;}});
+        if(!valid())return;
+        draft.surfaceInfo=info;
+        $('plannerPreviewStatus').textContent='Straßenbelag und Straßenarten verfügbar. Fehlende OSM-Daten bleiben unbekannt.';
+        plannerRenderOverlay();plannerRenderStats();
+      }catch(e){if(!valid())return;console.warn('Planer Straßenanalyse',e);$('plannerPreviewStatus').textContent='Straßendaten nicht erreichbar; du kannst später erneut berechnen.';plannerRenderStats();}
+    })();
+    (async()=>{
+      try{
+        if(!draft.geometry.every(p=>Number.isFinite(p[2]))){
+          $('plannerPreviewStatus').textContent='Höhenwerte und Straßendaten werden ermittelt …';
+          draft.geometry=await plannerFillHeights(draft.geometry,controller.signal);
+          draft.heightSource='Open-Meteo Geländemodell (geschätzt)';
+        }else draft.heightSource='openrouteservice';
+        if(!valid())return;
+        const withHeights={segments:[draft.geometry]};
+        const profile=elevationForRoute(withHeights);
+        Object.assign(profile,computeClimbData(profile));draft.profile=profile;
+        plannerRenderOverlay();plannerRenderStats();
+      }catch(e){if(!valid())return;console.warn('Planer Höhenanalyse',e);draft.heightError=e.message;plannerRenderStats();}
+    })();
+  }
+  function plannerAddSavedPois(){
+    if(!plannerRoute)return;
+    const route=plannerDraftRoute(),radius=Number($('plannerPoiRadius').value)||600;
+    for(const p of state.places){
+      const hit=nearestRoutePoint(p,route);
+      if(!hit||hit.offsetM>radius)continue;
+      plannerPoiMatches.set('saved:'+p.id,{...p,hit,source:'saved'});
+    }
+    plannerRenderPoiResults();
+  }
+  function plannerRenderPoiResults(){
+    const root=$('plannerPoiItems');root.replaceChildren();
+    if(!plannerPoiLayer)plannerPoiLayer=L.layerGroup().addTo(map);
+    plannerPoiLayer.clearLayers();
+    const items=[...plannerPoiMatches.values()].sort((a,b)=>a.hit.km-b.hit.km);
+    if(!items.length){if(!plannerPoiBusy)$('plannerPoiStatus').textContent='Noch keine Versorgungsorte im gewählten Korridor. Über „Versorgung suchen“ OSM-Orte abrufen.';return;}
+    if(!plannerPoiBusy)$('plannerPoiStatus').textContent=items.length+' Orte entlang des Routenentwurfs · nach Kilometern sortiert.';
+    for(const p of items.slice(0,80)){
+      const icon=iconFor(p.category,true),marker=L.marker([p.lat,p.lon],{icon}).addTo(plannerPoiLayer);
+      marker.on('click',e=>L.DomEvent.stopPropagation(e));
+      marker.bindPopup('<strong>'+escapeHtml(p.name)+'</strong><br>km '+kmFmt(p.hit.km)+' · '+escapeHtml(stopDistanceText(p.hit))+' Luftlinie zur Route');
+      const row=document.createElement('div');row.className='planner-poi-item';
+      const label=document.createElement('div');label.innerHTML='<strong>'+escapeHtml(categories[p.category]?.[0]||'📌')+' '+escapeHtml(p.name)+'</strong><small>km '+kmFmt(p.hit.km)+' · '+escapeHtml(stopDistanceText(p.hit))+' Luftlinie'+(p.source==='saved'?' · gespeichert':' · OSM-Suchtreffer')+'</small>';
+      const actions=document.createElement('div');actions.className='planner-poi-item-actions';
+      const show=document.createElement('button');show.type='button';show.textContent='⌖';show.title='Auf Karte zeigen';show.addEventListener('click',()=>{map.setView([p.lat,p.lon],Math.max(map.getZoom(),14));marker.openPopup();closeMenu();});
+      const via=document.createElement('button');via.type='button';via.textContent='+ Zwischenziel';via.title='Ort als Zwischenziel aufnehmen';via.addEventListener('click',()=>{if(plannerPoints.length>=12){toast('Maximal 12 Routenpunkte.',true);return;}plannerPoints.splice(Math.max(1,plannerPoints.length-1),0,{lat:p.lat,lon:p.lon});plannerChanged();toast('Zwischenziel hinzugefügt. Route wird neu berechnet.');closeMenu();});
+      actions.append(show,via);row.append(label,actions);root.append(row);
+    }
+  }
+  async function plannerSearchPois(){
+    if(!plannerRoute){toast('Zuerst eine Fahrradroute berechnen.',true);return;}
+    if(plannerPoiBusy){plannerPoiAbort?.abort();return;}
+    const draft=plannerRoute,route=plannerDraftRoute(),radius=Number($('plannerPoiRadius').value)||600;
+    const queries=corridorQueries(route,radius,$('plannerPoiCategory').value);
+    if(!queries.length){toast('Zu wenige Streckenpunkte für die Suche.',true);return;}
+    // Öffentliche Overpass-Server sind keine unbegrenzte POI-Datenbank.
+    if(queries.length>16){$('plannerPoiStatus').textContent='Zu lange Route für eine Suche. Bitte Route in kleinere Tagesetappen aufteilen.';return;}
+    const ctrl=new AbortController();plannerPoiAbort=ctrl;const serial=++plannerPoiSerial;
+    const current=()=>plannerActive&&draft===plannerRoute&&serial===plannerPoiSerial&&!ctrl.signal.aborted;
+    plannerPoiBusy=true;$('plannerSearchPoi').textContent='✕ Suche abbrechen';$('plannerPoiStatus').textContent='Versorgung wird gesucht …';
+    const seen=new Set([...plannerPoiMatches.keys()]);let failures=0;
+    try{
+      for(let i=0;i<queries.length;i++){
+        if(!current())return;
+        $('plannerPoiStatus').textContent='Suche '+(i+1)+'/'+queries.length+' · '+plannerPoiMatches.size+' Orte';
+        let payload=null;
+        for(const endpoint of ['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter']){
+          if(!current())return;
+          try{
+            const res=await fetch(endpoint,{method:'POST',body:new URLSearchParams({data:queries[i]}),signal:ctrl.signal});
+            if(!res.ok)throw Error('HTTP '+res.status);
+            payload=await res.json();break;
+          }catch(err){if(ctrl.signal.aborted)return;console.warn('Versorgungsabfrage',err);}
+        }
+        if(!payload){failures++;continue;}
+        for(const el of payload.elements||[]){
+          const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,id=el.type+'/'+el.id;
+          if(!Number.isFinite(lat)||!Number.isFinite(lon)||seen.has(id))continue;
+          const hit=nearestRoutePoint({lat,lon},route);
+          if(!hit||hit.offsetM>radius)continue;
+          seen.add(id);
+          const tags=el.tags||{},category=categorisePoi(tags);
+          plannerPoiMatches.set(id,{id,lat,lon,name:tags.name||categories[category]?.[1]||'Versorgung',category,hit,source:'osm'});
+          if(plannerPoiMatches.size>=180)break;
+        }
+        plannerRenderPoiResults();
+        if(plannerPoiMatches.size>=180)break;
+        if(i<queries.length-1)await new Promise(r=>setTimeout(r,850));
+      }
+      if(current())$('plannerPoiStatus').textContent=plannerPoiMatches.size+' Orte gefunden'+(failures?' · '+failures+' Abschnitte nicht erreichbar':'')+' · Antippen, um sie als Zwischenziel einzufügen.';
+    }finally{
+      if(serial===plannerPoiSerial){plannerPoiBusy=false;plannerPoiAbort=null;$('plannerSearchPoi').textContent='⌕ Versorgung suchen';}
+    }
+  }
+
   // --- Routenplaner: Entwürfe bleiben flüchtig, erst "Speichern" übernimmt sie in die Routenbibliothek. ---
   function plannerInfo(message,isError=false){const el=$('plannerStatus');el.textContent=message;el.classList.toggle('error',isError);}
   function plannerInvalidate(){
     plannerRequestId++;
     if(plannerAbort){plannerAbort.abort();plannerAbort=null;}
     clearTimeout(plannerAutoTimer);plannerBusy=false;plannerRoute=null;
+    plannerCancelEnrichment();
     if(plannerLine&&map){map.removeLayer(plannerLine);plannerLine=null;}
     $('plannerSummary').hidden=true;
   }
@@ -2708,7 +2982,9 @@
     if(!map)return;
     $('plannerOpen').textContent=plannerActive?'✓ Planer geöffnet':'✎ Eigene Route planen';
     $('plannerPanel').hidden=!plannerActive;
+    $('mapArea').classList.toggle('planner-active',plannerActive);
     $('plannerMapBar').hidden=!plannerActive;
+    $('plannerQuickBar').hidden=!plannerActive||!plannerRoute;
     $('plannerUndo').disabled=$('plannerMapUndo').disabled=!plannerPoints.length;
     $('plannerSwap').disabled=plannerPoints.length<2;
     $('plannerCalculate').disabled=$('plannerMapCalc').disabled=plannerPoints.length<2||plannerBusy;
@@ -2766,18 +3042,23 @@
     setMode(false);
     closeElevation();closeStopProfile();
     plannerActive=true;
+    surfaceRenderOverlay();refreshRouteGradeDisplay();
     selectTab('routes');
     plannerUpdateUi();plannerRenderMarkers();
+    plannerUpdateModeButtons();plannerRenderStats();
     plannerInfo(plannerPoints.length?'Entwurf geöffnet. Punkte können verschoben werden.':'Setze zuerst den Startpunkt auf der Karte.');
     closeMenu();map.closePopup();
   }
   function closePlanner(){
     plannerActive=false;
+    surfaceRenderOverlay();refreshRouteGradeDisplay();
     clearTimeout(plannerAutoTimer);plannerRequestId++;if(plannerAbort){plannerAbort.abort();plannerAbort=null;}
     plannerBusy=false;
+    plannerCancelEnrichment();
     if(plannerLine&&map){map.removeLayer(plannerLine);plannerLine=null;}
     if(plannerMarkers)plannerMarkers.clearLayers();
     $('plannerPanel').hidden=true;$('plannerMapBar').hidden=true;
+    $('plannerQuickBar').hidden=true;
     plannerUpdateUi();map.getContainer().style.cursor='';
   }
   function plannerShowSidebar(){
@@ -2806,10 +3087,10 @@
     if($('plannerProvider').value==='ors'){
       const key=$('orsApiKey').value.trim();
       if(!key)throw Error('Für openrouteservice fehlt der API-Key. Im Tab „Orte“ unter „Fahrrad-Routingdienst“ eintragen.');
-      const profile=$('plannerBike').value==='mountain'?'cycling-mountain':'cycling-regular';
+      const profile=$('plannerBike').value==='mountain'?'cycling-mountain':$('plannerBike').value==='road'?'cycling-road':'cycling-regular';
       const response=await fetch('https://api.heigit.org/openrouteservice/v2/directions/'+profile+'/geojson',{
         method:'POST',headers:{Authorization:key,'Content-Type':'application/json'},
-        body:JSON.stringify({coordinates:points.map(p=>[p.lon,p.lat]),instructions:false}),signal
+        body:JSON.stringify({coordinates:points.map(p=>[p.lon,p.lat]),instructions:false,elevation:true}),signal
       });
       if(!response.ok)throw Error('openrouteservice HTTP '+response.status);
       const json=await response.json(),feature=json.features?.[0],distance=Number(feature?.properties?.summary?.distance);
@@ -2854,12 +3135,13 @@
       if(serial!==plannerRequestId||!plannerActive)return;
       plannerRoute={...result,points,provider:$('plannerProvider').value,bike:$('plannerBike').value};
       if(plannerLine)map.removeLayer(plannerLine);
-      plannerLine=L.polyline(result.geometry.map(p=>[p[0],p[1]]),{color:'#e4ff7d',weight:6,opacity:.93,interactive:false,lineJoin:'round'}).addTo(map);
+      plannerLine=L.polyline(result.geometry.map(p=>[p[0],p[1]]),{color:'#19b6d2',weight:7,opacity:.97,interactive:false,lineJoin:'round',lineCap:'round'}).addTo(map);
       plannerLine.bringToFront();plannerMarkers.eachLayer(m=>m.bringToFront());
       const secs=Number(result.seconds),hasTime=Number.isFinite(secs)&&secs>0;
       $('plannerSummary').hidden=false;
       $('plannerSummary').innerHTML='<b>'+result.km.toLocaleString('de-AT',{maximumFractionDigits:1})+' km</b> · '+points.length+' Routenpunkte'+(hasTime?' · ca. '+Math.round(secs/60)+' min Fahrzeit':'')+'<div style="font-size:10px;color:#a6c1c6;margin-top:3px">Berechnet mit '+(plannerRoute.provider==='ors'?'openrouteservice':'Valhalla')+' · Höhenmeter nur bei gelieferten Höhenwerten.</div>';
       plannerInfo('Route berechnet. Jetzt speichern oder als GPX exportieren.');
+      plannerStartEnrichment(serial);
       if(!automatic){map.fitBounds(plannerLine.getBounds().pad(.13),{maxZoom:14});closeMenu();}
     }catch(error){
       if(serial!==plannerRequestId||error.name==='AbortError')return;
@@ -2876,7 +3158,8 @@
     const old=state.routes.find(r=>r.id===plannerEditingId);
     const r={...old,id:old?.id||uid(),name,segments:[plannerRoute.geometry.map(p=>[p[0],p[1],Number.isFinite(p[2])?p[2]:null])],color:old?.color||colorCycle[state.routes.length%colorCycle.length],visible:true,
       planned:true,plannerWaypoints:plannerPoints.map(p=>({...p})),plannerBike:$('plannerBike').value,plannerProvider:$('plannerProvider').value};
-    delete r.surfaceInfo; // Straßenanalyse der geänderten Geometrie muss neu erfolgen.
+    if(plannerRoute.surfaceInfo)r.surfaceInfo=plannerRoute.surfaceInfo;
+    else delete r.surfaceInfo; // Noch nicht ausgewertete Geometrie wird nach dem Speichern analysiert.
     r.metrics=metricsFor(r.segments);
     if(old){const i=state.routes.indexOf(old);state.routes[i]=r;}else state.routes.push(r);
     plannerEditingId=r.id;
@@ -2904,6 +3187,17 @@
     navigator.geolocation.getCurrentPosition(set,e=>toast('GPS: '+gpsErrorMessage(e),true),{enableHighAccuracy:true,timeout:16000,maximumAge:10000});
   }
   function installPlannerControls(){
+    plannerPoiLayer=L.layerGroup().addTo(map);
+    plannerPreviewLayer=L.layerGroup().addTo(map);
+    document.querySelectorAll('[data-planner-mode]').forEach(button=>button.addEventListener('click',()=>plannerSetMode(button.dataset.plannerMode)));
+    $('plannerQuickPoi').addEventListener('click',()=>{plannerShowSidebar();setTimeout(()=>$('plannerPoiStatus').scrollIntoView({block:'center',behavior:'smooth'}),260);});
+    $('plannerSearchPoi').addEventListener('click',plannerSearchPois);
+    $('plannerPoiRadius').addEventListener('change',()=>{if(plannerPoiAbort)plannerPoiAbort.abort();plannerPoiSerial++;plannerPoiBusy=false;plannerPoiMatches.clear();plannerPoiLayer.clearLayers();plannerAddSavedPois();});
+    $('plannerPreviewStats').addEventListener('click',e=>{
+      const button=e.target.closest('[data-p-climb]');if(!button||!plannerRoute?.profile)return;
+      const c=plannerRoute.profile.climbs?.[Number(button.dataset.pClimb)];
+      if(c){map.setView([c.start.lat,c.start.lng],Math.max(map.getZoom(),13));closeMenu();}
+    });
     $('plannerOpen').addEventListener('click',()=>{if(plannerActive){closePlanner();return;}plannerEditingId=null;plannerPoints=[];plannerInvalidate();$('plannerName').value='Neue Rennrad-Tour';openPlanner();});
     $('plannerClose').addEventListener('click',closePlanner);
     $('plannerMapFinish').addEventListener('click',closePlanner);
