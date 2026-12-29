@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
   <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
   <style>
@@ -21,6 +22,12 @@
     .map-style-switch{position:absolute;z-index:440;top:98px;right:17px;border-radius:11px;padding:8px 11px;background:white;color:#1b292e;box-shadow:var(--shadow);border:1px solid #dfe9e8;font-size:12px;font-weight:700;max-width:205px}
     .map-style-switch select{border:0;outline:0;color:#1b292e;background:white;font-size:12px;font-weight:700;cursor:pointer;max-width:148px}
     .map-style-switch select:focus-visible{outline:2px solid #477c63}
+    .map-compass{position:absolute;z-index:490;top:80px;left:18px;display:flex;align-items:center;gap:8px;min-height:48px;max-width:210px;padding:8px 11px;background:#fff;color:#203238;border:1px solid #dfe9e8;border-radius:12px;box-shadow:0 6px 20px #0004;touch-action:manipulation;cursor:pointer}
+    .map-compass[hidden]{display:none!important}.map-compass:hover{background:#e8f1ed}.map-compass:focus-visible{outline:3px solid #94bf76;outline-offset:3px}
+    .map-compass-needle{display:grid;place-items:center;flex:none;width:29px;height:29px;font-size:23px;line-height:1;color:#e55d54;background:#e7f0ed;border-radius:50%;transition:transform .12s ease;transform-origin:center}
+    .map-compass-body{display:flex;flex-direction:column;align-items:flex-start;gap:1px}.map-compass-body strong{font-size:12px}.map-compass-body small{font-size:9px;color:#597179;white-space:nowrap}
+    .map-compass.rotated{border-color:#b9e889;background:#e8f7da}
+    @media(max-width:710px){.map-compass{top:87px;left:10px;min-height:48px;max-width:184px;padding:7px 9px}}
     [hidden]{display:none!important}
     .search-results-toolbar{position:absolute;z-index:445;top:69px;left:18px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 35px);padding:7px 8px 7px 12px;border-radius:12px;background:#fff;color:#203238;box-shadow:var(--shadow);border:1px solid #dfe9e8;font-size:12px;font-weight:700}
     .search-results-toolbar span{white-space:nowrap}.search-results-toolbar button{height:31px;padding:0 10px;border:0;border-radius:8px;background:#263f3e;color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
@@ -458,18 +465,23 @@
         <h3>6 · Stopps entlang der gesamten Route finden</h3><p>Unter „Orte → Stopps automatisch entlang der Route finden“ wählst du Kategorie und maximalen Luftlinienabstand. VeloAtlas durchsucht die <strong>ganze ausgewählte Route abschnittsweise</strong> über OpenStreetMap/Overpass. Die gefundenen grünen Pins kannst du einzeln übernehmen oder ausblenden; die Suche verwendet öffentliche Server mit Nutzungslimits.</p>
         <h3>7 · Fahrrad-Umwege zu gespeicherten Stopps</h3><p>Ein gespeicherter Stopp erhält „🚴 Umweg“. Der Fahrrad-Router berechnet <strong>hin und zurück zum gleichen Punkt deiner Garmin-Route</strong>. Die türkisfarbene Linie kannst du über <strong>„✕ Umweg ausblenden“</strong> auf der Karte oder beim Stopp ausblenden und später ohne Neuberechnung wieder anzeigen. Standardmäßig läuft dies über einen öffentlichen Valhalla-Testserver (kann begrenzt oder zeitweise unerreichbar sein). Alternativ kannst du openrouteservice mit eigenem API-Key auswählen. Die tatsächliche Verkehrslage, Sperrungen und Wegqualität müssen vor Ort geprüft werden.</p>
         <h3>8 · Planung behalten</h3><p>Deine Daten werden nach Möglichkeit automatisch <strong>in diesem Browser auf diesem Gerät</strong> gespeichert. Mit „Planung sichern“ exportierst du zusätzlich eine JSON-Datei als Backup oder zum Übertragen auf ein anderes Gerät.</p>
+        <h3>Karte am Handy drehen</h3><p>Auf der Karte zwei Finger auflegen und gegeneinander drehen. Mit „Norden“ wird die Nordrichtung wiederhergestellt. Während des Drehens nutzt VeloAtlas vorübergehend die Topografiekarte, damit Garmin-Routen und Stopps mit dem Hintergrund richtig ausgerichtet bleiben. Ein Finger verschiebt die Karte weiterhin, zwei Finger können zoomen.</p>
         <h3>Kartenstil auswählen</h3><p>Über „🗺️ Karte“ oben rechts kannst du zwischen Straßenkarte, einer schlichten Karte und Topografie wechseln. Die neuen Straßenkarten stammen von OpenFreeMap und benötigen keinen API-Schlüssel. Die topografische Darstellung stammt von OpenTopoMap.</p>
         <h3>Wichtig</h3><p>Für Karte, Ortssuche und das Nachschlagen von Geschäften wird Internet benötigt. Die Garmin-Dateien werden im Browser verarbeitet, nicht an einen Server hochgeladen. Die OSM-Daten können unvollständig oder veraltet sein. Vor einer längeren Etappe Öffnungszeiten und Versorgung überprüfen.</p>
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.10.1</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.10.2</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
     <div class="map-search"><div class="search-box"><span>⌕</span><input id="locationSearch" aria-label="Ort weltweit suchen" placeholder="Ort oder Region suchen…" autocomplete="off"><button id="searchLocation" title="Suchen" aria-label="Ort suchen">↵</button></div><button id="mapAdd" class="map-btn" type="button">＋ Ort markieren</button></div>
     <div class="search-results-toolbar" id="searchResultsToolbar" hidden><span id="searchResultsCount">Suchergebnisse</span><button id="clearSearchOnMap" type="button" title="Suchergebnisse von der Karte entfernen">✕ Treffer ausblenden</button></div>
     <label class="map-style-switch" for="mapStyle">🗺️ Karte: <select id="mapStyle" aria-label="Kartenstil wählen"><option value="liberty">Straßenkarte</option><option value="positron">Hell / schlicht</option><option value="topo">Topografie</option></select></label>
+    <button class="map-compass" id="mapCompass" type="button" title="Mit zwei Fingern drehen · Tippen: Norden oben" aria-label="Karte nach Norden ausrichten" hidden>
+      <span class="map-compass-needle" id="mapCompassNeedle" aria-hidden="true">▲</span>
+      <span class="map-compass-body"><strong>Norden</strong><small id="mapCompassDegree">0° · 2 Finger drehen</small></span>
+    </button>
     <button class="wind-toggle-map" id="weatherToggle" type="button" aria-pressed="false" title="Aktuellen Wind und Wetter entlang der ausgewählten Route anzeigen">🌬 Wetter & Wind: Aus</button>
     <div class="road-view-switch" role="group" aria-label="Straßenfarben auf der Karte: höchstens eine Ansicht aktivieren">
       <button class="surface-toggle-map" id="surfaceToggle" type="button" aria-pressed="false" title="Straßenbelag auf der Karte ein- und ausschalten">🛣 Belag</button>
@@ -550,6 +562,7 @@
   let discovered;
   let elevationRouteId=null, elevationData=null, elevationHover=null, elevationHalo=null, elevationPoint=null, elevationResizeObserver=null, elevationView=null;
   let stopProfileRouteId=null, stopProfileHoverPlaceId=null;
+  let rotateFallbackStyle=null, rotateTemporaryTopo=false, mapRotateSupported=false;
   let map, baseLayer=null, currentStyle=null, db=null, persistFallback=false, editPoint=null, isAddMode=false, tempPois=new Map(), poiSearchSerial=0, poiSearchAbort=null, poiSearchRunning=false, toastTimeout=null, ioQueue=Promise.resolve();
   let detourBusy=false,detourLine=null,detourDisplayKey=null,lastDetourRequestAt=0;
   const detourResults=new Map();
@@ -624,12 +637,72 @@
       }catch(err){console.warn('Kartenstatus:',err);}
     }
   }
+  function mapRotationDegrees(){
+    if(!map||typeof map.getBearing!=='function')return 0;
+    const value=Number(map.getBearing());
+    if(!Number.isFinite(value))return 0;
+    return ((value%360)+360)%360;
+  }
+  function updateMapCompass(){
+    const button=$('mapCompass');if(!button)return;
+    button.hidden=!mapRotateSupported;
+    if(!mapRotateSupported)return;
+    const degrees=mapRotationDegrees();
+    const atNorth=degrees<.5||degrees>359.5;
+    button.classList.toggle('rotated',!atNorth);
+    $('mapCompassNeedle').style.transform='rotate('+degrees.toFixed(1)+'deg)';
+    $('mapCompassDegree').textContent=atNorth?'0° · 2 Finger drehen':Math.round(degrees)+'° · Zurücksetzen';
+  }
+  function ensureRotatableBasemap(){
+    // Leaflet-Rotate positions Leaflet markers and routes correctly. Its pane rotation
+    // is not reliably supported by the embedded MapLibre/Leaflet adapter. For non-zero
+    // bearing we temporarily use the existing raster topographic layer instead.
+    if(!mapRotateSupported||rotateTemporaryTopo||currentStyle==='topo')return;
+    rotateFallbackStyle=currentStyle;
+    rotateTemporaryTopo=true;
+    changeMapStyle('topo',true);
+  }
+  function resetMapNorth(){
+    if(!mapRotateSupported)return;
+    try{
+      if(typeof map.resetNorth==='function')map.resetNorth({animate:false});
+      else map.setBearing(0);
+    }catch(error){console.warn('Nordausrichtung:',error);}
+    if(rotateTemporaryTopo){
+      const previous=rotateFallbackStyle||'liberty';
+      rotateTemporaryTopo=false;rotateFallbackStyle=null;
+      changeMapStyle(previous,true);
+    }
+    updateMapCompass();
+  }
+  function installMapRotation(){
+    $('mapStyle').addEventListener('change',e=>{
+      const requested=e.target.value;
+      if(mapRotateSupported && (rotateTemporaryTopo||mapRotationDegrees()>.5)){
+        rotateTemporaryTopo=false;rotateFallbackStyle=null;
+        if(typeof map.resetNorth==='function')map.resetNorth({animate:false});
+        else map.setBearing(0);
+      }
+      changeMapStyle(requested);updateMapCompass();
+    });
+    mapRotateSupported=typeof map.getBearing==='function'&&typeof map.setBearing==='function';
+    updateMapCompass();
+    if(!mapRotateSupported){console.warn('Kartenrotation konnte nicht geladen werden.');return;}
+    map.on('rotatestart',ensureRotatableBasemap);
+    map.on('rotate',()=>{
+      const bearing=mapRotationDegrees();
+      if(bearing>.5&&bearing<359.5)ensureRotatableBasemap();
+      updateMapCompass();
+    });
+    $('mapCompass').addEventListener('click',resetMapNorth);
+  }
   function initMap(){
     if(typeof L==='undefined'){$('map').innerHTML='<div style="padding:32px;background:#fff;color:#111;line-height:1.5">Karte konnte nicht geladen werden. Bitte Internetverbindung prüfen und die HTML-Datei erneut öffnen.</div>';toast('Leaflet konnte nicht geladen werden. Internetverbindung prüfen.',true);return;}
     discovered=L.layerGroup();
-    map=L.map('map',{center:[48.3,12.5],zoom:5,zoomControl:false,worldCopyJump:true,preferCanvas:true});
+    map=L.map('map',{center:[48.3,12.5],zoom:5,zoomControl:false,worldCopyJump:false,preferCanvas:true,rotate:true,bearing:0,touchRotate:true,touchPitch:false,pitchDrag:false,rotateControl:false,shiftKeyRotate:false});
     // Sichtbare OSM-Datenquellenangabe auch bei Vektorkarten.
     map.attributionControl.addAttribution('Kartendaten &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>');
+    installMapRotation();
     changeMapStyle('liberty');
     L.control.zoom({position:'topright'}).addTo(map);discovered.addTo(map);
     // Event delegation survives Leaflet recreating popup HTML on every open.
@@ -2652,7 +2725,7 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsMenu').hidden=true;$('settingsTab').setAttribute('aria-expanded','false');}});
     $('menuToggle').addEventListener('click',()=>{const b=$('sidebar').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(b));setTimeout(()=>map.invalidateSize(),240)});$('closeSidebar').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sidebar').classList.contains('open'))closeMenu();});
     $('mapAdd').addEventListener('click',()=>setMode(!isAddMode));$('sideAdd').addEventListener('click',()=>setMode(true));
-    $('mapStyle').addEventListener('change',e=>changeMapStyle(e.target.value));
+
     installElevationControls();
     installStopProfileControls();
     initGpsControls();
