@@ -242,7 +242,7 @@
     @media(max-width:710px){.surface-toggle-map{top:233px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.surface-summary-map{right:10px;bottom:62px;width:min(290px,calc(100% - 20px));max-height:min(280px,35vh);padding:10px 11px}#mapArea.surface-active .wind-card{top:282px}#mapArea.surface-active .detour-hide-map{top:auto;bottom:58px;right:10px}}
     @media(max-width:370px){.surface-toggle-map{top:233px}}
 
-    /* V1.14.3 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
+    /* V1.14.4 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
     .routing-settings-card select{width:100%;border:1px solid #4b636b;border-radius:9px;background:#10232b;color:#f3f8f6;padding:11px;font-size:12px}
     .routing-settings-card .routing-key-input{display:flex;gap:7px;align-items:stretch}
     .routing-settings-card .routing-key-input input{min-width:0;flex:1}
@@ -422,7 +422,7 @@
       #mapArea.wind-active:not(.wind-field-active) .wind-card{top:333px;max-height:34vh;overflow:auto}
       #mapArea.wind-field-active .detour-hide-map{top:auto;bottom:80px}
     }
-      /* V1.14.3: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
+      /* V1.14.4: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
     .planner-tour-card{margin:11px 0 12px;border:1px solid #4d7775;background:linear-gradient(145deg,#173b42,#0e2732);border-radius:13px;padding:12px;color:#e4f6ed}
     .planner-tour-card[hidden],.planner-tour-float[hidden]{display:none!important}
     .planner-tour-header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:850;margin-bottom:10px}
@@ -667,7 +667,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.14.3</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.14.4</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -2687,7 +2687,7 @@
         '<div class="route-compact-intro"><span>'+num(r.metrics?.n).toLocaleString('de-AT')+' GPS-Punkte · '+(r.visible===false?'ausgeblendet':'auf Karte sichtbar')+'</span><label title="Linienfarbe"><input type="color" class="route-color" value="'+escapeHtml(r.color)+'" aria-label="Routenfarbe ändern"></label></div>'+
         (r.surfaceInfo?'<div class="route-analysis-tabbar" role="group" aria-label="Straßenauswertung auswählen"><button type="button" data-action="surface" aria-pressed="'+String(routeDetailsMode==='surface')+'">🛣 Belag</button><button type="button" data-action="road" aria-pressed="'+String(routeDetailsMode==='road')+'">↗ Straßenart</button></div>'+surfaceStatsMarkup(r.surfaceInfo,true,routeDetailsMode):
            '<div class="road-status-chip">'+escapeHtml(roadProgress.get(r.id)||'Straßenanalyse startet automatisch …')+'</div>')+
-        '<div class="route-actions"><button class="small-btn" data-action="focus" type="button">⌖ Anzeigen</button><button class="small-btn" data-action="profile" type="button">⛰ Höhenprofil</button><button class="small-btn" data-action="stops" type="button">📍 Stopps</button>'+(r.plannerWaypoints?.length>1?'<button class="small-btn" data-action="editplan" type="button">✎ Planung</button>':'')+'<button class="small-btn" data-action="rename" type="button">✎ Name</button><button class="small-btn danger" data-action="delete" type="button">✕ Entfernen</button></div></div>':'';
+        '<div class="route-actions"><button class="small-btn" data-action="focus" type="button">⌖ Anzeigen</button><button class="small-btn" data-action="profile" type="button">⛰ Höhenprofil</button><button class="small-btn" data-action="stops" type="button">📍 Stopps</button>'+(r.plannerWaypoints?.length>1?'<button class="small-btn" data-action="editplan" type="button">✎ Planung</button>':'')+'<button class="small-btn" data-action="gpx" type="button" title="Gespeicherte Route als GPX herunterladen">↓ GPX herunterladen</button><button class="small-btn" data-action="rename" type="button">✎ Name</button><button class="small-btn danger" data-action="delete" type="button">✕ Entfernen</button></div></div>':'';
       el.innerHTML='<div class="route-compact-top">'+
         '<button type="button" class="route-expand" data-action="expand" aria-expanded="'+String(expanded)+'" title="Details öffnen oder schließen"><span class="route-dot" style="background:'+escapeHtml(r.color)+'"></span><span class="route-compact-text"><span class="route-compact-name">'+escapeHtml(r.name)+'</span><span class="route-compact-meta">'+km+hm+note+'</span></span><span class="route-chevron">'+(expanded?'⌃':'⌄')+'</span></button>'+
         '<button type="button" class="route-compact-control pin" data-action="pin" aria-pressed="'+String(Boolean(r.pinned))+'" title="Als Favorit markieren oder entfernen">'+(r.pinned?'★':'☆')+'</button>'+
@@ -2709,6 +2709,7 @@
         else if(action==='profile'){showElevation(r.id);}
         else if(action==='stops'){showStopProfile(r.id);}
         else if(action==='editplan'){loadPlannerFromRoute(r);}
+        else if(action==='gpx'){exportRouteGpx(r.name,r.segments,r.plannerWaypoints||[]);}
         else if(action==='surface'||action==='road'){routeDetailsMode=action;renderRouteList();}
         else if(action==='rename'){const s=prompt('Neuer Name für die Route:',r.name);if(s?.trim()){r.name=s.trim().slice(0,150);refresh();}}
         else if(action==='delete'&&confirm('Route „'+r.name+'“ entfernen?')){
@@ -3916,15 +3917,20 @@
     closePlanner();selectTab('routes');
     $('tab-routes').scrollTop=0;
   }
-  function plannerExportGpx(){
-    if(!plannerRoute){toast('Bitte zuerst berechnen.',true);return;}
+  function exportRouteGpx(name,segments,waypoints=[]){
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-    const name=$('plannerName').value.trim()||'VeloAtlas Rennradtour';
-    const wpts=plannerPoints.map((p,i)=>'<wpt lat="'+p.lat.toFixed(7)+'" lon="'+p.lon.toFixed(7)+'"><name>'+esc(i===0?'Start':i===plannerPoints.length-1?'Ziel':'Zwischenziel '+i)+'</name></wpt>').join('');
-    const route=plannerRoute.geometry.map(p=>'<trkpt lat="'+p[0].toFixed(7)+'" lon="'+p[1].toFixed(7)+'">'+(Number.isFinite(p[2])?'<ele>'+p[2].toFixed(1)+'</ele>':'')+'</trkpt>').join('');
-    const xml='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="VeloAtlas" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(name)+'</name></metadata>'+wpts+'<trk><name>'+esc(name)+'</name><trkseg>'+route+'</trkseg></trk></gpx>';
+    name=name||'VeloAtlas Rennradtour';
+    const valid=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
+    const tracks=(segments||[]).map(seg=>seg.filter(p=>valid(p[0],p[1])).map(p=>'<trkpt lat="'+p[0].toFixed(7)+'" lon="'+p[1].toFixed(7)+'">'+(Number.isFinite(p[2])?'<ele>'+p[2].toFixed(1)+'</ele>':'')+'</trkpt>')).filter(seg=>seg.length>1).map(seg=>'<trkseg>'+seg.join('')+'</trkseg>').join('');
+    if(!tracks){toast('Keine gültigen GPS-Punkte zum Exportieren.',true);return;}
+    const wpts=waypoints.map((p,i)=>valid(p.lat,p.lon)?'<wpt lat="'+p.lat.toFixed(7)+'" lon="'+p.lon.toFixed(7)+'"><name>'+esc(i===0?'Start':i===waypoints.length-1?'Ziel':'Zwischenziel '+i)+'</name></wpt>':'').join('');
+    const xml='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="VeloAtlas" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(name)+'</name></metadata>'+wpts+'<trk><name>'+esc(name)+'</name>'+tracks+'</trk></gpx>';
     const filename=(name.replace(/[^\p{L}\p{N}_.-]+/gu,'_').slice(0,70)||'VeloAtlas_Route')+'.gpx';
     download(filename,xml,'application/gpx+xml');toast('GPX-Datei exportiert.');
+  }
+  function plannerExportGpx(){
+    if(!plannerRoute){toast('Bitte zuerst berechnen.',true);return;}
+    exportRouteGpx($('plannerName').value.trim(),[plannerRoute.geometry],plannerPoints);
   }
   function plannerGpsStart(){
     if(!plannerActive)return;
