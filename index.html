@@ -242,7 +242,7 @@
     @media(max-width:710px){.surface-toggle-map{top:233px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.surface-summary-map{right:10px;bottom:62px;width:min(290px,calc(100% - 20px));max-height:min(280px,35vh);padding:10px 11px}#mapArea.surface-active .wind-card{top:282px}#mapArea.surface-active .detour-hide-map{top:auto;bottom:58px;right:10px}}
     @media(max-width:370px){.surface-toggle-map{top:233px}}
 
-    /* V1.14.1 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
+    /* V1.14.2 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
     .routing-settings-card select{width:100%;border:1px solid #4b636b;border-radius:9px;background:#10232b;color:#f3f8f6;padding:11px;font-size:12px}
     .routing-settings-card .routing-key-input{display:flex;gap:7px;align-items:stretch}
     .routing-settings-card .routing-key-input input{min-width:0;flex:1}
@@ -422,7 +422,7 @@
       #mapArea.wind-active:not(.wind-field-active) .wind-card{top:333px;max-height:34vh;overflow:auto}
       #mapArea.wind-field-active .detour-hide-map{top:auto;bottom:80px}
     }
-      /* V1.14.1: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
+      /* V1.14.2: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
     .planner-tour-card{margin:11px 0 12px;border:1px solid #4d7775;background:linear-gradient(145deg,#173b42,#0e2732);border-radius:13px;padding:12px;color:#e4f6ed}
     .planner-tour-card[hidden],.planner-tour-float[hidden]{display:none!important}
     .planner-tour-header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:850;margin-bottom:10px}
@@ -667,7 +667,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.14.1</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.14.2</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -1763,19 +1763,19 @@
     function at(values,i){if(i<0)return 2*values[0]-at(values,-i);if(i>=values.length)return 2*values.at(-1)-at(values,2*(values.length-1)-i);return values[i];}
     const raw=samples.map(p=>p.alt);
     const median=raw.map((_,i)=>[-2,-1,0,1,2].map(j=>at(raw,i+j)).sort((a,b)=>a-b)[2]);
-    return samples.map((p,i)=>({...p,alt:(at(median,i-1)+median[i]+at(median,i+1))/3}));
+    return samples.map((p,i)=>({...p,alt:Array.from({length:11},(_,j)=>at(median,i+j-5)).reduce((a,b)=>a+b,0)/11}));
   }
   function metricsFor(segments){
     const profile=elevationForRoute({segments});let ascent=0,descent=0;
-    // Reversal hysteresis: retain full sustained climbs, reject <3 m oscillations.
+    // Reversal hysteresis: retain full sustained climbs, reject <5 m oscillations.
     for(const run of profile.runs){if(run.length<2)continue;
       let low=run[0].alt,high=low,trend=0;
       for(const p of run.slice(1)){const h=p.alt;
-        if(trend===0){low=Math.min(low,h);high=Math.max(high,h);if(h-low>=3)trend=1;else if(high-h>=3)trend=-1;}
-        else if(trend===1){high=Math.max(high,h);if(high-h>=3){ascent+=high-low;low=h;trend=-1;}}
-        else {low=Math.min(low,h);if(h-low>=3){descent+=high-low;high=h;trend=1;}}
+        if(trend===0){low=Math.min(low,h);high=Math.max(high,h);if(h-low>=5)trend=1;else if(high-h>=5)trend=-1;}
+        else if(trend===1){high=Math.max(high,h);if(high-h>=5){ascent+=high-low;low=h;trend=-1;}}
+        else {low=Math.min(low,h);if(h-low>=5){descent+=high-low;high=h;trend=1;}}
       }
-      if(trend===1)ascent+=high-low;else if(trend===-1)descent+=high-low;
+      if(trend===1){ascent+=high-low;descent+=Math.max(0,high-run.at(-1).alt);}else if(trend===-1){descent+=high-low;ascent+=Math.max(0,run.at(-1).alt-low);}
     }
     return {dist:+profile.km.toFixed(2),ascent:Math.round(ascent),descent:Math.round(descent),hasElevation:profile.points.length>0,n:segments.reduce((n,seg)=>n+seg.length,0)};
   }
@@ -1885,6 +1885,19 @@
     }
     return {gradeSegments,climbs};
   }
+  let climbSelectionLayer=null;
+  function clearClimbSelection(){if(climbSelectionLayer){map.removeLayer(climbSelectionLayer);climbSelectionLayer=null;}}
+  function selectClimbOnMap(profile,c){
+    clearClimbSelection();
+    const lines=[];
+    for(const run of profile.runs){
+      const a=Math.max(c.startKm,run[0].km),b=Math.min(c.endKm,run.at(-1).km);
+      if(b<=a)continue;
+      const points=[elevationAt(run,a),...run.filter(p=>p.km>a&&p.km<b),elevationAt(run,b)].map(p=>[p.lat,p.lng]);
+      lines.push(L.polyline(points,{color:'#fff',weight:12,opacity:.9,interactive:false}),L.polyline(points,{color:'#ff7b32',weight:8,opacity:1,interactive:false}));
+    }
+    if(lines.length){climbSelectionLayer=L.featureGroup(lines).addTo(map);map.fitBounds(climbSelectionLayer.getBounds(),{padding:[45,45],maxZoom:16});}
+  }
   function renderClimbs(){
     const list=$('climbList');list.replaceChildren();
     const climbs=elevationData?.climbs||[];
@@ -1900,7 +1913,7 @@
       button.addEventListener('click',()=>{
         selectedClimbIndex=i;
         renderClimbs();drawElevation();
-        const start=closestElevation(climb.startKm);if(start){setElevationPointer(start);map?.panTo([start.lat,start.lng],{animate:true});}
+        const start=closestElevation(climb.startKm);if(start){setElevationPointer(start);selectClimbOnMap(elevationData,climb);}
         $('elevationCursorInfo').textContent='Anstieg '+(i+1)+' · Ø '+p(climb.avgPct)+' % · '+p(climb.lengthKm)+' km';
       });
       list.append(button);
@@ -1914,6 +1927,7 @@
     drawElevation();
   }
   function closeElevation(){
+    clearClimbSelection();
     if($('elevationWindow').hidden)return;
     $('elevationWindow').hidden=true;elevationRouteId=null;elevationData=null;
     clearElevationPointer();
@@ -1926,6 +1940,7 @@
     else if(state.routes.some(r=>r.id===old))sel.value=old;
   }
   function showElevation(id,{fit=true}={}){
+    clearClimbSelection();
     const route=state.routes.find(r=>r.id===id)||activeStopRoute();
     if(!route){closeElevation();toast('Bitte zuerst eine Garmin-Route laden.',true);return;}
     // Nicht während eines Touch-Klicks die Route-Karte durch renderRouteList() austauschen.
@@ -3190,6 +3205,7 @@
     return {name:$('plannerName').value||'Routenentwurf',segments:[plannerRoute.geometry],metrics:metricsFor([plannerRoute.geometry])};
   }
   function plannerCloseProfile(){
+    clearClimbSelection();
     $('plannerProfileWindow').hidden=true;plannerProfileView=null;plannerProfileSelected=null;
     if(plannerProfileMarker){map.removeLayer(plannerProfileMarker);plannerProfileMarker=null;}
   }
@@ -3206,13 +3222,14 @@
     $('plannerProfileKm').textContent=draft?kmFmt(draft.km):'–';
     $('plannerProfileUp').textContent=draft&&draft.geometry.some(p=>Number.isFinite(p[2]))?Math.round(metricsFor([draft.geometry]).ascent).toLocaleString('de-AT'):'–';
     $('plannerProfileClimbs').textContent=String(profile?.climbs?.length??'–');
-    $('plannerProfileSub').textContent=draft?.heightSource||'Höhen werden ermittelt …';
+    $('plannerProfileSub').textContent=draft?.heightSource?draft.heightSource+' · 110-m-Glättung / 5 Hm Schwelle':'Höhen werden ermittelt …';
     $('plannerProfileNoData').hidden=!!profile?.drawable;
     $('plannerProfileNoData').textContent=draft?.heightError?'Höhen konnten nicht geladen werden: '+draft.heightError:'Höhenprofil wird vorbereitet. Routenberechnung ist bereits abgeschlossen.';
+    if(draft?.geometry.every(p=>Number.isFinite(p[2]))){const raw=draft.geometry.reduce((sum,p,i,a)=>sum+(i?Math.max(0,p[2]-a[i-1][2]):0),0);$('plannerProfileSub').textContent+=' · Roh: '+Math.round(raw)+' Hm ↑';}
     const list=$('plannerProfileClimbList');list.replaceChildren();
     for(const [i,c] of (profile?.climbs||[]).entries()){
-      const b=document.createElement('button');b.type='button';b.textContent='⛰ '+(i+1)+' · km '+kmFmt(c.startKm)+' · '+kmFmt(c.lengthKm)+' km · Ø '+c.avgPct.toFixed(1)+' %';
-      b.addEventListener('click',()=>{map.setView([c.start.lat,c.start.lng],Math.max(map.getZoom(),13));plannerProfilePointer(c.start);});list.append(b);
+      const b=document.createElement('button');b.type='button';b.textContent='⛰ '+(i+1)+' · km '+kmFmt(c.startKm)+' · '+kmFmt(c.lengthKm)+' km · '+Math.round(c.gainM)+' Hm ↑ · Ø '+c.avgPct.toFixed(1)+' %';
+      b.addEventListener('click',()=>{selectClimbOnMap(profile,c);plannerProfilePointer(c.start);});list.append(b);
     }
     requestAnimationFrame(plannerDrawProfile);
   }
@@ -3921,7 +3938,7 @@
     $('plannerPreviewStats').addEventListener('click',e=>{
       const button=e.target.closest('[data-p-climb]');if(!button||!plannerRoute?.profile)return;
       const c=plannerRoute.profile.climbs?.[Number(button.dataset.pClimb)];
-      if(c){map.setView([c.start.lat,c.start.lng],Math.max(map.getZoom(),13));closeMenu();}
+      if(c){selectClimbOnMap(plannerRoute.profile,c);closeMenu();}
     });
     $('plannerOpen').addEventListener('click',()=>{if(plannerActive){closePlanner();return;}plannerEditingId=null;plannerPoints=[];plannerInvalidate();$('plannerName').value='Neue Rennrad-Tour';openPlanner();});
     $('plannerClose').addEventListener('click',closePlanner);
