@@ -126,7 +126,7 @@
     .route-found-row button.ghost{background:#193840;border-color:#41616c}
 
 
-    /* V1.12.1 – Navigationsroute von der aktuellen GPS-Position zur Versorgung. */
+    /* V1.13.0 – Navigationsroute von der aktuellen GPS-Position zur Versorgung. */
     .live-route-map{position:absolute;z-index:970;bottom:23px;left:18px;width:min(365px,calc(100% - 36px));max-height:min(350px,60vh);overflow-y:auto;background:#112831f5;border:1px solid #679697;border-radius:16px;box-shadow:0 15px 50px #000b;padding:12px 14px;color:#eef6f4;backdrop-filter:blur(8px)}
     .live-route-map[hidden]{display:none!important}.live-route-map-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.live-route-map-title strong{font-size:13px;overflow-wrap:anywhere;line-height:1.45}.live-route-map .live-route-close{flex:none;background:#294850;border:1px solid #4d727c;color:#fff;border-radius:8px;min-height:36px;min-width:36px;font-size:19px;cursor:pointer}
     .live-route-stats{display:flex;gap:8px;margin:9px 0}.live-route-stats span{font-size:12px;background:#1a3b44;border-radius:8px;padding:8px 10px;font-weight:750}.live-route-note{font-size:10px;line-height:1.5;color:#bacfd2;margin:8px 0}
@@ -370,7 +370,7 @@
     .planner-quickbar[hidden]{display:none!important}.planner-quickbar button{white-space:nowrap;min-height:36px;padding:7px 9px}
     @media(max-width:780px){.planner-quickbar{bottom:171px;gap:4px;padding:5px;max-width:calc(100% - 12px);width:max-content}.planner-quickbar button{font-size:10px;min-height:39px;padding:7px 8px}.planner-preview-box{padding:9px}.planner-poi-items{max-height:180px}}
     @media(max-width:385px){.planner-quickbar{bottom:186px}.planner-quickbar button{font-size:9.5px;padding:7px 6px}}
-    /* V1.12.1: Routenentwurf-Höhenprofil mit eigenem Canvas, ohne gespeicherte Route. */
+    /* V1.13.0: Routenentwurf-Höhenprofil mit eigenem Canvas, ohne gespeicherte Route. */
     .planner-preview-tools{display:flex;justify-content:flex-end;margin:7px 0}
     .planner-preview-tools .btn{min-height:36px;font-size:11px}
     .planner-profile-window{z-index:1015;right:14px;left:auto;bottom:15px;width:min(760px,calc(100% - 28px));height:365px;min-height:290px}
@@ -381,6 +381,33 @@
     .planner-profile-climbs button:hover{border-color:#b9e890}
     .planner-profile-window canvas{width:100%;height:100%;display:block;touch-action:pan-x}
     @media(max-width:710px){.planner-profile-window{bottom:8px;right:7px;width:calc(100% - 14px);height:min(430px,68%);max-height:calc(100% - 16px);min-height:290px}.planner-profile-window .elevation-current{font-size:10px}.planner-profile-climbs{min-height:45px;padding:6px 9px}}
+    /* V1.13.0: Windfeld über der ganzen Karte – nicht interaktiv, Karte bleibt bedienbar. */
+    .wind-field-canvas{position:absolute;inset:0;z-index:410;width:100%;height:100%;pointer-events:none;opacity:.94}
+    .wind-field-canvas[hidden]{display:none!important}
+    .wind-field-toggle{position:absolute;z-index:486;top:147px;right:195px;min-height:42px;padding:9px 13px;
+      border:1px solid #9caeb2;background:#16323b;color:#eff8f4;border-radius:11px;font-size:12px;font-weight:800;box-shadow:0 10px 24px #0005;touch-action:manipulation}
+    .wind-field-toggle[aria-pressed="true"]{background:#a6e9e9;border-color:#75cecb;color:#102c34}
+    .wind-field-legend{position:absolute;z-index:486;left:16px;bottom:79px;width:min(315px,calc(100% - 32px));
+      padding:11px 12px;border-radius:14px;border:1px solid #56868a;background:#102832ef;color:#eff8f4;
+      box-shadow:0 9px 30px #0008;backdrop-filter:blur(8px);font-size:11px;line-height:1.45}
+    .wind-field-legend[hidden]{display:none!important}
+    .wind-field-legend-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;font-size:12px}
+    .wind-field-legend-head button{border:1px solid #527c81;background:#21434e;color:#eff8f4;border-radius:8px;min-width:31px;height:29px;font-size:17px}
+    .wind-field-gradient{height:13px;border-radius:7px;background:linear-gradient(90deg,#238953,#61c36b,#e2db41,#f39d37,#e35546,#ab286e);border:1px solid #ffffff44}
+    .wind-field-scale{display:flex;justify-content:space-between;gap:3px;color:#d4e5e5;margin-top:3px;font-size:9px}
+    .wind-field-status{color:#e6f4f4;font-size:10px;margin-top:8px}
+    .wind-field-note{color:#9bc1c5;font-size:9px;margin-top:5px}
+    #mapArea.wind-field-active .wind-card{display:none!important}
+    /* Nach Wetter- und Straßen-Schaltern bleiben alle Bedienelemente getrennt. */
+    #mapArea.wind-active:not(.wind-field-active) .wind-card{top:248px}
+    #mapArea.wind-field-active .detour-hide-map{top:auto;bottom:80px}
+    .planner-pull-cue{color:#a7eceb;font-weight:800}
+    @media(max-width:710px){
+      .wind-field-toggle{right:10px;top:283px;min-height:39px;font-size:11px;padding:8px 11px}
+      .wind-field-legend{left:10px;bottom:112px;width:min(280px,calc(100% - 20px));padding:9px 10px}
+      #mapArea.wind-active:not(.wind-field-active) .wind-card{top:333px;max-height:34vh;overflow:auto}
+      #mapArea.wind-field-active .detour-hide-map{top:auto;bottom:80px}
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -428,7 +455,7 @@
         <div class="planner-field"><label for="plannerName">Routenname</label><input id="plannerName" type="text" maxlength="120" value="Neue Rennrad-Tour" placeholder="Name deiner Tour"></div>
         <div class="planner-field"><label for="plannerBike">Fahrradprofil</label><select id="plannerBike"><option value="road">Rennrad · bevorzugt befestigte Straßen</option><option value="hybrid">Tourenrad · auch Radwege und Nebenstrecken</option><option value="mountain">Mountainbike · mehr Wege erlaubt</option></select></div>
         <div class="planner-field"><label for="plannerProvider">Routingdienst</label><select id="plannerProvider"><option value="valhalla">Valhalla · öffentlicher Testserver</option><option value="ors">openrouteservice · eigener API-Key</option></select></div>
-        <p class="planner-minihelp">Mit einem Tipp auf die Karte setzt du <b>Start</b> und <b>Ziel</b>. Weitere Tipps fügen Zwischenziele vor dem Ziel ein. Punkte kannst du auf der Karte ziehen oder in der Liste verschieben. Suche vorher über die Kartensuche nach einem Ort.</p>
+        <p class="planner-minihelp">Mit einem Tipp auf die Karte setzt du <b>Start</b> und <b>Ziel</b>. <b>Neu:</b> Ziehe die türkise Routenlinie direkt mit Maus oder Finger an eine andere Stelle – beim Loslassen entsteht automatisch ein Zwischenpunkt. Bestehende Marker kannst du ebenfalls verschieben. Suche vorher über die Kartensuche nach einem Ort.</p>
         <div class="planner-steps" id="plannerSteps"><div class="empty">Noch keine Punkte gesetzt.</div></div>
         <div class="planner-controls"><button type="button" class="btn" id="plannerGps">⌖ GPS als Start</button><button type="button" class="btn" id="plannerUndo">↶ Rückgängig</button><button type="button" class="btn" id="plannerSwap">⇆ Start/Ziel</button><button type="button" class="btn" id="plannerReset">✕ Leeren</button></div>
         <div class="planner-summary" id="plannerSummary" hidden></div>
@@ -567,16 +594,25 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.12.1</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.13.0</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
+    <canvas id="windFieldCanvas" class="wind-field-canvas" hidden aria-hidden="true"></canvas>
     <div class="map-search"><div class="search-box"><span>⌕</span><input id="locationSearch" aria-label="Ort weltweit suchen" placeholder="Ort oder Region suchen…" autocomplete="off"><button id="searchLocation" title="Suchen" aria-label="Ort suchen">↵</button></div><button id="mapAdd" class="map-btn" type="button">＋ Ort markieren</button></div>
     <div class="planner-quickbar" id="plannerQuickBar" hidden aria-label="Kartenansicht des Routenentwurfs"><button type="button" data-planner-mode="surface" aria-pressed="false">🛣 Belag</button><button type="button" data-planner-mode="road" aria-pressed="false">↗ Straße</button><button type="button" data-planner-mode="climb" aria-pressed="false">⛰ Anstiege</button><button type="button" id="plannerQuickProfile">⛰ Profil</button><button type="button" id="plannerQuickPoi">💧 Versorgung</button></div>
     <div class="planner-map-bar" id="plannerMapBar" hidden aria-label="Routenplanung auf der Karte"><span id="plannerMapHint" class="planner-map-hint">Karte berühren: Start festlegen</span><button type="button" id="plannerMapUndo">↶ Zurück</button><button class="planner-apply" type="button" id="plannerMapCalc">↗ Berechnen</button><button type="button" id="plannerMapList">☷ Punkte</button><button type="button" id="plannerMapFinish">✕ Schließen</button></div>
     <div class="search-results-toolbar" id="searchResultsToolbar" hidden><span id="searchResultsCount">Suchergebnisse</span><button id="clearSearchOnMap" type="button" title="Suchergebnisse von der Karte entfernen">✕ Treffer ausblenden</button></div>
     <label class="map-style-switch" for="mapStyle">🗺️ Karte: <select id="mapStyle" aria-label="Kartenstil wählen"><option value="liberty">Straßenkarte</option><option value="positron">Hell / schlicht</option><option value="topo">Topografie</option></select></label>
     <button class="wind-toggle-map" id="weatherToggle" type="button" aria-pressed="false" title="Aktuellen Wind und Wetter entlang der ausgewählten Route anzeigen">🌬 Wetter & Wind: Aus</button>
+    <button class="wind-field-toggle" id="windFieldToggle" type="button" aria-pressed="false" title="Windstärke und Windrichtung flächig über der gesamten Karte ein- und ausblenden">🌀 Windkarte: Aus</button>
+    <div class="wind-field-legend" id="windFieldLegend" hidden aria-live="polite">
+      <div class="wind-field-legend-head"><strong>🌀 Windkarte · jetzt</strong><button id="windFieldRefresh" type="button" title="Aktuelle Winddaten neu laden">⟳</button></div>
+      <div class="wind-field-gradient"></div>
+      <div class="wind-field-scale"><span>0</span><span>10</span><span>20</span><span>30</span><span>45</span><span>60+ km/h</span></div>
+      <div class="wind-field-status" id="windFieldStatus">Wetterdaten werden geladen …</div>
+      <div class="wind-field-note">Open-Meteo · modellbasierter Wind in 10 m Höhe. Pfeile zeigen, wohin der Wind weht. Zwischen Messpunkten interpoliert.</div>
+    </div>
     <div class="road-view-switch" role="group" aria-label="Straßenfarben auf der Karte: höchstens eine Ansicht aktivieren">
       <button class="surface-toggle-map" id="surfaceToggle" type="button" aria-pressed="false" title="Straßenbelag auf der Karte ein- und ausschalten">🛣 Belag</button>
       <button class="surface-toggle-map" id="roadTypeToggle" type="button" aria-pressed="false" title="Straßenarten auf der Karte ein- und ausschalten">↗ Straßenart</button>
@@ -661,6 +697,7 @@
   const state = {routes:[],places:[],selectedRoute:null};
   let routeExpandedId=undefined, routeSearchQuery='', routeSortMode='latest', routeDetailsMode='surface';
   let plannerActive=false,plannerPoints=[],plannerLine=null,plannerMarkers=null,plannerRoute=null,plannerEditingId=null;
+  let plannerStretch=null,plannerStretchMarker=null,plannerStretchGuide=null,plannerBlockClickUntil=0;
   let plannerRequestId=0,plannerAbort=null,plannerBusy=false,plannerAutoTimer=null,plannerLastRequest=0;
   let plannerPreviewMode=null,plannerPreviewLayer=null,plannerAnalysisAbort=null;
   let plannerProfileSelected=null,plannerProfileMarker=null,plannerProfileView=null;
@@ -677,6 +714,11 @@
   // Wetterdaten werden nur flüchtig geladen; keine Speicherung oder Cloud-Synchronisierung.
   let weatherEnabled=false,weatherLayer=null,weatherRequestId=0,weatherAbort=null,weatherBusy=false,weatherTimer=null;
   let weatherLastUpdated=0,weatherLastAttempt=0,weatherRouteId=null,weatherLastGps=null,weatherSamples=[];
+  // Windkarte: unabhängiger Overlay-Canvas, Daten bleiben flüchtig im Browser.
+  let windFieldEnabled=false,windFieldSamples=[],windFieldAbort=null,windFieldSerial=0;
+  let windFieldLastFetch=0,windFieldBusy=false,windFieldInterval=null,windFieldDrawInterval=null,windFieldDebounce=null;
+  let windFieldPhase=0,windFieldDragSerial=0,windFieldRequestedView=null;
+  const WIND_FIELD_COLS=5,WIND_FIELD_ROWS=4,WIND_FIELD_REFRESH=10*60*1000;
   let surfaceEnabled=false,surfaceBusy=false,surfaceRequestSerial=0,surfaceAbort=null,surfaceRouteId=null,surfaceOverlay=null;
   // GPS wird bewusst nie exportiert, gespeichert oder an Supabase übertragen.
   let gpsWatchId=null,gpsFix=null,gpsMarker=null,gpsAccuracyCircle=null;
@@ -873,6 +915,161 @@
     }
     return positions;
   }
+  // Windkarte V1.13: 20 Standorte in EINEM Open-Meteo-Aufruf. Die Darstellung ist
+  // eine räumliche Interpolation, kein Windradar und keine sekundengenaue Messung.
+  const windFieldStops=[[0,[35,130,79]],[10,[95,190,101]],[20,[224,220,63]],
+    [30,[243,148,52]],[45,[225,75,64]],[60,[169,40,107]]];
+  function windFieldColor(kmh){
+    let i=1;while(i<windFieldStops.length&&kmh>windFieldStops[i][0])i++;
+    if(i===windFieldStops.length)return windFieldStops[i-1][1];
+    const a=windFieldStops[i-1],b=windFieldStops[i],t=Math.max(0,Math.min(1,(kmh-a[0])/(b[0]-a[0])));
+    return [0,1,2].map(j=>Math.round(a[1][j]+(b[1][j]-a[1][j])*t));
+  }
+  function windFieldMix(px,py,w,h,screenGrid=null){
+    if(!windFieldSamples.length)return null;
+    const l=screenGrid?.l||map.latLngToContainerPoint([windFieldSamples[0].lat,windFieldSamples[0].lon]);
+    const r=screenGrid?.r||map.latLngToContainerPoint([windFieldSamples[WIND_FIELD_COLS-1].lat,windFieldSamples[WIND_FIELD_COLS-1].lon]);
+    const b=screenGrid?.b||map.latLngToContainerPoint([windFieldSamples[windFieldSamples.length-1].lat,windFieldSamples[windFieldSamples.length-1].lon]);
+    if(Math.abs(r.x-l.x)<3||Math.abs(b.y-l.y)<3)return null;
+    const gx=Math.max(0,Math.min(WIND_FIELD_COLS-1.00001,(px-l.x)/(r.x-l.x)*(WIND_FIELD_COLS-1)));
+    const gy=Math.max(0,Math.min(WIND_FIELD_ROWS-1.00001,(py-l.y)/(b.y-l.y)*(WIND_FIELD_ROWS-1)));
+    const ix=Math.floor(gx),iy=Math.floor(gy),tx=gx-ix,ty=gy-iy;
+    const nodes=[windFieldSamples[iy*WIND_FIELD_COLS+ix],windFieldSamples[iy*WIND_FIELD_COLS+ix+1],
+      windFieldSamples[(iy+1)*WIND_FIELD_COLS+ix],windFieldSamples[(iy+1)*WIND_FIELD_COLS+ix+1]];
+    const ws=[(1-tx)*(1-ty),tx*(1-ty),(1-tx)*ty,tx*ty];
+    let speed=0,north=0,east=0;
+    for(let i=0;i<4;i++){
+      const n=nodes[i],a=Number(n.dir)*Math.PI/180;speed+=Number(n.speed)*ws[i];
+      north+=Math.cos(a)*ws[i];east+=Math.sin(a)*ws[i];
+    }
+    return {speed,dir:(Math.atan2(east,north)*180/Math.PI+360)%360};
+  }
+  function windFieldDraw(){
+    const canvas=$('windFieldCanvas');
+    if(!windFieldEnabled||!windFieldSamples.length||!map||document.hidden||canvas.hidden)return;
+    const rect=$('mapArea').getBoundingClientRect(),width=Math.round(rect.width),height=Math.round(rect.height);
+    if(width<30||height<30)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    }
+    const ctx=canvas.getContext('2d');if(!ctx)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+    // Farbfläche bewusst transparent, damit Straßen, Routen und Stopps lesbar bleiben.
+    const screenGrid={
+      l:map.latLngToContainerPoint([windFieldSamples[0].lat,windFieldSamples[0].lon]),
+      r:map.latLngToContainerPoint([windFieldSamples[WIND_FIELD_COLS-1].lat,windFieldSamples[WIND_FIELD_COLS-1].lon]),
+      b:map.latLngToContainerPoint([windFieldSamples[windFieldSamples.length-1].lat,windFieldSamples[windFieldSamples.length-1].lon])
+    };
+    const small=document.createElement('canvas'),sw=Math.max(35,Math.min(155,Math.round(width/6)));
+    const sh=Math.max(25,Math.round(sw*height/width));small.width=sw;small.height=sh;
+    const sc=small.getContext('2d');if(!sc)return;
+    const pixels=sc.createImageData(sw,sh);
+    for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+      const v=windFieldMix((x+.5)/sw*width,(y+.5)/sh*height,width,height,screenGrid);
+      if(!v)continue;
+      const color=windFieldColor(v.speed),o=(y*sw+x)*4;
+      pixels.data[o]=color[0];pixels.data[o+1]=color[1];pixels.data[o+2]=color[2];pixels.data[o+3]=113;
+    }
+    sc.putImageData(pixels,0,0);
+    ctx.imageSmoothingEnabled=true;ctx.drawImage(small,0,0,width,height);
+    // Stromlinienpfeile: meteorologische Windrichtung ist die Richtung, AUS der es weht.
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let y=46;y<height-34;y+=85)for(let x=42;x<width-30;x+=92){
+      const v=windFieldMix(x,y,width,height,screenGrid);if(!v||!Number.isFinite(v.speed))continue;
+      const toward=(v.dir+180)*Math.PI/180;
+      ctx.save();ctx.translate(x,y);ctx.rotate(toward);
+      ctx.shadowColor='#002730';ctx.shadowBlur=6;
+      ctx.strokeStyle='#092f38';ctx.lineWidth=4.5;ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(0,14);ctx.lineTo(0,-11);ctx.lineTo(-6,-4);ctx.moveTo(0,-11);ctx.lineTo(6,-4);ctx.stroke();
+      ctx.strokeStyle='rgba(255,255,255,.98)';ctx.lineWidth=2.1;ctx.stroke();
+      const t=(windFieldPhase+(x+y)*.001)%1;
+      ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(0,11-21*t,1.9,0,Math.PI*2);ctx.fill();ctx.restore();
+      if((Math.floor(x/92)+Math.floor(y/85))%2===0){
+        ctx.font='bold 11px system-ui,Arial,sans-serif';ctx.lineWidth=3.7;
+        ctx.strokeStyle='rgba(6,29,39,.88)';const label=Math.round(v.speed)+' km/h';
+        ctx.strokeText(label,x,y+29);ctx.fillStyle='#fff';ctx.fillText(label,x,y+29);
+      }
+    }
+    windFieldPhase=(windFieldPhase+.18)%1;
+  }
+  function windFieldUpdateUI(){
+    $('mapArea').classList.toggle('wind-field-active',windFieldEnabled);
+    $('windFieldCanvas').hidden=!windFieldEnabled;
+    $('windFieldLegend').hidden=!windFieldEnabled;
+    $('windFieldToggle').setAttribute('aria-pressed',String(windFieldEnabled));
+    $('windFieldToggle').textContent=windFieldEnabled?'🌀 Windkarte: An':'🌀 Windkarte: Aus';
+    $('windFieldRefresh').disabled=windFieldBusy;
+  }
+  function windFieldPlanFetch({force=false}={}){
+    clearTimeout(windFieldDebounce);
+    if(!windFieldEnabled)return;
+    const age=Date.now()-windFieldLastFetch;
+    const delay=force?0:Math.max(800,Math.min(10000,11000-age));
+    windFieldDebounce=setTimeout(()=>windFieldFetch({force}),delay);
+  }
+  async function windFieldFetch({force=false}={}){
+    if(!windFieldEnabled||!map)return;
+    // Häufiges Kartenverschieben löst nicht ständig Netzwerkanfragen aus.
+    if(!force&&Date.now()-windFieldLastFetch<11000){windFieldPlanFetch();return;}
+    if(windFieldAbort)windFieldAbort.abort();
+    const id=++windFieldSerial,controller=new AbortController();windFieldAbort=controller;windFieldBusy=true;
+    windFieldLastFetch=Date.now();windFieldUpdateUI();
+    $('windFieldStatus').textContent='Winddaten im sichtbaren Kartenausschnitt werden geladen …';
+    const size=map.getSize(),points=[];
+    for(let row=0;row<WIND_FIELD_ROWS;row++)for(let col=0;col<WIND_FIELD_COLS;col++){
+      const p=map.containerPointToLatLng([(col+.05)/(WIND_FIELD_COLS-1+.10)*size.x,(row+.05)/(WIND_FIELD_ROWS-1+.10)*size.y]);
+      points.push({lat:Math.max(-85,Math.min(85,p.lat)),lon:((p.lng+180)%360+360)%360-180});
+    }
+    const timeout=setTimeout(()=>controller.abort(),19000);
+    try{
+      const params=new URLSearchParams({latitude:points.map(p=>p.lat.toFixed(5)).join(','),
+        longitude:points.map(p=>p.lon.toFixed(5)).join(','),current:'wind_speed_10m,wind_direction_10m',wind_speed_unit:'kmh',timezone:'GMT'});
+      const res=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString(),{signal:controller.signal,cache:'no-store'});
+      if(!res.ok)throw Error('HTTP '+res.status);
+      const raw=await res.json();if(id!==windFieldSerial||!windFieldEnabled)return;
+      const arr=Array.isArray(raw)?raw:[raw];if(arr.length!==points.length)throw Error('Unerwartete Antwort des Wetterdiensts');
+      const next=points.map((p,i)=>({...p,speed:Number(arr[i]?.current?.wind_speed_10m),dir:Number(arr[i]?.current?.wind_direction_10m)}));
+      if(next.some(n=>!Number.isFinite(n.speed)||!Number.isFinite(n.dir)))throw Error('Unvollständige Winddaten');
+      windFieldSamples=next;
+      const time=arr[0]?.current?.time;
+      $('windFieldStatus').textContent='Modellstand '+(time?time.replace('T',' ')+' UTC':'aktuell')+' · '+points.length+' Wetter-Gitterpunkte · aktualisiert '+new Date().toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});
+      windFieldDraw();
+    }catch(error){
+      if(id!==windFieldSerial||!windFieldEnabled)return;
+      const why=error?.name==='AbortError'?'Zeitüberschreitung':error?.message||'keine Verbindung';
+      $('windFieldStatus').textContent='Windkarte derzeit nicht verfügbar: '+why+(windFieldSamples.length?' · Letzte Werte werden weiterhin gezeigt.':'');
+    }finally{
+      clearTimeout(timeout);
+      if(id===windFieldSerial){windFieldBusy=false;windFieldAbort=null;windFieldUpdateUI();}
+    }
+  }
+  function windFieldToggle(forceValue){
+    const next=typeof forceValue==='boolean'?forceValue:!windFieldEnabled;
+    if(next===windFieldEnabled)return;
+    if(next){
+      // Alternative zur punktweisen Windanzeige: keine überlappenden Wind-Layer.
+      if(weatherEnabled)weatherToggle();
+      windFieldEnabled=true;windFieldUpdateUI();windFieldFetch({force:true});
+      windFieldDrawInterval=setInterval(()=>{if(!document.hidden)windFieldDraw();},950);
+      windFieldInterval=setInterval(()=>{if(!document.hidden&&windFieldEnabled&&Date.now()-windFieldLastFetch>=WIND_FIELD_REFRESH)windFieldFetch({force:true});},60*1000);
+    }else{
+      windFieldEnabled=false;windFieldSerial++;windFieldAbort?.abort();windFieldAbort=null;
+      windFieldBusy=false;clearInterval(windFieldInterval);clearInterval(windFieldDrawInterval);clearTimeout(windFieldDebounce);
+      windFieldSamples=[];windFieldUpdateUI();
+      const canvas=$('windFieldCanvas'),ctx=canvas.getContext('2d');if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+  function installWindFieldControls(){
+    $('windFieldToggle').addEventListener('click',()=>windFieldToggle());
+    $('windFieldRefresh').addEventListener('click',()=>windFieldFetch({force:true}));
+    map.on('moveend',()=>{if(windFieldEnabled){windFieldDraw();windFieldPlanFetch();}});
+    map.on('resize',()=>{if(windFieldEnabled){windFieldDraw();windFieldPlanFetch();}});
+    document.addEventListener('visibilitychange',()=>{if(windFieldEnabled&&!document.hidden)windFieldDraw();});
+    window.addEventListener('pagehide',()=>{windFieldAbort?.abort();clearInterval(windFieldInterval);clearInterval(windFieldDrawInterval);});
+    windFieldUpdateUI();
+  }
+
   function resetWeatherLayer(){
     if(weatherLayer){weatherLayer.clearLayers();}
   }
@@ -966,6 +1163,7 @@
     }
   }
   function weatherToggle(){
+    if(!weatherEnabled&&windFieldEnabled)windFieldToggle(false);
     if(weatherEnabled){
       weatherEnabled=false;weatherRequestId++;weatherAbort?.abort();weatherAbort=null;weatherBusy=false;
       clearInterval(weatherTimer);weatherTimer=null;weatherSamples=[];weatherRouteId=null;weatherLastUpdated=0;weatherLastAttempt=0;
@@ -3122,6 +3320,7 @@
   // --- Routenplaner: Entwürfe bleiben flüchtig, erst "Speichern" übernimmt sie in die Routenbibliothek. ---
   function plannerInfo(message,isError=false){const el=$('plannerStatus');el.textContent=message;el.classList.toggle('error',isError);}
   function plannerInvalidate(){
+    plannerStretchClear();
     plannerCloseProfile();
     plannerRequestId++;
     if(plannerAbort){plannerAbort.abort();plannerAbort=null;}
@@ -3141,7 +3340,7 @@
     $('plannerSwap').disabled=plannerPoints.length<2;
     $('plannerCalculate').disabled=$('plannerMapCalc').disabled=plannerPoints.length<2||plannerBusy;
     $('plannerSave').disabled=$('plannerGpx').disabled=!plannerRoute||plannerBusy;
-    $('plannerMapHint').textContent=plannerPoints.length===0?'Karte tippen: Start setzen':plannerPoints.length===1?'Karte tippen: Ziel setzen':'Karte tippen: Zwischenziel hinzufügen · Marker verschieben';
+    $('plannerMapHint').textContent=plannerPoints.length===0?'Karte tippen: Start setzen':plannerPoints.length===1?'Karte tippen: Ziel setzen':'Route direkt ziehen oder Karte tippen: Zwischenziel · Marker verschieben';
     const list=$('plannerSteps');list.replaceChildren();
     if(!plannerPoints.length){list.innerHTML='<div class="empty">Noch keine Punkte. Tippe auf die Karte.</div>';}
     for(let i=0;i<plannerPoints.length;i++){
@@ -3180,6 +3379,101 @@
       if(auto&&plannerPoints.length>=2){plannerAutoTimer=setTimeout(()=>calculatePlannerRoute({automatic:true}),1400);}
     }
   }
+  function plannerStretchClear(){
+    const stretch=plannerStretch;plannerStretch=null;
+    if(plannerStretchMarker&&map)map.removeLayer(plannerStretchMarker);plannerStretchMarker=null;
+    if(plannerStretchGuide&&map)map.removeLayer(plannerStretchGuide);plannerStretchGuide=null;
+    if(stretch&&map){
+      if(stretch.dragEnabled)map.dragging.enable();
+      if(stretch.zoomEnabled)map.touchZoom.enable();
+    }
+  }
+  function plannerBestRoutePixel(point){
+    if(!plannerRoute?.geometry?.length||!map)return null;
+    const coords=plannerRoute.geometry,origin=map.getContainer(),rect=origin.getBoundingClientRect();
+    const mouseX=point.clientX-rect.left,mouseY=point.clientY-rect.top;
+    let previous=null,best=null,dist2=Infinity;
+    for(let i=0;i<coords.length;i++){
+      const cur=map.latLngToContainerPoint([coords[i][0],coords[i][1]]);
+      if(previous){
+        const dx=cur.x-previous.x,dy=cur.y-previous.y,den=dx*dx+dy*dy;
+        if(den>1e-10){
+          const t=Math.max(0,Math.min(1,((mouseX-previous.x)*dx+(mouseY-previous.y)*dy)/den));
+          const x=previous.x+t*dx,y=previous.y+t*dy,d=(x-mouseX)**2+(y-mouseY)**2;
+          if(d<dist2){dist2=d;best={segment:i-1,t,latlng:map.containerPointToLatLng([x,y])};}
+        }
+      }
+      previous=cur;
+    }
+    return best?{...best,distancePx:Math.sqrt(dist2)}:null;
+  }
+  function plannerWaypointInsertion(segment){
+    const geo=plannerRoute.geometry,pts=plannerPoints;
+    let cuts=plannerRoute.waypointIndices;
+    if(!Array.isArray(cuts)||cuts.length!==pts.length||cuts.some(v=>!Number.isFinite(v))){
+      // Rückfall bei Routingdiensten ohne Segmentgrenzen: monotone Zuordnung
+      // der vorhandenen Zwischenpunkte zur berechneten Strecke.
+      cuts=[0];let previous=0;
+      for(let j=1;j<pts.length-1;j++){
+        let best=previous,score=Infinity;
+        for(let i=previous;i<geo.length;i++){
+          const d=distance([geo[i][0],geo[i][1]],[pts[j].lat,pts[j].lon]);
+          if(d<score){score=d;best=i;}
+        }
+        cuts.push(best);previous=best;
+      }
+      cuts.push(geo.length-1);
+    }
+    for(let i=1;i<cuts.length;i++)if(segment<cuts[i])return i;
+    return Math.max(1,pts.length-1);
+  }
+  function plannerStretchBegin(e){
+    if(!plannerActive||!plannerRoute||plannerBusy||plannerPoints.length>=12||!map||e.button!==0||e.isPrimary===false)return;
+    if(e.target.closest?.('.leaflet-marker-icon,.leaflet-popup,.leaflet-control'))return;
+    const nearest=plannerBestRoutePixel(e),threshold=e.pointerType==='touch'?22:14;
+    if(!nearest||nearest.distancePx>threshold)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation?.();
+    plannerStretchClear();plannerBlockClickUntil=Date.now()+1250;
+    const dragEnabled=map.dragging.enabled(),zoomEnabled=map.touchZoom?.enabled?.()||false;
+    if(dragEnabled)map.dragging.disable();if(zoomEnabled)map.touchZoom.disable();
+    plannerStretch={pointerId:e.pointerId,x:e.clientX,y:e.clientY,nearest,dragEnabled,zoomEnabled,lastLatLng:nearest.latlng};
+    const cue=L.divIcon({className:'',iconSize:[32,32],iconAnchor:[16,16],
+      html:'<span class="planner-marker via" style="background:#64f0e2;border-color:#fff;box-shadow:0 0 0 5px #64f0e277">↗</span>'});
+    plannerStretchMarker=L.marker(nearest.latlng,{icon:cue,interactive:false,zIndexOffset:2000}).addTo(map);
+    plannerStretchGuide=L.polyline([nearest.latlng,nearest.latlng],{color:'#e4ffff',weight:3,opacity:.9,dashArray:'6,6',interactive:false}).addTo(map);
+    try{map.getContainer().setPointerCapture?.(e.pointerId);}catch(err){/* synthetische Events oder ältere Browser */}
+    $('plannerMapHint').textContent='Route ziehen – beim Loslassen wird sie neu berechnet';
+  }
+  function plannerStretchMove(e){
+    const s=plannerStretch;if(!s||s.pointerId!==e.pointerId)return;
+    e.preventDefault();e.stopPropagation?.();
+    const rect=map.getContainer().getBoundingClientRect();
+    const x=Math.max(0,Math.min(rect.width,e.clientX-rect.left)),y=Math.max(0,Math.min(rect.height,e.clientY-rect.top));
+    const ll=map.containerPointToLatLng([x,y]);s.lastLatLng=ll;
+    plannerStretchMarker?.setLatLng(ll);plannerStretchGuide?.setLatLngs([s.nearest.latlng,ll]);
+  }
+  function plannerStretchFinish(e,cancel=false){
+    const s=plannerStretch;if(!s||e.pointerId!==s.pointerId)return;
+    e.preventDefault();e.stopPropagation?.();
+    const moved=Math.hypot((e.clientX??s.x)-s.x,(e.clientY??s.y)-s.y)>5;
+    const dest=moved?s.lastLatLng:s.nearest.latlng;
+    const insertAt=plannerWaypointInsertion(s.nearest.segment);
+    try{if(map.getContainer().hasPointerCapture?.(s.pointerId))map.getContainer().releasePointerCapture(s.pointerId);}catch(err){}
+    plannerStretchClear();plannerBlockClickUntil=Date.now()+1250;
+    if(cancel||!plannerActive)return;
+    plannerPoints.splice(insertAt,0,{lat:dest.lat,lon:dest.lng});
+    plannerChanged();toast('Formpunkt eingefügt: Route wird neu berechnet.');
+  }
+  function installPlannerStretch(){
+    const el=map.getContainer();
+    el.addEventListener('pointerdown',plannerStretchBegin,true);
+    el.addEventListener('click',e=>{if(Date.now()<plannerBlockClickUntil){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation?.();}},true);
+    window.addEventListener('pointermove',plannerStretchMove,{passive:false,capture:true});
+    window.addEventListener('pointerup',e=>plannerStretchFinish(e,false),true);
+    window.addEventListener('pointercancel',e=>plannerStretchFinish(e,true),true);
+    window.addEventListener('blur',plannerStretchClear);
+  }
+
   function plannerAddPoint(latlng){
     if(!plannerActive)return;
     if(plannerPoints.length>=12){toast('Bitte maximal 12 Routenpunkte verwenden.',true);return;}
@@ -3202,6 +3496,7 @@
     closeMenu();map.closePopup();
   }
   function closePlanner(){
+    plannerStretchClear();
     plannerCloseProfile();
     plannerActive=false;
     surfaceRenderOverlay();refreshRouteGradeDisplay();
@@ -3249,7 +3544,8 @@
       const json=await response.json(),feature=json.features?.[0],distance=Number(feature?.properties?.summary?.distance);
       const coords=feature?.geometry?.coordinates;
       if(!Array.isArray(coords)||coords.length<2||!Number.isFinite(distance))throw Error('Keine durchgehende Fahrradroute gefunden.');
-      return {geometry:coords.map(c=>[c[1],c[0],Number.isFinite(c[2])?c[2]:null]),km:distance/1000,seconds:Number(feature.properties?.summary?.duration)||null};
+      return {geometry:coords.map(c=>[c[1],c[0],Number.isFinite(c[2])?c[2]:null]),km:distance/1000,seconds:Number(feature.properties?.summary?.duration)||null,
+        waypointIndices:Array.isArray(feature.properties?.way_points)?feature.properties.way_points.slice():null};
     }
     const elapsed=Date.now()-plannerLastRequest;
     if(elapsed<1200)await new Promise((resolve,reject)=>{
@@ -3263,17 +3559,18 @@
     if(!response.ok)throw Error('Valhalla HTTP '+response.status+(response.status===429?' (zu viele Anfragen)':''));
     const json=await response.json(),legs=json.trip?.legs,summary=json.trip?.summary;
     if(!Array.isArray(legs)||!legs.length)throw Error(json.error||json.error_code||'Kein Radweg gefunden.');
-    const geometry=[];
+    const geometry=[],waypointIndices=[0];
     for(const leg of legs){
       if(typeof leg.shape!=='string')continue;
       const samples=decodeValhallaPolyline6(leg.shape);
       if(geometry.length&&samples.length&&distance(geometry[geometry.length-1],samples[0])<0.05)samples.shift();
       geometry.push(...samples.map(p=>[p[0],p[1],null]));
+      waypointIndices.push(Math.max(0,geometry.length-1));
     }
     if(geometry.length<2)throw Error('Routingdienst lieferte keine Streckenlinie.');
     const km=Number(summary?.length)||legs.reduce((s,l)=>s+(Number(l.summary?.length)||0),0);
     const seconds=Number(summary?.time);
-    return {geometry,km:Number.isFinite(km)&&km>0?km:metricsFor([geometry]).dist,seconds:Number.isFinite(seconds)?seconds:null};
+    return {geometry,km:Number.isFinite(km)&&km>0?km:metricsFor([geometry]).dist,seconds:Number.isFinite(seconds)?seconds:null,waypointIndices};
   }
   async function calculatePlannerRoute({automatic=false}={}){
     clearTimeout(plannerAutoTimer);
@@ -3346,6 +3643,7 @@
     plannerPoiLayer=L.layerGroup().addTo(map);
     plannerPreviewLayer=L.layerGroup().addTo(map);
     plannerInstallProfileControls();
+    installPlannerStretch();
     document.querySelectorAll('[data-planner-mode]').forEach(button=>button.addEventListener('click',()=>plannerSetMode(button.dataset.plannerMode)));
     $('plannerQuickPoi').addEventListener('click',()=>{plannerShowSidebar();setTimeout(()=>$('plannerPoiStatus').scrollIntoView({block:'center',behavior:'smooth'}),260);});
     $('plannerSearchPoi').addEventListener('click',plannerSearchPois);
@@ -3382,6 +3680,7 @@
     installStopProfileControls();
     initGpsControls();
     installWeatherControls();
+    installWindFieldControls();
     installSurfaceControls();
     initCloudControls();
     $('markerForm').addEventListener('submit',e=>{e.preventDefault();const name=$('markerName').value.trim();if(!name){$('markerName').reportValidity();return;}const p={id:editPoint.id||uid(),name,category:$('markerCategory').value,notes:$('markerNotes').value.trim(),lat:editPoint.lat,lon:editPoint.lon,osmId:editPoint.osmId||state.places.find(x=>x.id===editPoint.id)?.osmId||null};const idx=state.places.findIndex(x=>x.id===p.id);if(idx>=0)state.places[idx]=p;else state.places.push(p);if(editPoint.osmId&&tempPois.has(editPoint.osmId)){const found=tempPois.get(editPoint.osmId);discovered.removeLayer(found.marker);tempPois.delete(editPoint.osmId);updatePoiResultsUI();renderCorridorResultsList();}$('markerDialog').close();refresh();if(nearbyResults.length)renderNearbyResults();const m=placeLayers.get(p.id);if(m)m.openPopup();toast('Stopp gespeichert: '+p.name);});$('cancelMarker').addEventListener('click',()=>$('markerDialog').close());
