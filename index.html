@@ -242,7 +242,7 @@
     @media(max-width:710px){.surface-toggle-map{top:233px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.surface-summary-map{right:10px;bottom:62px;width:min(290px,calc(100% - 20px));max-height:min(280px,35vh);padding:10px 11px}#mapArea.surface-active .wind-card{top:282px}#mapArea.surface-active .detour-hide-map{top:auto;bottom:58px;right:10px}}
     @media(max-width:370px){.surface-toggle-map{top:233px}}
 
-    /* V1.14.2 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
+    /* V1.14.3 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
     .routing-settings-card select{width:100%;border:1px solid #4b636b;border-radius:9px;background:#10232b;color:#f3f8f6;padding:11px;font-size:12px}
     .routing-settings-card .routing-key-input{display:flex;gap:7px;align-items:stretch}
     .routing-settings-card .routing-key-input input{min-width:0;flex:1}
@@ -422,7 +422,7 @@
       #mapArea.wind-active:not(.wind-field-active) .wind-card{top:333px;max-height:34vh;overflow:auto}
       #mapArea.wind-field-active .detour-hide-map{top:auto;bottom:80px}
     }
-      /* V1.14.2: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
+      /* V1.14.3: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
     .planner-tour-card{margin:11px 0 12px;border:1px solid #4d7775;background:linear-gradient(145deg,#173b42,#0e2732);border-radius:13px;padding:12px;color:#e4f6ed}
     .planner-tour-card[hidden],.planner-tour-float[hidden]{display:none!important}
     .planner-tour-header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:850;margin-bottom:10px}
@@ -667,7 +667,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.14.2</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" style="font-size:10px">V1.14.3</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -1759,23 +1759,31 @@
     const start=unique[0].km,end=unique.at(-1).km;
     const n=Math.max(1,Math.ceil((end-start)/.01));
     const samples=Array.from({length:n+1},(_,i)=>({...elevationAt(unique,start+(end-start)*i/n)}));
-    // Symmetric reflected boundaries preserve constant gradients and endpoint heights.
-    function at(values,i){if(i<0)return 2*values[0]-at(values,-i);if(i>=values.length)return 2*values.at(-1)-at(values,2*(values.length-1)-i);return values[i];}
+    // Robust spatial filter: suppress narrow DEM spikes from forested ravines.
     const raw=samples.map(p=>p.alt);
-    const median=raw.map((_,i)=>[-2,-1,0,1,2].map(j=>at(raw,i+j)).sort((a,b)=>a-b)[2]);
-    return samples.map((p,i)=>({...p,alt:Array.from({length:11},(_,j)=>at(median,i+j-5)).reduce((a,b)=>a+b,0)/11}));
+    const at=(v,i)=>v[Math.max(0,Math.min(v.length-1,i))];
+    const median=raw.map((_,i)=>Array.from({length:11},(_,j)=>at(raw,i+j-5)).sort((a,b)=>a-b)[5]);
+    const filtered=median.map((_,i)=>{
+      let sum=0,w=0;
+      for(let j=-15;j<=15;j++){const k=i+j;if(k<0||k>=median.length)continue;const weight=16-Math.abs(j);sum+=median[k]*weight;w+=weight;}
+      return sum/w;
+    });
+    // Preserve endpoint elevations with a local taper, not a global offset.
+    const last=filtered.length-1, d0=median[0]-filtered[0], d1=median[last]-filtered[last];
+    return samples.map((p,i)=>({...p,alt:filtered[i]+d0*Math.max(0,1-i/15)+d1*Math.max(0,1-(last-i)/15)}));
   }
   function metricsFor(segments){
     const profile=elevationForRoute({segments});let ascent=0,descent=0;
-    // Reversal hysteresis: retain full sustained climbs, reject <5 m oscillations.
+    // Prominence filter: accept reversals only after a sustained 10 m change.
     for(const run of profile.runs){if(run.length<2)continue;
-      let low=run[0].alt,high=low,trend=0;
+      const threshold=10;let anchor=run[0].alt,extreme=anchor,trend=0;
+      const add=(a,b)=>{ascent+=Math.max(0,b-a);descent+=Math.max(0,a-b);};
       for(const p of run.slice(1)){const h=p.alt;
-        if(trend===0){low=Math.min(low,h);high=Math.max(high,h);if(h-low>=5)trend=1;else if(high-h>=5)trend=-1;}
-        else if(trend===1){high=Math.max(high,h);if(high-h>=5){ascent+=high-low;low=h;trend=-1;}}
-        else {low=Math.min(low,h);if(h-low>=5){descent+=high-low;high=h;trend=1;}}
+        if(trend===0){if(h-anchor>=threshold){trend=1;extreme=h;}else if(anchor-h>=threshold){trend=-1;extreme=h;}}
+        else if(trend===1){if(h>extreme)extreme=h;else if(extreme-h>=threshold){add(anchor,extreme);anchor=extreme;extreme=h;trend=-1;}}
+        else {if(h<extreme)extreme=h;else if(h-extreme>=threshold){add(anchor,extreme);anchor=extreme;extreme=h;trend=1;}}
       }
-      if(trend===1){ascent+=high-low;descent+=Math.max(0,high-run.at(-1).alt);}else if(trend===-1){descent+=high-low;ascent+=Math.max(0,run.at(-1).alt-low);}
+      add(anchor,run.at(-1).alt);
     }
     return {dist:+profile.km.toFixed(2),ascent:Math.round(ascent),descent:Math.round(descent),hasElevation:profile.points.length>0,n:segments.reduce((n,seg)=>n+seg.length,0)};
   }
@@ -3222,7 +3230,7 @@
     $('plannerProfileKm').textContent=draft?kmFmt(draft.km):'–';
     $('plannerProfileUp').textContent=draft&&draft.geometry.some(p=>Number.isFinite(p[2]))?Math.round(metricsFor([draft.geometry]).ascent).toLocaleString('de-AT'):'–';
     $('plannerProfileClimbs').textContent=String(profile?.climbs?.length??'–');
-    $('plannerProfileSub').textContent=draft?.heightSource?draft.heightSource+' · 110-m-Glättung / 5 Hm Schwelle':'Höhen werden ermittelt …';
+    $('plannerProfileSub').textContent=draft?.heightSource?draft.heightSource+' · 310-m-Glättung / 10 Hm Schwelle':'Höhen werden ermittelt …';
     $('plannerProfileNoData').hidden=!!profile?.drawable;
     $('plannerProfileNoData').textContent=draft?.heightError?'Höhen konnten nicht geladen werden: '+draft.heightError:'Höhenprofil wird vorbereitet. Routenberechnung ist bereits abgeschlossen.';
     if(draft?.geometry.every(p=>Number.isFinite(p[2]))){const raw=draft.geometry.reduce((sum,p,i,a)=>sum+(i?Math.max(0,p[2]-a[i-1][2]):0),0);$('plannerProfileSub').textContent+=' · Roh: '+Math.round(raw)+' Hm ↑';}
