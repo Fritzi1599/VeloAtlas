@@ -242,7 +242,7 @@
     @media(max-width:710px){.surface-toggle-map{top:233px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.surface-summary-map{right:10px;bottom:62px;width:min(290px,calc(100% - 20px));max-height:min(280px,35vh);padding:10px 11px}#mapArea.surface-active .wind-card{top:282px}#mapArea.surface-active .detour-hide-map{top:auto;bottom:58px;right:10px}}
     @media(max-width:370px){.surface-toggle-map{top:233px}}
 
-    /* V1.14.6 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
+    /* V1.14.7 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
     .routing-settings-card select{width:100%;border:1px solid #4b636b;border-radius:9px;background:#10232b;color:#f3f8f6;padding:11px;font-size:12px}
     .routing-settings-card .routing-key-input{display:flex;gap:7px;align-items:stretch}
     .routing-settings-card .routing-key-input input{min-width:0;flex:1}
@@ -328,7 +328,7 @@
 
 
 
-    /* V1.14.6: Speichern direkt beim Bearbeiten erreichbar, auch auf kleinen Displays. */
+    /* V1.14.7: Speichern direkt beim Bearbeiten erreichbar, auch auf kleinen Displays. */
     .planner-edit-actions{display:flex;flex-direction:column;gap:6px;margin:-2px 0 12px;padding:10px;border:1px solid #85b99c;border-radius:12px;background:#1a3b36}
     .planner-edit-actions[hidden],#plannerMapSave[hidden]{display:none!important}
     .planner-edit-actions .btn{width:100%;min-height:44px;background:#b9ed91;color:#193221;font-weight:800;border-color:#b9ed91}
@@ -454,7 +454,7 @@
     .planner-tour-float-body strong{font-size:15px;letter-spacing:-.2px}
     @media(max-width:710px){.planner-tour-float{top:63px;left:10px;width:min(214px,calc(100% - 20px))}.planner-tour-float-head{padding:7px 10px;font-size:11px;min-height:34px}.planner-tour-float-body>div{padding:7px 9px}.planner-tour-float-body strong{font-size:13px}}
 
-    /* V1.14.6: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
+    /* V1.14.7: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
     .cycleway-toggle-map{position:absolute;z-index:489;top:244px;right:17px;background:#193944;border:1px solid #6c9295;border-radius:11px;padding:10px 12px;color:#edfaf8;box-shadow:0 10px 26px #0005;font-size:11.5px;font-weight:800;min-height:42px;touch-action:manipulation}
     .cycleway-toggle-map[aria-pressed="true"]{background:#96e6da;color:#092b31;border-color:#5bbaa9}
     .cycleway-status-map{position:absolute;z-index:488;top:292px;right:17px;max-width:min(320px,calc(100% - 25px));padding:8px 11px;background:#122d35ef;color:#d3f0ef;border:1px solid #426e76;border-radius:10px;font-size:10px;line-height:1.55;box-shadow:0 8px 22px #0004;pointer-events:none}
@@ -515,6 +515,7 @@
         <div class="planner-field"><label for="plannerName">Routenname</label><input id="plannerName" type="text" maxlength="120" value="Neue Rennrad-Tour" placeholder="Name deiner Tour"></div>
         <div class="planner-field"><label for="plannerBike">Fahrradprofil</label><select id="plannerBike"><option value="road">Rennrad · bevorzugt befestigte Straßen</option><option value="hybrid">Tourenrad · auch Radwege und Nebenstrecken</option><option value="mountain">Mountainbike · mehr Wege erlaubt</option></select></div>
         <div class="planner-hills"><label><input id="plannerAvoidHills" type="checkbox" checked> ⛰ Weniger Höhenmeter bevorzugen</label><small>Bevorzugt flachere Alternativen, wenn das Straßennetz sie erlaubt. Eine längere Strecke ist möglich.</small></div>
+        <div class="planner-hills"><label><input id="plannerPreferCycleways" type="checkbox" checked> 🚲 Radwege bevorzugen</label><small id="plannerCyclewayPreferenceHelp">Bei Rennrad-Touren auch für Fahrräder geeignete Radwege berücksichtigen, statt grundsätzlich Straßen vorzuziehen. Schotter kann trotz Profilwahl vorkommen; Belag bitte prüfen.</small></div>
         <div class="planner-field"><label>Routingdienst</label><div class="routing-mini-row"><span id="plannerRoutingStatus">openrouteservice · Standard</span><button type="button" class="small-btn" data-open-routing-settings>⚙ Ändern</button></div><p class="routing-mini-help">Einmalig unter ⚙ Mehr → Routing & API-Key einstellen. Diese Wahl gilt auch für Umwege und die GPS-Navigation.</p></div>
         <p class="planner-minihelp">Mit einem Tipp auf die Karte setzt du <b>Start</b> und <b>Ziel</b>. <b>Neu:</b> Ziehe die türkise Routenlinie direkt mit Maus oder Finger an eine andere Stelle – beim Loslassen entsteht automatisch ein Zwischenpunkt. Bestehende Marker kannst du ebenfalls verschieben. Suche vorher über die Kartensuche nach einem Ort.</p>
         <div class="planner-steps" id="plannerSteps"><div class="empty">Noch keine Punkte gesetzt.</div></div>
@@ -3933,6 +3934,7 @@
     plannerPoints=r.plannerWaypoints.map(p=>({lat:Number(p.lat),lon:Number(p.lon)}));
     $('plannerName').value=r.name;$('plannerBike').value=r.plannerBike||'road';
     $('plannerAvoidHills').checked=r.plannerAvoidHills!==false;
+    $('plannerPreferCycleways').checked=r.plannerPreferCycleways!==false;
     openPlanner();
     // Originalberechnung beim Bearbeiten als Entwurf laden. Die bisherige Route wird
     // nicht verändert, bevor der Benutzer ausdrücklich speichert.
@@ -3958,16 +3960,25 @@
   }
   function routePlannerValhallaUrl(points){
     const profile=$('plannerBike').value;
-    const data={locations:points.map(p=>({lat:p.lat,lon:p.lon,type:'break'})),costing:'bicycle',units:'kilometers',costing_options:{bicycle:{bicycle_type:profile,use_hills:$('plannerAvoidHills').checked?0.10:0.25}},directions_options:{units:'kilometers',language:'de-DE'}};
+    const preferCycleways=$('plannerPreferCycleways').checked;
+    // use_roads < 0.25 bevorzugt getrennte Fahrradwege. Bei einem Rennrad
+    // werden gleichzeitig schlechte Oberflächen stärker gemieden.
+    const bikeCost={bicycle_type:profile,use_hills:$('plannerAvoidHills').checked?0.10:0.25,
+      use_roads:preferCycleways?0.10:0.65,avoid_bad_surfaces:profile==='road'?0.85:0.55};
+    const data={locations:points.map(p=>({lat:p.lat,lon:p.lon,type:'break'})),costing:'bicycle',units:'kilometers',costing_options:{bicycle:bikeCost},directions_options:{units:'kilometers',language:'de-DE'}};
     return 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(data));
   }
   async function plannerRouting(points,signal){
     if(routingProvider()==='ors'){
       const key=routingOrsKey();
       if(!key)throw Error('Für openrouteservice fehlt der API-Key. Bitte unter ⚙ Mehr → Routing & API-Key eintragen.');
-      const profile=$('plannerBike').value==='mountain'?'cycling-mountain':$('plannerBike').value==='road'?'cycling-road':'cycling-regular';
+      const bike=$('plannerBike').value,preferCycleways=$('plannerPreferCycleways').checked;
+      // ORS cycling-road bevorzugt normale asphaltierte Straßen teils gegenüber
+      // parallelen Radwegen. Bei aktiver Radwegpräferenz statt dessen cycling-regular:
+      // die Auswahl des Fahrradprofils allein garantiert keinen befestigten Belag.
+      const profile=bike==='mountain'?'cycling-mountain':bike==='road'&&!preferCycleways?'cycling-road':'cycling-regular';
       const url='https://api.heigit.org/openrouteservice/v2/directions/'+profile+'/geojson';
-      const req={coordinates:points.map(p=>[p.lon,p.lat]),instructions:false,elevation:true,extra_info:["surface","waytype"]};
+      const req={coordinates:points.map(p=>[p.lon,p.lat]),instructions:false,elevation:true,preference:'recommended',extra_info:["surface","waytype"]};
       const wantFlat=$('plannerAvoidHills').checked;
       if(wantFlat)req.options={profile_params:{weightings:{steepness_difficulty:1}}};
       const send=body=>fetch(url,{method:'POST',headers:{Authorization:key,'Content-Type':'application/json'},body:JSON.stringify(body),signal});
@@ -4066,7 +4077,7 @@
       const name=$('plannerName').value.trim().slice(0,120)||'Geplante Rennrad-Tour';
     const old=state.routes.find(r=>r.id===plannerEditingId);
     const r={...old,id:old?.id||uid(),name,segments:[plannerRoute.geometry.map(p=>[p[0],p[1],Number.isFinite(p[2])?p[2]:null])],color:old?.color||colorCycle[state.routes.length%colorCycle.length],visible:true,
-      planned:true,plannerWaypoints:plannerPoints.map(p=>({...p})),plannerBike:$('plannerBike').value,plannerProvider:plannerRoute.provider||routingProvider(),plannerAvoidHills:$('plannerAvoidHills').checked};
+      planned:true,plannerWaypoints:plannerPoints.map(p=>({...p})),plannerBike:$('plannerBike').value,plannerProvider:plannerRoute.provider||routingProvider(),plannerAvoidHills:$('plannerAvoidHills').checked,plannerPreferCycleways:$('plannerPreferCycleways').checked};
     if(plannerRoute.surfaceInfo)r.surfaceInfo=plannerRoute.surfaceInfo;
     else delete r.surfaceInfo; // Noch nicht ausgewertete Geometrie wird nach dem Speichern analysiert.
     r.metrics=metricsFor(r.segments);
@@ -4101,6 +4112,14 @@
     if(!window.isSecureContext){toast('Standortzugriff benötigt eine HTTPS-Website (z. B. GitHub Pages).',true);return;}
     navigator.geolocation.getCurrentPosition(set,e=>toast('GPS: '+gpsErrorMessage(e),true),{enableHighAccuracy:true,timeout:16000,maximumAge:10000});
   }
+  function plannerCyclewayPreferenceHelp(){
+    const bike=$('plannerBike').value;
+    const hint=$('plannerCyclewayPreferenceHelp');
+    if(!hint)return;
+    hint.textContent=bike==='road'
+      ?'Aktiv: ORS nutzt ein radwegfreundlicheres Fahrradprofil, Valhalla bevorzugt eigene Radwege. Auch Schotterwege können vorkommen: Prüfe die Belagsanalyse. Deaktiviert: stärker straßenorientiertes Rennrad-Routing.'
+      :'Bei Aktivierung werden getrennte Radwege bevorzugt. Erlaubte Wege und die tatsächliche Oberfläche hängen von den Kartendaten ab.';
+  }
   function installPlannerControls(){
     plannerPoiLayer=L.layerGroup().addTo(map);
     plannerPreviewLayer=L.layerGroup().addTo(map);
@@ -4129,6 +4148,9 @@
     $('plannerSave').addEventListener('click',plannerSave);$('plannerSaveTop').addEventListener('click',plannerSave);$('plannerMapSave').addEventListener('click',plannerSave);$('plannerGpx').addEventListener('click',plannerExportGpx);
     $('plannerBike').addEventListener('change',()=>plannerChanged());
     $('plannerAvoidHills').addEventListener('change',()=>plannerChanged());
+    $('plannerPreferCycleways').addEventListener('change',()=>plannerChanged());
+    $('plannerBike').addEventListener('change',plannerCyclewayPreferenceHelp);
+    plannerCyclewayPreferenceHelp();
   }
 
   function initControls(){document.querySelectorAll('.tab[data-tab]').forEach(t=>t.addEventListener('click',()=>selectTab(t.dataset.tab)));
