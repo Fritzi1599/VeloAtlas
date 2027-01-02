@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101a22">
   <meta name="description" content="Interaktiver Rennrad-Urlaubsplaner mit Garmin GPX, TCX und FIT, Stopps und OpenStreetMap.">
-  <meta name="application-version" content="1.14.8">
+  <meta name="application-version" content="1.14.9">
   <title>VeloAtlas – Dein Rennrad-Urlaubsplaner</title>
   <link rel="icon" type="image/png" href="veloatlas_icon.png">
   <link rel="apple-touch-icon" href="veloatlas_icon.png">
@@ -458,7 +458,7 @@
     .planner-surface-warning{margin-top:10px;padding:10px 12px;border-radius:10px;background:#183c39;color:#bceccc;border:1px solid #477f6e;font-size:12px;line-height:1.55}
     .planner-surface-warning[hidden]{display:none!important}
     .planner-surface-warning.danger{background:#462d2e;border-color:#bb6b65;color:#ffe1d8}
-    /* V1.14.8: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
+    /* V1.14.9: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
     .cycleway-toggle-map{position:absolute;z-index:489;top:244px;right:17px;background:#193944;border:1px solid #6c9295;border-radius:11px;padding:10px 12px;color:#edfaf8;box-shadow:0 10px 26px #0005;font-size:11.5px;font-weight:800;min-height:42px;touch-action:manipulation}
     .cycleway-toggle-map[aria-pressed="true"]{background:#96e6da;color:#092b31;border-color:#5bbaa9}
     .cycleway-status-map{position:absolute;z-index:488;top:292px;right:17px;max-width:min(320px,calc(100% - 25px));padding:8px 11px;background:#122d35ef;color:#d3f0ef;border:1px solid #426e76;border-radius:10px;font-size:10px;line-height:1.55;box-shadow:0 8px 22px #0004;pointer-events:none}
@@ -520,7 +520,7 @@
         <div class="planner-field"><label for="plannerBike">Fahrradprofil</label><select id="plannerBike"><option value="road">Rennrad · bevorzugt befestigte Straßen</option><option value="hybrid">Tourenrad · auch Radwege und Nebenstrecken</option><option value="mountain">Mountainbike · mehr Wege erlaubt</option></select></div>
         <div class="planner-hills"><label><input id="plannerAvoidHills" type="checkbox" checked> ⛰ Weniger Höhenmeter bevorzugen</label><small>Bevorzugt flachere Alternativen, wenn das Straßennetz sie erlaubt. Eine längere Strecke ist möglich.</small></div>
         <div class="planner-hills"><label><input id="plannerPreferCycleways" type="checkbox" checked> 🚲 Radwege bevorzugen</label><small id="plannerCyclewayPreferenceHelp">Eigene Radwege bevorzugen, sofern sie für das gewählte Fahrrad geeignet sind.</small></div>
-        <div class="planner-hills planner-strict-surface"><label><input id="plannerAvoidUnpaved" type="checkbox" checked> 🛑 Schotter und schlechte Beläge vermeiden</label><small>Rennradmodus: Valhalla schließt bekannte ungeeignete Beläge aus. openrouteservice prüft den Belag, versucht nötigenfalls eine asphaltfreundlichere Alternative und blockiert das Speichern bei erkannten Schotter-/Naturabschnitten. Fehlende OSM-Daten bleiben unsicher.</small><div id="plannerSurfaceWarning" class="planner-surface-warning" role="status" aria-live="polite" hidden></div></div>
+        <div class="planner-hills planner-strict-surface"><label><input id="plannerAvoidUnpaved" type="checkbox" checked> 🚴 Asphalt bevorzugen · Schotter möglichst vermeiden</label><small>Fürs Rennrad: VeloAtlas bevorzugt geeignete befestigte Wege, bewertet zusätzlich eine asphaltfreundlichere ORS-Variante und vermeidet große Umwege für kurze Schotterpassagen. Belagsangaben können unvollständig sein. <strong>Speichern und GPX-Export bleiben immer möglich.</strong></small><div id="plannerSurfaceWarning" class="planner-surface-warning" role="status" aria-live="polite" hidden></div></div>
         <div class="planner-field"><label>Routingdienst</label><div class="routing-mini-row"><span id="plannerRoutingStatus">openrouteservice · Standard</span><button type="button" class="small-btn" data-open-routing-settings>⚙ Ändern</button></div><p class="routing-mini-help">Einmalig unter ⚙ Mehr → Routing & API-Key einstellen. Diese Wahl gilt auch für Umwege und die GPS-Navigation.</p></div>
         <p class="planner-minihelp">Mit einem Tipp auf die Karte setzt du <b>Start</b> und <b>Ziel</b>. <b>Neu:</b> Ziehe die türkise Routenlinie direkt mit Maus oder Finger an eine andere Stelle – beim Loslassen entsteht automatisch ein Zwischenpunkt. Bestehende Marker kannst du ebenfalls verschieben. Suche vorher über die Kartensuche nach einem Ort.</p>
         <div class="planner-steps" id="plannerSteps"><div class="empty">Noch keine Punkte gesetzt.</div></div>
@@ -692,13 +692,13 @@
         <h3>5 · Kilometer deiner Stopps</h3><p>Unter „Orte“ wählst du die gewünschte Garmin-Route aus. Gespeicherte Tankstellen, Supermärkte usw. zeigen dann ihren ungefähren Streckenkilometer sowie die <strong>Luftlinienentfernung zur Route</strong>. Die Stopps erscheinen in Streckenreihenfolge; weiter entfernte Stopps werden extra gekennzeichnet. Über „↗ Auf Route zeigen“ wird der nächste Routenpunkt markiert.</p>
         <h3>6 · Stopps entlang der gesamten Route finden</h3><p>Unter „Orte → Stopps automatisch entlang der Route finden“ wählst du Kategorie und maximalen Luftlinienabstand. VeloAtlas durchsucht die <strong>ganze ausgewählte Route abschnittsweise</strong> über OpenStreetMap/Overpass. Die gefundenen grünen Pins kannst du einzeln übernehmen oder ausblenden; die Suche verwendet öffentliche Server mit Nutzungslimits.</p>
         <h3>7 · Fahrrad-Umwege zu gespeicherten Stopps</h3><p>Ein gespeicherter Stopp erhält „🚴 Umweg“. Der Fahrrad-Router berechnet <strong>hin und zurück zum gleichen Punkt deiner Garmin-Route</strong>. Die türkisfarbene Linie kannst du über <strong>„✕ Umweg ausblenden“</strong> auf der Karte oder beim Stopp ausblenden und später ohne Neuberechnung wieder anzeigen. Standardmäßig verwendet die App openrouteservice mit deinem API-Key. Valhalla lässt sich unter ⚙ Mehr → Routing & API-Key als Alternative wählen. Die tatsächliche Verkehrslage, Sperrungen und Wegqualität müssen vor Ort geprüft werden.</p>
-        <h3>Schotterfrei planen</h3><p>Beim Rennrad ist „Schotter und schlechte Beläge vermeiden“ standardmäßig aktiv. Valhalla mit <code>avoid_bad_surfaces=1</code> schließt die ihm bekannten schlechten Oberflächen aus. ORS bietet keine harte Oberflächensperre: VeloAtlas prüft darum ORS-Belagsextras, versucht bei Bedarf eine zweite, straßenorientierte Route und verhindert bei nachgewiesen ungeeigneten Belägen das Speichern/den GPX-Export. Unbekannte OSM-Beläge sind nicht verifizierbar. Die Option kann bewusst deaktiviert werden.</p><h3>Routingdienst einstellen</h3><p>Unter <strong>⚙ Mehr → Routing & API-Key</strong> zwischen openrouteservice (Standard) und Valhalla (Alternative) wechseln. Der API-Key wird nicht in die Cloud oder Backups übertragen.</p><h3>Radwege auf der Karte</h3><p>Den Schalter „🚲 Radwege“ auf der Karte aktivieren und auf Zoomstufe 12 oder höher zoomen. Türkis markiert eigene Radwege, blau gestrichelt markierte Radfahrstreifen. Die Angaben stammen aus OpenStreetMap und können fehlen. Beim Planen wird die Karte nicht automatisch umgeroutet.</p><h3>8 · Planung behalten</h3><p>Deine Daten werden nach Möglichkeit automatisch <strong>in diesem Browser auf diesem Gerät</strong> gespeichert. Mit „Planung sichern“ exportierst du zusätzlich eine JSON-Datei als Backup oder zum Übertragen auf ein anderes Gerät.</p>
+        <h3>Asphaltfreundlich planen</h3><p>Beim Rennrad ist „Asphalt bevorzugen · Schotter möglichst vermeiden“ standardmäßig aktiv. Valhalla bestraft ungeeigneten Belag, ohne ihn vollständig zu sperren. ORS liefert Belagsdaten zur Prüfung und berechnet bei Bedarf zusätzlich eine straßenorientierte Alternative. VeloAtlas berücksichtigt dabei auch mögliche Umwege. Erkannter Schotter wird als Hinweis ausgewiesen, verhindert aber weder das Speichern noch den GPX-Export. Unbekannte Beläge bleiben unbekannt; eine durchgehend asphaltierte Strecke ist nicht garantiert.</p><h3>Routingdienst einstellen</h3><p>Unter <strong>⚙ Mehr → Routing & API-Key</strong> zwischen openrouteservice (Standard) und Valhalla (Alternative) wechseln. Der API-Key wird nicht in die Cloud oder Backups übertragen.</p><h3>Radwege auf der Karte</h3><p>Den Schalter „🚲 Radwege“ auf der Karte aktivieren und auf Zoomstufe 12 oder höher zoomen. Türkis markiert eigene Radwege, blau gestrichelt markierte Radfahrstreifen. Die Angaben stammen aus OpenStreetMap und können fehlen. Beim Planen wird die Karte nicht automatisch umgeroutet.</p><h3>8 · Planung behalten</h3><p>Deine Daten werden nach Möglichkeit automatisch <strong>in diesem Browser auf diesem Gerät</strong> gespeichert. Mit „Planung sichern“ exportierst du zusätzlich eine JSON-Datei als Backup oder zum Übertragen auf ein anderes Gerät.</p>
         <h3>Kartenstil auswählen</h3><p>Über „🗺️ Karte“ oben rechts kannst du zwischen Straßenkarte, einer schlichten Karte und Topografie wechseln. Die neuen Straßenkarten stammen von OpenFreeMap und benötigen keinen API-Schlüssel. Die topografische Darstellung stammt von OpenTopoMap.</p>
         <h3>Wichtig</h3><p>Für Karte, Ortssuche und das Nachschlagen von Geschäften wird Internet benötigt. Die Garmin-Dateien werden im Browser verarbeitet, nicht an einen Server hochgeladen. Die OSM-Daten können unvollständig oder veraltet sein. Vor einer längeren Etappe Öffnungszeiten und Versorgung überprüfen.</p>
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" id="appVersion" style="font-size:11px;font-weight:800" title="Aktuelle VeloAtlas-Version">V1.14.8</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" id="appVersion" style="font-size:11px;font-weight:800" title="Aktuelle VeloAtlas-Version">V1.14.9</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -806,7 +806,7 @@
 <script>
 'use strict';
 (() => {
-  const APP_VERSION = "1.14.8";
+  const APP_VERSION = "1.14.9";
   const $ = id => document.getElementById(id);
   const versionNode = $("appVersion"); if(versionNode)versionNode.textContent="V"+APP_VERSION;
   const colorCycle = ['#fa725d','#3caad4','#a3c95b','#a991ea','#efb74b','#ec78b7','#5bd5b5','#d8824a'];
@@ -3969,9 +3969,10 @@
     plannerEditingId=null;plannerDirty=false;plannerPoints=[];$('plannerName').value='Neue Rennrad-Tour';
     plannerChanged({auto:false});plannerInfo('Entwurf geleert. Startpunkt auf der Karte wählen.');
   }
-  // Strenge Rennrad-Oberflächenprüfung. ORS liefert die OSM-Surface-Codes direkt
-  // passend zu den Geometrie-Indizes. Ohne bekannten Belag kann keine Garantie gegeben werden.
-  const ROUGH_ORS_SURFACE_IDS=new Set([2,7,8,10,11,12,13,14,15,17,18]);
+  // Rennrad-Oberflächenprüfung: nur eindeutig unbefestigte/griffige Beläge.
+  // Pflastersteine (14), Holz (7) und Rasengitter (18) sind nicht pauschal "Schotter".
+  // Sie bleiben in der normalen Belagsübersicht sichtbar.
+  const ROUGH_ORS_SURFACE_IDS=new Set([2,8,10,11,12,13,15,17]);
   function plannerSurfaceRisk(info,geometry,extras=null){
     const unknownKm=Math.max(0,Number(info?.totals?.unknown)||0);
     let roughKm=(Number(info?.totals?.gravel)||0)+(Number(info?.totals?.unpaved)||0);
@@ -3997,27 +3998,32 @@
   function plannerSurfaceNotice(){
     const el=$('plannerSurfaceWarning');if(!el)return;
     const route=plannerRoute,risk=route?.surfaceRisk;
-    if(!plannerActive||!plannerStrictSurface()||!route){el.hidden=true;return;}
+    if(!plannerActive||!route){el.hidden=true;return;}
     el.hidden=false;
+    el.className='planner-surface-warning';
     if(risk?.roughKm>0.0001){
-      el.className='planner-surface-warning danger';
-      el.textContent='⚠ '+plannerBadSurfaceLabel(risk.roughKm)+' Schotter/rauer Belag erkannt. Speichern und GPX-Export gesperrt. Bitte Route verändern, Valhalla verwenden oder die strenge Prüfung bewusst deaktivieren.';
+      el.textContent='⚠ Hinweis: ca. '+plannerBadSurfaceLabel(risk.roughKm)+' als Schotter oder Naturbelag erfasst. '+
+        (plannerStrictSurface()?'Asphalt wird bei der Planung bevorzugt. ':'Die Asphaltbevorzugung ist ausgeschaltet. ')+
+        'Die Strecke kann trotzdem gespeichert und als GPX exportiert werden. Prüfe die markierten Abschnitte auf der Karte.';
     }else if(!route.surfaceInfo){
-      el.className='planner-surface-warning';
-      el.textContent='ℹ Belag noch nicht geprüft. Valhalla vermeidet im strengen Modus bekannte schlechte Oberflächen; fehlende Kartendaten bleiben ungewiss.';
+      el.textContent='ℹ Belag noch nicht vollständig geprüft. '+
+        'Die Route kann trotzdem gespeichert und exportiert werden; fehlende Kartendaten bleiben ungewiss.';
     }else{
-      el.className='planner-surface-warning';
-      el.textContent='✓ Kein ausdrücklich ungeeigneter Belag erkannt. Unbekannter Belag: '+(risk?.unknownKm||0).toLocaleString('de-AT',{maximumFractionDigits:2})+' km. Kartenangaben sind nicht lückenlos.';
+      el.textContent='ℹ Kein eindeutig unbefestigter Abschnitt erkannt. Unbekannter Belag: '+
+        (risk?.unknownKm||0).toLocaleString('de-AT',{maximumFractionDigits:2})+
+        ' km. OpenStreetMap-Angaben können lückenhaft oder veraltet sein.';
     }
   }
-  function plannerSurfaceAllowed(){
-    if(plannerStrictSurface() && Number(plannerRoute?.surfaceRisk?.roughKm)>0.0001){
-      plannerSurfaceNotice();plannerInfo('Speichern gesperrt: erkannter Schotter oder ungeeigneter Untergrund. Passe die Route an oder wähle Valhalla.',true);
-      toast('Schotter erkannt. Bitte die Route ändern oder strenge Belagsvermeidung deaktivieren.',true);
-      if(plannerPreviewMode!=='surface')plannerSetMode('surface');
-      return false;
-    }
-    return true;
+  // Nicht blockierend: Die Oberfläche ist eine Empfehlung, keine Freigabepflicht.
+  // Der Benutzer entscheidet selbst, ob er mit Schotterhinweisen speichern/exportieren will.
+  function plannerSurfaceAllowed(){return true;}
+  // Zwei ORS-Profile gegeneinander abwägen. Kurze Schotterstücke dürfen zu moderaten,
+  // nicht aber zu unverhältnismäßigen Umwegen führen; fehlende Daten bleiben ungewiss.
+  function plannerCandidateScore(candidate){
+    const totals=candidate.surfaceInfo?.totals||{};
+    const value=key=>Math.max(0,Number(totals[key])||0);
+    const length=Math.max(0,Number(candidate.km)||0);
+    return length+12*value('gravel')+20*value('unpaved')+0.12*value('unknown');
   }
   function routePlannerValhallaUrl(points){
     const profile=$('plannerBike').value;
@@ -4025,7 +4031,7 @@
     // use_roads < 0.25 bevorzugt getrennte Fahrradwege. Bei einem Rennrad
     // werden gleichzeitig schlechte Oberflächen stärker gemieden.
     const bikeCost={bicycle_type:profile,use_hills:$('plannerAvoidHills').checked?0.10:0.25,
-      use_roads:preferCycleways?0.10:0.65,avoid_bad_surfaces:plannerStrictSurface()?1:(profile==='road'?0.85:0.55)};
+      use_roads:preferCycleways?0.18:0.65,avoid_bad_surfaces:plannerStrictSurface()?(profile==='road'?0.90:0.82):(profile==='road'?0.55:0.35)};
     const data={locations:points.map(p=>({lat:p.lat,lon:p.lon,type:'break'})),costing:'bicycle',units:'kilometers',costing_options:{bicycle:bikeCost},directions_options:{units:'kilometers',language:'de-DE'}};
     return 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(data));
   }
@@ -4060,13 +4066,17 @@
           surfaceInfo,surfaceRisk:plannerSurfaceRisk(surfaceInfo,geometry,feature.properties?.extras),hillFallback,orsProfile:profile};
       }
       let best=await requestProfile(primaryProfile);
-      // ORS bietet keine harte OSM-Surface-Sperre. Falls die radwegfreundliche
-      // Strecke schlechten Belag nutzt, versuche zusätzlich das Straßenprofil.
-      // Die bessere der beiden Varianten wird gewählt, ohne den Routingdienst zu wechseln.
-      if(strict&&primaryProfile==='cycling-regular'&&best.surfaceRisk?.roughKm>0.0001){
+      // Bei längeren Schotterpassagen eine asphaltfreundlichere Straßenvariante
+      // mitprüfen. Nicht blind die Strecke mit dem geringsten Schotter wählen:
+      // ein sehr großer Umweg für wenige Meter Schotter wäre ebenso unpraktisch.
+      if(strict&&bike==='road'&&primaryProfile==='cycling-regular'&&best.surfaceRisk?.roughKm>0.08){
         try{
           const alternate=await requestProfile('cycling-road');
-          if(alternate.surfaceRisk.roughKm+0.001<best.surfaceRisk.roughKm){best=alternate;best.orsAlternative=true;}
+          const detourLimit=Math.max(2.5,Math.min(12,best.km*0.12));
+          const withinDetour=alternate.km<=best.km+detourLimit;
+          if(withinDetour&&plannerCandidateScore(alternate)+0.1<plannerCandidateScore(best)){
+            best=alternate;best.orsAlternative=true;
+          }
         }catch(e){if(signal.aborted)throw e;console.warn('ORS-Asphaltalternative nicht verfügbar:',e);}
       }
       return best;
@@ -4118,7 +4128,7 @@
       $('plannerSummary').hidden=true;
       plannerUpdateTourSummary();
       const rough=Number(result.surfaceRisk?.roughKm)||0;
-      plannerInfo(plannerStrictSurface()&&rough>0.0001?'⚠ Route enthält '+plannerBadSurfaceLabel(rough)+' ungeeignete Oberfläche – vor dem Speichern anpassen.':result.hillFallback?'Route berechnet. ORS hat die flachere Gewichtung nicht akzeptiert; ohne diese Einstellung neu berechnet.':'Route berechnet. '+(plannerEditingId?'Änderungen speichern, um die bisherige Tour zu aktualisieren.':'Danach speichern oder als GPX exportieren.'),plannerStrictSurface()&&rough>0.0001);
+      plannerInfo(rough>0.0001?'⚠ Route berechnet: '+plannerBadSurfaceLabel(rough)+' Schotter/Naturbelag laut Kartendaten. Speichern und GPX-Export sind trotzdem möglich.':result.hillFallback?'Route berechnet. ORS hat die flachere Gewichtung nicht akzeptiert; ohne diese Einstellung neu berechnet.':'Route berechnet. '+(plannerEditingId?'Änderungen speichern, um die bisherige Tour zu aktualisieren.':'Danach speichern oder als GPX exportieren.'),false);
       try{plannerStartEnrichment(serial);}catch(enrichError){console.warn('Zusatzanalysen nicht gestartet',enrichError);$('plannerPreviewStatus').textContent='Route ist berechnet; Zusatzanalysen sind vorübergehend nicht verfügbar.';}
       if(!automatic){map.fitBounds(plannerLine.getBounds().pad(.13),{maxZoom:14});closeMenu();}
     }catch(error){
@@ -4147,7 +4157,7 @@
         toast('Änderungen konnten nicht berechnet werden. Die ursprüngliche Route bleibt erhalten. Routingdienst und API-Key prüfen.',true);
         return;
       }
-      if(!plannerSurfaceAllowed())return;
+      // Belagswarnungen blockieren eine bewusst gewählte Tour nicht.
       const name=$('plannerName').value.trim().slice(0,120)||'Geplante Rennrad-Tour';
     const old=state.routes.find(r=>r.id===plannerEditingId);
     const r={...old,id:old?.id||uid(),name,segments:[plannerRoute.geometry.map(p=>[p[0],p[1],Number.isFinite(p[2])?p[2]:null])],color:old?.color||colorCycle[state.routes.length%colorCycle.length],visible:true,
@@ -4177,7 +4187,7 @@
   }
   function plannerExportGpx(){
     if(!plannerRoute){toast('Bitte zuerst berechnen.',true);return;}
-    if(!plannerSurfaceAllowed())return;
+    // Auch eine Route mit ausgewiesenem Schotteranteil darf exportiert werden.
     exportRouteGpx($('plannerName').value.trim(),[plannerRoute.geometry],plannerPoints);
   }
   function plannerGpsStart(){
@@ -4192,7 +4202,7 @@
     const hint=$('plannerCyclewayPreferenceHelp');
     if(!hint)return;
     hint.textContent=bike==='road'
-      ?'Aktiv: Eigene Radwege bevorzugen; die strenge Belagsvermeidung prüft separat auf Schotter und schlechte Oberflächen. Deaktiviert: eher auf normalen Straßen planen.'
+      ?'Aktiv: Geeignete Radwege bevorzugen. Asphaltbevorzugung prüft die Oberfläche zusätzlich, ohne Schotterabschnitte oder Speichern generell zu verbieten. Deaktiviert: eher auf normalen Straßen planen.'
       :'Bei Aktivierung werden getrennte Radwege bevorzugt. Erlaubte Wege und die tatsächliche Oberfläche hängen von den Kartendaten ab.';
   }
   function installPlannerControls(){
