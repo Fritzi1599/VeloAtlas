@@ -242,7 +242,7 @@
     @media(max-width:710px){.surface-toggle-map{top:233px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.surface-summary-map{right:10px;bottom:62px;width:min(290px,calc(100% - 20px));max-height:min(280px,35vh);padding:10px 11px}#mapArea.surface-active .wind-card{top:282px}#mapArea.surface-active .detour-hide-map{top:auto;bottom:58px;right:10px}}
     @media(max-width:370px){.surface-toggle-map{top:233px}}
 
-    /* V1.14.5 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
+    /* V1.14.6 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
     .routing-settings-card select{width:100%;border:1px solid #4b636b;border-radius:9px;background:#10232b;color:#f3f8f6;padding:11px;font-size:12px}
     .routing-settings-card .routing-key-input{display:flex;gap:7px;align-items:stretch}
     .routing-settings-card .routing-key-input input{min-width:0;flex:1}
@@ -326,6 +326,16 @@
     @media(max-width:710px){.road-view-switch{top:233px;right:10px;gap:5px}.road-view-switch .surface-toggle-map{position:static;top:auto;right:auto;min-height:42px;font-size:10.5px;padding:8px 9px}}
     @media(max-width:390px){.route-card.compact .route-compact-top{padding:5px}.route-expand{gap:6px}.route-compact-control{width:32px}.road-view-switch .surface-toggle-map{font-size:10px;padding:7px 8px}}
 
+
+
+    /* V1.14.6: Speichern direkt beim Bearbeiten erreichbar, auch auf kleinen Displays. */
+    .planner-edit-actions{display:flex;flex-direction:column;gap:6px;margin:-2px 0 12px;padding:10px;border:1px solid #85b99c;border-radius:12px;background:#1a3b36}
+    .planner-edit-actions[hidden],#plannerMapSave[hidden]{display:none!important}
+    .planner-edit-actions .btn{width:100%;min-height:44px;background:#b9ed91;color:#193221;font-weight:800;border-color:#b9ed91}
+    .planner-edit-actions small{color:#c0d8c8;line-height:1.45;font-size:10px}
+    .planner-map-bar .planner-map-save{background:#bced91;color:#183322;border-color:#bced91;font-weight:850;min-height:41px;box-shadow:0 2px 14px #0006}
+    .planner-map-bar .planner-map-save:disabled,.planner-edit-actions button:disabled{opacity:.55}
+    @media(max-width:780px){.planner-map-bar .planner-map-save{order:-1;flex:1 1 100%;min-height:46px;font-size:13px}}
 
     /* V1.11: eigener Fahrrad-Routenplaner. Kartendrehung ist absichtlich nicht enthalten. */
     .planner-launch{display:flex;align-items:center;gap:10px;margin:9px 0 15px;flex-wrap:wrap}
@@ -444,7 +454,7 @@
     .planner-tour-float-body strong{font-size:15px;letter-spacing:-.2px}
     @media(max-width:710px){.planner-tour-float{top:63px;left:10px;width:min(214px,calc(100% - 20px))}.planner-tour-float-head{padding:7px 10px;font-size:11px;min-height:34px}.planner-tour-float-body>div{padding:7px 9px}.planner-tour-float-body strong{font-size:13px}}
 
-    /* V1.14.5: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
+    /* V1.14.6: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
     .cycleway-toggle-map{position:absolute;z-index:489;top:244px;right:17px;background:#193944;border:1px solid #6c9295;border-radius:11px;padding:10px 12px;color:#edfaf8;box-shadow:0 10px 26px #0005;font-size:11.5px;font-weight:800;min-height:42px;touch-action:manipulation}
     .cycleway-toggle-map[aria-pressed="true"]{background:#96e6da;color:#092b31;border-color:#5bbaa9}
     .cycleway-status-map{position:absolute;z-index:488;top:292px;right:17px;max-width:min(320px,calc(100% - 25px));padding:8px 11px;background:#122d35ef;color:#d3f0ef;border:1px solid #426e76;border-radius:10px;font-size:10px;line-height:1.55;box-shadow:0 8px 22px #0004;pointer-events:none}
@@ -497,7 +507,11 @@
       <div class="panel-heading"><h2>Deine Routen</h2><span class="muted mini" id="routeCount">0 geladen</span></div>
       <div class="planner-launch"><button class="btn primary" id="plannerOpen" type="button">✎ Eigene Route planen</button><span class="planner-launch-note">Start, Ziel und Zwischenziele direkt auf der Karte wählen.</span></div>
       <section id="plannerPanel" class="planner-panel" hidden aria-label="Fahrrad-Routenplaner">
-        <div class="planner-title"><strong>🚴 Dein neuer Routenentwurf</strong><button id="plannerClose" type="button" title="Planer schließen">×</button></div>
+        <div class="planner-title"><strong id="plannerHeading">🚴 Dein neuer Routenentwurf</strong><button id="plannerClose" type="button" title="Planer schließen">×</button></div>
+        <div class="planner-edit-actions" id="plannerEditActions" hidden>
+          <button type="button" class="btn primary" id="plannerSaveTop">✓ Änderungen speichern</button>
+          <small>Aktualisiert die vorhandene Strecke; erstellt keine zweite Route.</small>
+        </div>
         <div class="planner-field"><label for="plannerName">Routenname</label><input id="plannerName" type="text" maxlength="120" value="Neue Rennrad-Tour" placeholder="Name deiner Tour"></div>
         <div class="planner-field"><label for="plannerBike">Fahrradprofil</label><select id="plannerBike"><option value="road">Rennrad · bevorzugt befestigte Straßen</option><option value="hybrid">Tourenrad · auch Radwege und Nebenstrecken</option><option value="mountain">Mountainbike · mehr Wege erlaubt</option></select></div>
         <div class="planner-hills"><label><input id="plannerAvoidHills" type="checkbox" checked> ⛰ Weniger Höhenmeter bevorzugen</label><small>Bevorzugt flachere Alternativen, wenn das Straßennetz sie erlaubt. Eine längere Strecke ist möglich.</small></div>
@@ -694,7 +708,7 @@
       </div>
     </section>
     <div class="planner-quickbar" id="plannerQuickBar" hidden aria-label="Kartenansicht des Routenentwurfs"><button type="button" data-planner-mode="surface" aria-pressed="false">🛣 Belag</button><button type="button" data-planner-mode="road" aria-pressed="false">↗ Straße</button><button type="button" data-planner-mode="climb" aria-pressed="false">⛰ Anstiege</button><button type="button" id="plannerQuickProfile">⛰ Profil</button><button type="button" id="plannerQuickPoi">💧 Versorgung</button></div>
-    <div class="planner-map-bar" id="plannerMapBar" hidden aria-label="Routenplanung auf der Karte"><span id="plannerMapHint" class="planner-map-hint">Karte berühren: Start festlegen</span><button type="button" id="plannerMapUndo">↶ Zurück</button><button class="planner-apply" type="button" id="plannerMapCalc">↗ Berechnen</button><button type="button" id="plannerMapList">☷ Punkte</button><button type="button" id="plannerMapFinish">✕ Schließen</button></div>
+    <div class="planner-map-bar" id="plannerMapBar" hidden aria-label="Routenplanung auf der Karte"><span id="plannerMapHint" class="planner-map-hint">Karte berühren: Start festlegen</span><button type="button" id="plannerMapUndo">↶ Zurück</button><button class="planner-apply" type="button" id="plannerMapCalc">↗ Berechnen</button><button class="planner-map-save" type="button" id="plannerMapSave" hidden>✓ Änderungen speichern</button><button type="button" id="plannerMapList">☷ Punkte</button><button type="button" id="plannerMapFinish">✕ Schließen</button></div>
     <div class="search-results-toolbar" id="searchResultsToolbar" hidden><span id="searchResultsCount">Suchergebnisse</span><button id="clearSearchOnMap" type="button" title="Suchergebnisse von der Karte entfernen">✕ Treffer ausblenden</button></div>
     <label class="map-style-switch" for="mapStyle">🗺️ Karte: <select id="mapStyle" aria-label="Kartenstil wählen"><option value="liberty">Straßenkarte</option><option value="positron">Hell / schlicht</option><option value="topo">Topografie</option></select></label>
     <button class="cycleway-toggle-map" id="cyclewayToggle" type="button" aria-pressed="false" title="OpenStreetMap-Radwege und Radfahrstreifen im Kartenausschnitt anzeigen">🚲 Radwege: Aus</button>
@@ -791,7 +805,7 @@
   const categories = {fuel:['⛽','Tankstelle'],shop:['🛒','Einkauf'],water:['💧','Trinkwasser'],cafe:['☕','Café / Essen'],hotel:['🏠','Unterkunft'],bike:['🔧','Fahrradservice'],other:['📌','Sonstiges']};
   const state = {routes:[],places:[],selectedRoute:null};
   let routeExpandedId=undefined, routeSearchQuery='', routeSortMode='latest', routeDetailsMode='surface';
-  let plannerActive=false,plannerPoints=[],plannerLine=null,plannerMarkers=null,plannerRoute=null,plannerEditingId=null,plannerDirty=false;
+  let plannerActive=false,plannerPoints=[],plannerLine=null,plannerMarkers=null,plannerRoute=null,plannerEditingId=null,plannerDirty=false,plannerSaving=false;
   let plannerStretch=null,plannerStretchMarker=null,plannerStretchGuide=null,plannerBlockClickUntil=0;
   let plannerRequestId=0,plannerAbort=null,plannerBusy=false,plannerAutoTimer=null,plannerLastRequest=0;
   let plannerPreviewMode=null,plannerPreviewLayer=null,plannerAnalysisAbort=null;
@@ -3726,10 +3740,17 @@
     $('plannerQuickBar').hidden=!plannerActive||!plannerRoute;
     $('plannerUndo').disabled=$('plannerMapUndo').disabled=!plannerPoints.length;
     $('plannerSwap').disabled=plannerPoints.length<2;
-    $('plannerCalculate').disabled=$('plannerMapCalc').disabled=plannerPoints.length<2||plannerBusy;
-    $('plannerSave').disabled=plannerPoints.length<2||plannerBusy;
-    $('plannerSave').textContent=plannerEditingId?(plannerRoute?'✓ Änderungen speichern':'↗ Berechnen & speichern'):(plannerRoute?'✓ Route speichern':'↗ Berechnen & speichern');
-    $('plannerGpx').disabled=!plannerRoute||plannerBusy;
+    $('plannerCalculate').disabled=$('plannerMapCalc').disabled=plannerPoints.length<2||plannerBusy||plannerSaving;
+    const editing=!!plannerEditingId,canSave=plannerPoints.length>=2;
+    const saveText=plannerSaving?'⏳ Änderungen werden gespeichert …':plannerBusy?'⏳ Berechnen & speichern':plannerRoute?(editing?'✓ Änderungen speichern':'✓ Route speichern'):'↗ Berechnen & speichern';
+    $('plannerHeading').textContent=editing?'✎ Gespeicherte Route bearbeiten':'🚴 Dein neuer Routenentwurf';
+    $('plannerEditActions').hidden=!plannerActive||!editing;
+    $('plannerMapSave').hidden=!plannerActive||!editing;
+    for(const id of ['plannerSave','plannerSaveTop','plannerMapSave']){
+      const button=$(id);button.disabled=!canSave||plannerSaving;
+      button.textContent=saveText;
+    }
+    $('plannerGpx').disabled=!plannerRoute||plannerBusy||plannerSaving;
     $('plannerMapHint').textContent=plannerPoints.length===0?'Karte tippen: Start setzen':plannerPoints.length===1?'Karte tippen: Ziel setzen':'Route direkt ziehen oder Karte tippen: Zwischenziel · Marker verschieben';
     const list=$('plannerSteps');list.replaceChildren();
     if(!plannerPoints.length){list.innerHTML='<div class="empty">Noch keine Punkte. Tippe auf die Karte.</div>';}
@@ -3993,10 +4014,10 @@
     const seconds=Number(summary?.time);
     return {geometry,km:Number.isFinite(km)&&km>0?km:metricsFor([geometry]).dist,seconds:Number.isFinite(seconds)?seconds:null,waypointIndices};
   }
-  async function calculatePlannerRoute({automatic=false}={}){
+  async function calculatePlannerRoute({automatic=false,force=false}={}){
     clearTimeout(plannerAutoTimer);
     if(!plannerActive||plannerPoints.length<2)return;
-    if(plannerBusy && automatic)return;
+    if(plannerBusy && automatic && !force)return;
     if(plannerAbort)plannerAbort.abort();
     const controller=new AbortController();plannerAbort=controller;const serial=++plannerRequestId;
     plannerBusy=true;plannerUpdateUi();plannerInfo('Fahrradroute wird berechnet …');
@@ -4026,13 +4047,23 @@
     }
   }
   async function plannerSave(){
-    if(plannerBusy)return;
-    if(!plannerRoute&&plannerPoints.length>=2){
-      await calculatePlannerRoute({automatic:true});
-      if(!plannerRoute){toast('Änderungen konnten noch nicht berechnet werden. Bitte Routingdienst und API-Key prüfen.',true);return;}
-    }
-    if(!plannerRoute){toast('Bitte zuerst Start und Ziel wählen.',true);return;}
-    const name=$('plannerName').value.trim().slice(0,120)||'Geplante Rennrad-Tour';
+    if(plannerSaving)return;
+    if(plannerPoints.length<2){toast('Bitte zuerst Start und Ziel wählen.',true);return;}
+    plannerSaving=true;plannerUpdateUi();
+    try{
+      clearTimeout(plannerAutoTimer);
+      // Falls eine Neuberechnung läuft, übernimmt dieser Klick die aktuelle
+      // Punktkonfiguration und löst selbst die abschließende Berechnung aus.
+      // So ist Speichern beim Bearbeiten nicht vom Timing des Routers abhängig.
+      if(plannerBusy||!plannerRoute){
+        plannerInfo('Änderungen werden berechnet und danach gespeichert …');
+        await calculatePlannerRoute({automatic:true,force:true});
+      }
+      if(!plannerActive||!plannerRoute){
+        toast('Änderungen konnten nicht berechnet werden. Die ursprüngliche Route bleibt erhalten. Routingdienst und API-Key prüfen.',true);
+        return;
+      }
+      const name=$('plannerName').value.trim().slice(0,120)||'Geplante Rennrad-Tour';
     const old=state.routes.find(r=>r.id===plannerEditingId);
     const r={...old,id:old?.id||uid(),name,segments:[plannerRoute.geometry.map(p=>[p[0],p[1],Number.isFinite(p[2])?p[2]:null])],color:old?.color||colorCycle[state.routes.length%colorCycle.length],visible:true,
       planned:true,plannerWaypoints:plannerPoints.map(p=>({...p})),plannerBike:$('plannerBike').value,plannerProvider:plannerRoute.provider||routingProvider(),plannerAvoidHills:$('plannerAvoidHills').checked};
@@ -4046,6 +4077,7 @@
     toast('Route „'+name+'“ '+(old?'aktualisiert':'gespeichert')+' – auch für Cloud-Sync und GPX-Export verfügbar.');
     closePlanner();selectTab('routes');
     $('tab-routes').scrollTop=0;
+    }finally{plannerSaving=false;plannerUpdateUi();}
   }
   function exportRouteGpx(name,segments,waypoints=[]){
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -4094,7 +4126,7 @@
     $('plannerSwap').addEventListener('click',()=>{if(plannerPoints.length<2)return;plannerPoints.reverse();plannerChanged();});
     $('plannerReset').addEventListener('click',plannerClear);
     $('plannerCalculate').addEventListener('click',()=>calculatePlannerRoute());$('plannerMapCalc').addEventListener('click',()=>calculatePlannerRoute());
-    $('plannerSave').addEventListener('click',plannerSave);$('plannerGpx').addEventListener('click',plannerExportGpx);
+    $('plannerSave').addEventListener('click',plannerSave);$('plannerSaveTop').addEventListener('click',plannerSave);$('plannerMapSave').addEventListener('click',plannerSave);$('plannerGpx').addEventListener('click',plannerExportGpx);
     $('plannerBike').addEventListener('change',()=>plannerChanged());
     $('plannerAvoidHills').addEventListener('change',()=>plannerChanged());
   }
