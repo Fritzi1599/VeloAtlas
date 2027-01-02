@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101a22">
   <meta name="description" content="Interaktiver Rennrad-Urlaubsplaner mit Garmin GPX, TCX und FIT, Stopps und OpenStreetMap.">
-  <meta name="application-version" content="1.14.10">
+  <meta name="application-version" content="1.15.0">
   <title>VeloAtlas – Dein Rennrad-Urlaubsplaner</title>
   <link rel="icon" type="image/png" href="veloatlas_icon.png">
   <link rel="apple-touch-icon" href="veloatlas_icon.png">
@@ -243,7 +243,7 @@
     @media(max-width:710px){.surface-toggle-map{top:233px;right:10px;padding:9px 10px;font-size:11px;min-height:42px}.surface-summary-map{right:10px;bottom:62px;width:min(290px,calc(100% - 20px));max-height:min(280px,35vh);padding:10px 11px}#mapArea.surface-active .wind-card{top:282px}#mapArea.surface-active .detour-hide-map{top:auto;bottom:58px;right:10px}}
     @media(max-width:370px){.surface-toggle-map{top:233px}}
 
-    /* V1.14.7 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
+    /* V1.15.0 – gemeinsame Routing-Einstellungen hinter dem Zahnrad. */
     .routing-settings-card select{width:100%;border:1px solid #4b636b;border-radius:9px;background:#10232b;color:#f3f8f6;padding:11px;font-size:12px}
     .routing-settings-card .routing-key-input{display:flex;gap:7px;align-items:stretch}
     .routing-settings-card .routing-key-input input{min-width:0;flex:1}
@@ -329,7 +329,7 @@
 
 
 
-    /* V1.14.7: Speichern direkt beim Bearbeiten erreichbar, auch auf kleinen Displays. */
+    /* V1.15.0: Speichern direkt beim Bearbeiten erreichbar, auch auf kleinen Displays. */
     .planner-edit-actions{display:flex;flex-direction:column;gap:6px;margin:-2px 0 12px;padding:10px;border:1px solid #85b99c;border-radius:12px;background:#1a3b36}
     .planner-edit-actions[hidden],#plannerMapSave[hidden]{display:none!important}
     .planner-edit-actions .btn{width:100%;min-height:44px;background:#b9ed91;color:#193221;font-weight:800;border-color:#b9ed91}
@@ -433,7 +433,7 @@
       #mapArea.wind-active:not(.wind-field-active) .wind-card{top:333px;max-height:34vh;overflow:auto}
       #mapArea.wind-field-active .detour-hide-map{top:auto;bottom:80px}
     }
-      /* V1.14.4: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
+      /* V1.15.0: kompakte Planungs-KPIs – auch bei geöffneter Karte sichtbar. */
     .planner-tour-card{margin:11px 0 12px;border:1px solid #4d7775;background:linear-gradient(145deg,#173b42,#0e2732);border-radius:13px;padding:12px;color:#e4f6ed}
     .planner-tour-card[hidden],.planner-tour-float[hidden]{display:none!important}
     .planner-tour-header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:850;margin-bottom:10px}
@@ -458,7 +458,7 @@
     .planner-surface-warning{margin-top:10px;padding:10px 12px;border-radius:10px;background:#183c39;color:#bceccc;border:1px solid #477f6e;font-size:12px;line-height:1.55}
     .planner-surface-warning[hidden]{display:none!important}
     .planner-surface-warning.danger{background:#462d2e;border-color:#bb6b65;color:#ffe1d8}
-    /* V1.14.10: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
+    /* V1.15.0: Radwege als separate OSM-Kartenschicht, niemals die Planungsroute überschreiben. */
     .cycleway-toggle-map{position:absolute;z-index:489;top:244px;right:17px;background:#193944;border:1px solid #6c9295;border-radius:11px;padding:10px 12px;color:#edfaf8;box-shadow:0 10px 26px #0005;font-size:11.5px;font-weight:800;min-height:42px;touch-action:manipulation}
     .cycleway-toggle-map[aria-pressed="true"]{background:#96e6da;color:#092b31;border-color:#5bbaa9}
     .cycleway-status-map{position:absolute;z-index:488;top:292px;right:17px;max-width:min(320px,calc(100% - 25px));padding:8px 11px;background:#122d35ef;color:#d3f0ef;border:1px solid #426e76;border-radius:10px;font-size:10px;line-height:1.55;box-shadow:0 8px 22px #0004;pointer-events:none}
@@ -467,7 +467,15 @@
     .planner-hills input{accent-color:#b4ed8c;width:17px;height:17px;flex:none}
     .planner-hills small{display:block;color:#abcfc5;font-size:10px;line-height:1.5;margin:5px 0 0 25px}
     @media(max-width:710px){.cycleway-toggle-map{top:327px;right:10px;font-size:10.5px;min-height:39px;padding:8px 11px}.cycleway-status-map{top:372px;right:10px}}
-  </style>
+  
+    /* V1.15.0 Bikepacking-Reiseordner und Tagesetappen */
+    .trip-organizer{margin:12px 0 17px;border-radius:16px;border:1px solid #3b5860;background:#162b33;padding:13px;display:grid;gap:12px}
+    .trip-organizer-head strong{font-size:15px;display:block}.trip-organizer-head small{font-size:11px;color:#a9c5c6;line-height:1.55;display:block;margin-top:3px}
+    .trip-create-row{display:flex;gap:7px;align-items:stretch}.trip-create-row input{min-width:0;flex:1;background:#0d2028;border:1px solid #4b6970;color:#e8f4f3;padding:10px;border-radius:10px;font-size:12px}.trip-create-row .btn{font-size:11px;padding:8px 11px;white-space:nowrap}
+    .trip-list{display:grid;gap:10px}.trip-card{border:1px solid #48656c;border-radius:13px;background:#1a333c;overflow:hidden}.trip-head{width:100%;border:0;background:#1c3941;color:#effaf2;display:flex;gap:9px;align-items:center;text-align:left;padding:12px;cursor:pointer}.trip-head-title{font-size:13px;font-weight:850;display:block}.trip-head-sub{display:block;color:#aac6cb;font-size:11px;margin-top:4px;line-height:1.6}.trip-head-chevron{margin-left:auto;font-size:18px;color:#bceb91}.trip-body{padding:10px;display:grid;gap:11px}.trip-body[hidden]{display:none}.trip-actions{display:flex;gap:6px;flex-wrap:wrap}.trip-actions button{background:#28434b;border:1px solid #4b6670;border-radius:8px;padding:7px 10px;color:#eef8f3;font-size:11px;font-weight:750;cursor:pointer}.trip-actions button:first-child{background:#bbec90;color:#18342b;border-color:#bbec90}.trip-stage-list{display:grid;gap:8px;min-height:12px}.trip-stage-list .route-card{margin:0}.trip-stage-list .route-compact-meta{line-height:1.55}.trip-empty{font-size:11px;color:#b2cad0;text-align:center;padding:11px;border:1px dashed #587079;border-radius:9px}
+    .trip-assignment{margin:9px 0;display:flex;gap:9px;align-items:center;flex-wrap:wrap;border:1px solid #395962;border-radius:9px;padding:8px;background:#132a33}.trip-assignment label{font-size:11px;color:#c5d9d5}.trip-assignment select{min-width:120px;max-width:100%;flex:1;background:#1a353d;color:#eef7ef;border:1px solid #56717a;border-radius:7px;padding:7px;font-size:12px}.trip-stage-move{display:flex;gap:6px;margin-bottom:8px}.trip-stage-move button{font-size:11px;border:1px solid #4b6a73;border-radius:8px;background:#213e47;color:#e8f6f1;padding:6px 9px;cursor:pointer}.trip-stage-move button:disabled{opacity:.35}.ungrouped-heading{font-size:13px;margin:17px 0 8px;letter-spacing:-.1px}.trip-summary-line{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.trip-summary-line span{font-size:11px;padding:5px 7px;border-radius:8px;background:#17323a;color:#e8f3f0}.trip-note{font-size:10px;color:#afc5c6}
+    @media(max-width:710px){.trip-organizer{padding:9px}.trip-create-row{flex-wrap:wrap}.trip-create-row .btn{width:100%}.trip-head{padding:11px}.trip-actions button{flex:1 1 43%}}
+</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -509,6 +517,11 @@
     </div>
     <section class="tab-panel active" id="tab-routes" role="tabpanel">
       <div class="panel-heading"><h2>Deine Routen</h2><span class="muted mini" id="routeCount">0 geladen</span></div>
+      <section class="trip-organizer" aria-label="Bikepacking-Reisen">
+        <div class="trip-organizer-head"><div><strong>🎒 Bikepacking-Reisen</strong><small>Reisen als Ordner verwalten · Tagesetappen einzeln planen</small></div></div>
+        <div class="trip-create-row"><input id="tripNewName" type="text" maxlength="100" placeholder="Neue Reise, z. B. Graz – Adria" aria-label="Name der neuen Bikepacking-Reise"><button id="tripCreate" type="button" class="btn primary">＋ Reise anlegen</button></div>
+        <div id="tripList" class="trip-list"><div class="empty">Noch keine Reisen. Lege eine Reise an und füge Tagesetappen hinzu.</div></div>
+      </section>
       <div class="planner-launch"><button class="btn primary" id="plannerOpen" type="button">✎ Eigene Route planen</button><span class="planner-launch-note">Start, Ziel und Zwischenziele direkt auf der Karte wählen.</span></div>
       <section id="plannerPanel" class="planner-panel" hidden aria-label="Fahrrad-Routenplaner">
         <div class="planner-title"><strong id="plannerHeading">🚴 Dein neuer Routenentwurf</strong><button id="plannerClose" type="button" title="Planer schließen">×</button></div>
@@ -522,7 +535,7 @@
         <div class="planner-hills"><label><input id="plannerPreferCycleways" type="checkbox" checked> 🚲 Befestigte Radwege vor Landstraßen bevorzugen</label><small id="plannerCyclewayPreferenceHelp">Reihenfolge beim Rennrad: asphaltierter Radweg → asphaltierte Straße → Schotterweg. Ein unbefestigter Radweg soll keine brauchbare Asphaltstraße verdrängen.</small></div>
         <div class="planner-hills planner-strict-surface"><label><input id="plannerAvoidUnpaved" type="checkbox" checked> 🚴 Asphalt bevorzugen · Schotter möglichst vermeiden</label><small>Fürs Rennrad: VeloAtlas bevorzugt geeignete befestigte Wege, bewertet zusätzlich eine asphaltfreundlichere ORS-Variante und vermeidet große Umwege für kurze Schotterpassagen. Belagsangaben können unvollständig sein. <strong>Speichern und GPX-Export bleiben immer möglich.</strong></small><div id="plannerSurfaceWarning" class="planner-surface-warning" role="status" aria-live="polite" hidden></div></div>
         <div class="planner-field"><label>Routingdienst</label><div class="routing-mini-row"><span id="plannerRoutingStatus">openrouteservice · Standard</span><button type="button" class="small-btn" data-open-routing-settings>⚙ Ändern</button></div><p class="routing-mini-help">Einmalig unter ⚙ Mehr → Routing & API-Key einstellen. Diese Wahl gilt auch für Umwege und die GPS-Navigation.</p></div>
-        <p class="planner-minihelp">Mit einem Tipp auf die Karte setzt du <b>Start</b> und <b>Ziel</b>. <b>Neu:</b> Ziehe die türkise Routenlinie direkt mit Maus oder Finger an eine andere Stelle – beim Loslassen entsteht automatisch ein Zwischenpunkt. Bestehende Marker kannst du ebenfalls verschieben. Suche vorher über die Kartensuche nach einem Ort.</p>
+        <p class="planner-minihelp">Mit einem Tipp auf die Karte setzt du <b>Start</b> und <b>Ziel</b>. Du kannst beliebig viele Zwischenziele setzen; bei längeren Strecken wird abschnittsweise berechnet. <b>Neu:</b> Ziehe die türkise Routenlinie direkt mit Maus oder Finger an eine andere Stelle – beim Loslassen entsteht automatisch ein Zwischenpunkt. Bestehende Marker kannst du ebenfalls verschieben. Suche vorher über die Kartensuche nach einem Ort.</p>
         <div class="planner-steps" id="plannerSteps"><div class="empty">Noch keine Punkte gesetzt.</div></div>
         <div class="planner-controls"><button type="button" class="btn" id="plannerGps">⌖ GPS als Start</button><button type="button" class="btn" id="plannerUndo">↶ Rückgängig</button><button type="button" class="btn" id="plannerSwap">⇆ Start/Ziel</button><button type="button" class="btn" id="plannerReset">✕ Leeren</button></div>
         <section class="planner-tour-card" id="plannerTourCard" hidden aria-label="Tourenübersicht während der Planung">
@@ -571,7 +584,7 @@
         <button type="button" class="btn primary" id="routeImportSmall" title="Weitere GPX-, TCX- oder FIT-Dateien importieren">＋ Import</button>
       </div>
       <div class="route-sort-row"><span id="routeShownCount" aria-live="polite">0 Strecken</span><select id="routeSort" aria-label="Routen sortieren"><option value="latest">Neueste zuerst</option><option value="name">Nach Name</option><option value="distance">Nach Kilometern</option></select></div>
-      <div class="route-list" id="routeList"><div class="empty">Deine importierten Routen erscheinen hier. Du kannst mehrere Strecken gleichzeitig auf der Weltkarte anzeigen.</div></div>
+      <h3 class="ungrouped-heading">Einzelne Routen <span class="muted mini">(ohne Reise)</span></h3><div class="route-list" id="routeList"><div class="empty">Deine importierten Routen erscheinen hier. Du kannst mehrere Strecken gleichzeitig auf der Weltkarte anzeigen.</div></div>
       <div class="file-help"><strong>Garmin-Tipp:</strong> In Garmin Connect eine Strecke öffnen und als GPX herunterladen. Auch TCX- und FIT-Streckendateien mit GPS-Punkten werden unterstützt.</div>
     </section>
     <section class="tab-panel" id="tab-places" role="tabpanel">
@@ -698,7 +711,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" id="appVersion" style="font-size:11px;font-weight:800" title="Aktuelle VeloAtlas-Version">V1.14.10</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" id="appVersion" style="font-size:11px;font-weight:800" title="Aktuelle VeloAtlas-Version">V1.15.0</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -806,12 +819,14 @@
 <script>
 'use strict';
 (() => {
-  const APP_VERSION = "1.14.10";
+  const APP_VERSION = "1.15.0";
   const $ = id => document.getElementById(id);
   const versionNode = $("appVersion"); if(versionNode)versionNode.textContent="V"+APP_VERSION;
   const colorCycle = ['#fa725d','#3caad4','#a3c95b','#a991ea','#efb74b','#ec78b7','#5bd5b5','#d8824a'];
   const categories = {fuel:['⛽','Tankstelle'],shop:['🛒','Einkauf'],water:['💧','Trinkwasser'],cafe:['☕','Café / Essen'],hotel:['🏠','Unterkunft'],bike:['🔧','Fahrradservice'],other:['📌','Sonstiges']};
-  const state = {routes:[],places:[],selectedRoute:null};
+  const state = {routes:[],places:[],trips:[],selectedRoute:null};
+  const tripCollapsedIds=new Set();
+  let plannerTargetTripId=null;
   let routeExpandedId=undefined, routeSearchQuery='', routeSortMode='latest', routeDetailsMode='surface';
   let plannerActive=false,plannerPoints=[],plannerLine=null,plannerMarkers=null,plannerRoute=null,plannerEditingId=null,plannerDirty=false,plannerSaving=false;
   let plannerStretch=null,plannerStretchMarker=null,plannerStretchGuide=null,plannerBlockClickUntil=0;
@@ -1906,7 +1921,7 @@
   function decimate(seg,limit=11000){if(seg.length<=limit)return seg;const pts=[];const step=(seg.length-1)/(limit-1);for(let i=0;i<limit;i++)pts.push(seg[Math.min(seg.length-1,Math.round(i*step))]);return pts;}
   function routeLatLngs(r){return r.segments.map(seg=>seg.map(p=>[p[0],p[1]]));}
   function syncRouteVisibilityButton(route){
-    const item=Array.from(document.querySelectorAll('#routeList .route-card')).find(e=>e.dataset.id===route.id);
+    const item=Array.from(document.querySelectorAll('.route-card')).find(e=>e.dataset.id===route.id);
     const eye=item?.querySelector('[data-action="visible"]');
     if(eye)eye.textContent=route.visible===false?'◌':'◉';
   }
@@ -2774,8 +2789,94 @@
     surfaceRenderOverlay();
   }
   function focusRoute(r){const g=routeLayers.get(r.id);if(!g||r.visible===false||g.getLayers().length===0)return;highlightRoute(r.id);renderRouteList();const bounds=g.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.15),{maxZoom:13,animate:true});closeMenu();}
+
+  // Bikepacking-Reisen enthalten Routen-IDs durch route.tripId; die Geometrie liegt
+  // weiterhin nur ein Mal in state.routes. Dadurch funktionieren alte GPX und die Cloud.
+  function tripStages(tripId){return state.routes.filter(r=>r.tripId===tripId).sort((a,b)=>(Number(a.stageOrder)||0)-(Number(b.stageOrder)||0)||state.routes.indexOf(a)-state.routes.indexOf(b));}
+  function nextStageOrder(tripId){return Math.max(0,...tripStages(tripId).map(r=>Number(r.stageOrder)||0))+1;}
+  function tripTotals(routes){
+    const km=routes.reduce((n,r)=>n+(Number(r.metrics?.dist)||0),0);
+    const ascent=routes.reduce((n,r)=>n+(Number(r.metrics?.ascent)||0),0);
+    const missing=routes.filter(r=>!r.metrics?.hasElevation).length;
+    return {km,ascent,missing,count:routes.length};
+  }
+  function normalizeTripOrder(tripId){tripStages(tripId).forEach((r,i)=>r.stageOrder=i+1);}
+  function createTrip(name){
+    const label=String(name||'').trim().slice(0,100);if(!label){toast('Bitte einen Reisenamen eingeben.',true);return;}
+    const trip={id:uid(),name:label,createdAt:new Date().toISOString()};
+    state.trips.push(trip);tripCollapsedIds.delete(trip.id);$('tripNewName').value='';
+    renderRouteList();scheduleSave();toast('Bikepacking-Reise „'+label+'“ angelegt.');
+  }
+  function tripMoveStage(routeId,dir){
+    const route=state.routes.find(r=>r.id===routeId);if(!route?.tripId)return;
+    const stages=tripStages(route.tripId),index=stages.indexOf(route),other=index+dir;
+    if(other<0||other>=stages.length)return;
+    [stages[index],stages[other]]=[stages[other],stages[index]];
+    stages.forEach((r,i)=>r.stageOrder=i+1);renderRouteList();scheduleSave();
+  }
+  function assignRouteToTrip(route,tripId){
+    const id=state.trips.some(t=>t.id===tripId)?tripId:null;
+    if(route.tripId===id)return;
+    const old=route.tripId;const order=id?nextStageOrder(id):null;route.tripId=id;route.stageOrder=order;
+    if(old)normalizeTripOrder(old);
+    if(id)tripCollapsedIds.delete(id);
+    renderRouteList();scheduleSave();
+  }
+  function startTripStage(tripId){
+    const trip=state.trips.find(t=>t.id===tripId);if(!trip)return;
+    if(plannerActive){if(!confirm('Aktuellen Entwurf verlassen und eine neue Tagesetappe beginnen?'))return;closePlanner();}
+    $('plannerOpen').click();
+    plannerTargetTripId=trip.id;
+    $('plannerName').value=trip.name+' · Etappe '+(tripStages(trip.id).length+1);
+    plannerUpdateUi();
+    toast('Neue Etappe für „'+trip.name+'“: Start und Ziel auf der Karte setzen.');
+  }
+  function showTripOnMap(tripId,show=true){
+    const stages=tripStages(tripId);if(!stages.length){toast('Diese Reise enthält noch keine Etappen.',true);return;}
+    for(const r of state.routes)r.visible=show&&r.tripId===tripId;
+    state.selectedRoute=show?stages[0].id:null;
+    drawRoutes();surfaceOnRouteChanged();surfaceUpdateUi();renderRouteList();scheduleSave();
+    if(show){
+      const bounds=L.latLngBounds([]);
+      for(const r of stages)for(const seg of r.segments)for(const p of seg)bounds.extend([p[0],p[1]]);
+      if(bounds.isValid())map.fitBounds(bounds.pad(.08),{maxZoom:13,animate:true});
+      closeMenu();toast(stages.length+' Etappen gemeinsam auf der Karte angezeigt.');
+    }else toast('Reise auf der Karte ausgeblendet.');
+  }
+  function renderTrips(){
+    const root=$('tripList');root.replaceChildren();const holders=new Map();
+    if(!state.trips.length){root.innerHTML='<div class="trip-empty">Noch keine Reisen. Neue Reise anlegen und Tagesetappen zuordnen.</div>';return holders;}
+    for(const trip of state.trips){
+      const stages=tripStages(trip.id),total=tripTotals(stages),collapsed=tripCollapsedIds.has(trip.id);
+      const card=document.createElement('article');card.className='trip-card';card.dataset.tripId=trip.id;
+      const incomplete=total.missing?' · '+total.missing+' Etappe(n) ohne Höhenangaben':'';
+      card.innerHTML='<button class="trip-head" type="button" data-trip-action="toggle" aria-expanded="'+String(!collapsed)+'">'+
+        '<span style="font-size:20px">🎒</span><span style="min-width:0"><span class="trip-head-title">'+escapeHtml(trip.name)+'</span>'+
+        '<span class="trip-head-sub">'+total.count+' Etappe'+(total.count===1?'':'n')+' · '+kmFmt(total.km)+' km · '+(total.missing?'mind. ':'')+Math.round(total.ascent).toLocaleString('de-AT')+' Hm ↑'+escapeHtml(incomplete)+'</span></span><span class="trip-head-chevron">'+(collapsed?'⌄':'⌃')+'</span></button>'+
+        '<div class="trip-body" '+(collapsed?'hidden':'')+'><div class="trip-summary-line"><span>📍 '+total.count+' Tagesetappen</span><span>↗ '+kmFmt(total.km)+' km gesamt</span><span>⛰ '+(total.missing?'≥ ':'')+Math.round(total.ascent).toLocaleString('de-AT')+' Hm</span></div>'+
+        '<div class="trip-actions"><button type="button" data-trip-action="new">＋ Neue Etappe</button><button type="button" data-trip-action="show">🗺 Alle zeigen</button><button type="button" data-trip-action="hide">◌ Ausblenden</button><button type="button" data-trip-action="gpx">↓ Reise-GPX</button><button type="button" data-trip-action="rename">✎ Name</button><button type="button" data-trip-action="delete">✕ Reise löschen</button></div>'+
+        '<div class="trip-stage-list"></div><small class="trip-note">Die Etappen sind einzeln bearbeitbar. Bei „Reise löschen“ bleiben sie als einzelne Routen erhalten.</small></div>';
+      const target=card.querySelector('.trip-stage-list');holders.set(trip.id,target);
+      card.addEventListener('click',e=>{
+        const action=e.target.closest('button[data-trip-action]')?.dataset.tripAction;if(!action)return;
+        if(action==='toggle'){if(tripCollapsedIds.has(trip.id))tripCollapsedIds.delete(trip.id);else tripCollapsedIds.add(trip.id);renderRouteList();return;}
+        if(action==='new')startTripStage(trip.id);
+        if(action==='show')showTripOnMap(trip.id,true);
+        if(action==='hide')showTripOnMap(trip.id,false);
+        if(action==='gpx'){if(!stages.length){toast('Reise hat noch keine Routen.',true);return;}exportRouteGpx(trip.name,stages.flatMap(r=>r.segments));}
+        if(action==='rename'){const name=prompt('Neuer Name der Reise:',trip.name);if(name?.trim()){trip.name=name.trim().slice(0,100);renderRouteList();scheduleSave();}}
+        if(action==='delete'&&confirm('Reise „'+trip.name+'“ entfernen? Alle Etappen bleiben als einzelne Routen erhalten.')){
+          for(const r of stages){r.tripId=null;r.stageOrder=null;}state.trips=state.trips.filter(t=>t.id!==trip.id);tripCollapsedIds.delete(trip.id);renderRouteList();scheduleSave();
+        }
+      });
+      root.append(card);
+    }
+    return holders;
+  }
+
   function renderRouteList(){
     const list=$('routeList');list.replaceChildren();
+    const tripHolders=renderTrips();
     $('uploadZone').hidden=state.routes.length>0;
     $('routeCount').textContent=state.routes.length+' geladen';
     $('statRoutes').textContent=state.routes.length;
@@ -2798,16 +2899,20 @@
       const km=kmFmt(r.metrics?.dist||0)+' km';
       const hm=r.metrics?.hasElevation?' · '+num(r.metrics.ascent).toLocaleString('de-AT')+' Hm ↑':'';
       const analysed=hasRoadInfo(r.surfaceInfo);
-      const note=(r.planned?' · selbst geplant':'')+(analysed?' · Straßenanalyse ✓':roadProgress.has(r.id)?' · Analyse läuft':'');
+      const stageIndex=r.tripId?tripStages(r.tripId).findIndex(x=>x.id===r.id)+1:0;
+      const note=(stageIndex?' · Etappe '+stageIndex:'')+(r.planned?' · selbst geplant':'')+(analysed?' · Straßenanalyse ✓':roadProgress.has(r.id)?' · Analyse läuft':'');
       const body=expanded?'<div class="route-card-body" id="route-body-'+escapeHtml(r.id)+'">'+
         '<div class="route-compact-intro"><span>'+num(r.metrics?.n).toLocaleString('de-AT')+' GPS-Punkte · '+(r.visible===false?'ausgeblendet':'auf Karte sichtbar')+'</span><label title="Linienfarbe"><input type="color" class="route-color" value="'+escapeHtml(r.color)+'" aria-label="Routenfarbe ändern"></label></div>'+
         (r.surfaceInfo?'<div class="route-analysis-tabbar" role="group" aria-label="Straßenauswertung auswählen"><button type="button" data-action="surface" aria-pressed="'+String(routeDetailsMode==='surface')+'">🛣 Belag</button><button type="button" data-action="road" aria-pressed="'+String(routeDetailsMode==='road')+'">↗ Straßenart</button></div>'+surfaceStatsMarkup(r.surfaceInfo,true,routeDetailsMode):
            '<div class="road-status-chip">'+escapeHtml(roadProgress.get(r.id)||'Straßenanalyse startet automatisch …')+'</div>')+
+        '<div class="trip-assignment"><label>Bikepacking-Reise</label><select class="trip-assign" aria-label="Route einer Reise zuordnen"><option value="">Keine Reise</option>'+state.trips.map(t=>'<option value="'+escapeHtml(t.id)+'" '+(r.tripId===t.id?'selected':'')+'>'+escapeHtml(t.name)+'</option>').join('')+'</select></div>'+ 
+        (r.tripId?'<div class="trip-stage-move"><button type="button" data-action="stage-up" '+(stageIndex===1?'disabled':'')+'>↑ Etappe vor</button><button type="button" data-action="stage-down" '+(stageIndex===tripStages(r.tripId).length?'disabled':'')+'>↓ Etappe zurück</button></div>':'')+
         '<div class="route-actions"><button class="small-btn" data-action="focus" type="button">⌖ Anzeigen</button><button class="small-btn" data-action="profile" type="button">⛰ Höhenprofil</button><button class="small-btn" data-action="stops" type="button">📍 Stopps</button>'+(r.plannerWaypoints?.length>1?'<button class="small-btn" data-action="editplan" type="button">✎ Planung</button>':'')+'<button class="small-btn" data-action="gpx" type="button" title="Gespeicherte Route als GPX herunterladen">↓ GPX herunterladen</button><button class="small-btn" data-action="rename" type="button">✎ Name</button><button class="small-btn danger" data-action="delete" type="button">✕ Entfernen</button></div></div>':'';
       el.innerHTML='<div class="route-compact-top">'+
         '<button type="button" class="route-expand" data-action="expand" aria-expanded="'+String(expanded)+'" title="Details öffnen oder schließen"><span class="route-dot" style="background:'+escapeHtml(r.color)+'"></span><span class="route-compact-text"><span class="route-compact-name">'+escapeHtml(r.name)+'</span><span class="route-compact-meta">'+km+hm+note+'</span></span><span class="route-chevron">'+(expanded?'⌃':'⌄')+'</span></button>'+
         '<button type="button" class="route-compact-control pin" data-action="pin" aria-pressed="'+String(Boolean(r.pinned))+'" title="Als Favorit markieren oder entfernen">'+(r.pinned?'★':'☆')+'</button>'+
         '<button type="button" class="route-compact-control eye'+(r.visible===false?' is-hidden':'')+'" data-action="visible" aria-label="Route '+(r.visible===false?'einblenden':'ausblenden')+'" title="Auf der Karte ein- oder ausblenden">'+(r.visible===false?'◌':'◉')+'</button></div>'+body;
+      el.addEventListener('change',e=>{if(e.target.matches('select.trip-assign'))assignRouteToTrip(r,e.target.value);});
       el.addEventListener('input',e=>{
         if(!e.target.matches('input.route-color'))return;
         r.color=e.target.value;const dot=el.querySelector('.route-dot');if(dot)dot.style.background=r.color;
@@ -2819,7 +2924,9 @@
           routeExpandedId=expanded?null:r.id;
           if(!expanded)highlightRoute(r.id);
           renderRouteList();
-        }else if(action==='pin'){r.pinned=!r.pinned;renderRouteList();scheduleSave();}
+        }else if(action==='stage-up'){tripMoveStage(r.id,-1);}
+        else if(action==='stage-down'){tripMoveStage(r.id,1);}
+        else if(action==='pin'){r.pinned=!r.pinned;renderRouteList();scheduleSave();}
         else if(action==='visible'){r.visible=r.visible===false;drawRoutes();renderRouteList();surfaceRenderOverlay();scheduleSave();}
         else if(action==='focus'){if(r.visible===false){r.visible=true;drawRoutes();}focusRoute(r);}
         else if(action==='profile'){showElevation(r.id);}
@@ -2836,8 +2943,16 @@
           surfaceOnRouteChanged();refresh();
         }
       });
-      list.append(el);
+      if(r.tripId&&tripHolders.has(r.tripId))tripHolders.get(r.tripId).append(el);
+      else list.append(el);
     });
+    for(const trip of state.trips){
+      const holder=tripHolders.get(trip.id);if(!holder)continue;
+      const byId=new Map(Array.from(holder.children).map(el=>[el.dataset.id,el]));
+      for(const r of tripStages(trip.id))if(byId.has(r.id))holder.append(byId.get(r.id));
+      if(!holder.children.length)holder.innerHTML='<div class="trip-empty">'+(routeSearchQuery?'Kein Treffer für diese Reise.':'Noch keine Etappe – über „＋ Neue Etappe“ erstellen oder unten eine Route zuordnen.')+'</div>';
+    }
+    if(!list.children.length)list.innerHTML='<div class="empty">'+(state.routes.length?'Alle passenden Routen sind einer Bikepacking-Reise zugeordnet.':'Noch keine Einzelrouten vorhanden.')+'</div>';
   }
   function refresh(){drawRoutes();renderRouteList();renderPlaces();surfaceUpdateUi();queueMissingRoadAnalyses();if(weatherEnabled)weatherOnRouteChanged();if(elevationRouteId){if(!state.routes.some(r=>r.id===elevationRouteId))closeElevation();else showElevation(elevationRouteId,{fit:false});}if(!$('stopProfileWindow').hidden){if(!state.routes.some(r=>r.id===stopProfileRouteId))closeStopProfile();else renderStopProfile();}scheduleSave();}
   function getDescendant(parent,name){return Array.from(parent.getElementsByTagNameNS('*',name));}
@@ -3178,7 +3293,7 @@
     el.classList.toggle('is-error',kind==='error');el.classList.toggle('is-help',kind==='help');
   }
   function cloudSnapshot(){const obj=exportObject();return obj;}
-  function cloudDataPresent(){return state.routes.length>0||state.places.length>0||detourResults.size>0;}
+  function cloudDataPresent(){return state.routes.length>0||state.places.length>0||state.trips.length>0||detourResults.size>0;}
   function cloudUpdateUi(){
     // Fehler der letzten Anmeldung nicht durch den generischen Zustand überschreiben.
     if(cloudUser){cloudSetStatus('cloudAuthStatus','Angemeldet als '+(cloudUser.email||cloudUser.id));}
@@ -3253,7 +3368,8 @@
   function cloudApplySnapshot(data){
     if(!data||data.app!=='VeloAtlas'||!Array.isArray(data.routes)||!Array.isArray(data.places)||data.routes.some(r=>!validRoute(r))||data.places.some(p=>!validPlace(p)))throw Error('Cloud enthält ungültige Routendaten.');
     clearDetourLine();clearStopLink();
-    state.routes=data.routes.map(r=>({...r,metrics:metricsFor(r.segments)}));
+    state.trips=cleanTrips(data.trips);tripCollapsedIds.clear();
+    state.routes=data.routes.map(r=>({...r,tripId:state.trips.some(t=>t.id===r.tripId)?r.tripId:null,metrics:metricsFor(r.segments)}));
     state.places=data.places.map(p=>({...p,category:categories[p.category]?p.category:'other'}));
     state.selectedRoute=state.routes.some(r=>r.id===data.selectedRoute)?data.selectedRoute:(state.routes[0]?.id||null);
     detourResults.clear();for(const entry of (Array.isArray(data.detours)?data.detours:[])){
@@ -3313,16 +3429,19 @@
   const dbRequest=()=>new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(Error('IndexedDB nicht verfügbar'));return;}const q=indexedDB.open('veloatlas-data',1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('plan'))q.result.createObjectStore('plan')};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('Speicherfehler'));});
   async function dbGet(){return new Promise((resolve,reject)=>{const t=db.transaction('plan','readonly');const q=t.objectStore('plan').get('current');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
   async function dbSet(data){return new Promise((resolve,reject)=>{const t=db.transaction('plan','readwrite');t.objectStore('plan').put(data,'current');t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}
-  async function restore(){try{db=await dbRequest();const loaded=await dbGet();if(loaded&&Array.isArray(loaded.routes)&&Array.isArray(loaded.places)){state.routes=loaded.routes.filter(validRoute).map(r=>({...r,metrics:metricsFor(r.segments)}));state.places=loaded.places.filter(validPlace);state.selectedRoute=loaded.selectedRoute||null;detourResults.clear();for(const [key,value] of (Array.isArray(loaded.detours)?loaded.detours:[])){if(typeof key==='string'&&value&&Number.isFinite(value.km)&&value.km>=0&&value.km<500)detourResults.set(key,value);}if(loaded.view&&Array.isArray(loaded.view.center)&&Number.isFinite(loaded.view.zoom))map.setView(loaded.view.center,loaded.view.zoom);}}catch(e){console.warn('Kein persistenter Speicher:',e);$('saveStatus').className='saved-warning';$('saveStatus').innerHTML='<span class="status-dot"></span>Backup nutzen (Speicher nicht verfügbar)';}drawRoutes();renderRouteList();renderPlaces();surfaceUpdateUi();queueMissingRoadAnalyses();}
+  async function restore(){try{db=await dbRequest();const loaded=await dbGet();if(loaded&&Array.isArray(loaded.routes)&&Array.isArray(loaded.places)){state.trips=cleanTrips(loaded.trips);tripCollapsedIds.clear();state.routes=loaded.routes.filter(validRoute).map(r=>({...r,tripId:state.trips.some(t=>t.id===r.tripId)?r.tripId:null,metrics:metricsFor(r.segments)}));state.places=loaded.places.filter(validPlace);state.selectedRoute=loaded.selectedRoute||null;detourResults.clear();for(const [key,value] of (Array.isArray(loaded.detours)?loaded.detours:[])){if(typeof key==='string'&&value&&Number.isFinite(value.km)&&value.km>=0&&value.km<500)detourResults.set(key,value);}if(loaded.view&&Array.isArray(loaded.view.center)&&Number.isFinite(loaded.view.zoom))map.setView(loaded.view.center,loaded.view.zoom);}}catch(e){console.warn('Kein persistenter Speicher:',e);$('saveStatus').className='saved-warning';$('saveStatus').innerHTML='<span class="status-dot"></span>Backup nutzen (Speicher nicht verfügbar)';}drawRoutes();renderRouteList();renderPlaces();surfaceUpdateUi();queueMissingRoadAnalyses();}
   function validPoint(p){return Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;}
   function validRoute(r){return r&&typeof r.name==='string'&&Array.isArray(r.segments)&&r.segments.length<200&&r.segments.every(s=>Array.isArray(s)&&s.length<=100000&&s.every(validPoint));}
+  function cleanTrips(trips){return Array.isArray(trips)?trips.filter(t=>t&&typeof t.id==='string'&&typeof t.name==='string'&&t.id.length<=150&&t.name.length<=100).map(t=>({id:t.id,name:t.name,createdAt:t.createdAt||null})).filter((t,i,all)=>all.findIndex(u=>u.id===t.id)===i):[];}
   function validPlace(p){return p&&typeof p.name==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180;}
   let saveTimer=null;
   function scheduleSave({cloud=true}={}){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{if(!db)return;const snap=exportObject();ioQueue=ioQueue.then(()=>dbSet(snap)).catch(e=>{console.warn('Speichern fehlgeschlagen:',e);$('saveStatus').className='saved-warning';$('saveStatus').innerHTML='<span class="status-dot"></span>Bitte Backup sichern';});},350);if(cloud)scheduleCloudSave();}
-  function exportObject(){return {app:'VeloAtlas',version:3,detours:Array.from(detourResults.entries()),exportedAt:new Date().toISOString(),routes:state.routes,places:state.places,selectedRoute:state.selectedRoute,view:{center:map.getCenter()? [map.getCenter().lat,map.getCenter().lng]:[48,12],zoom:map.getZoom()}};}
+  function exportObject(){return {app:'VeloAtlas',version:4,trips:state.trips,detours:Array.from(detourResults.entries()),exportedAt:new Date().toISOString(),routes:state.routes,places:state.places,selectedRoute:state.selectedRoute,view:{center:map.getCenter()? [map.getCenter().lat,map.getCenter().lng]:[48,12],zoom:map.getZoom()}};}
   function download(name,text,kind){const blob=new Blob([text],{type:kind});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
   function saveBackup(){const date=new Date().toISOString().slice(0,10);download('VeloAtlas-Urlaubsplanung-'+date+'.json',JSON.stringify(exportObject()),'application/json');toast('Backup heruntergeladen. Die JSON-Datei enthält deine Routen und Stopps.');}
-  async function importBackup(file){try{if(file.size>100*1024*1024)throw Error('Backup ist zu groß.');const loaded=JSON.parse(await file.text());if(loaded?.app!=='VeloAtlas'||!Array.isArray(loaded.routes)||!Array.isArray(loaded.places))throw Error('Keine gültige VeloAtlas-Backup-Datei.');if(loaded.routes.some(r=>!validRoute(r))||loaded.places.some(p=>!validPlace(p)))throw Error('Backup enthält ungültige Orts- oder Routendaten.');if(state.routes.length+state.places.length&&!confirm('Aktuelle Planung durch das Backup ersetzen?'))return;clearStopLink();const routeIDs=new Map(),placeIDs=new Map();state.routes=loaded.routes.map(r=>{const id=uid();routeIDs.set(r.id,id);return {...r,id,color:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:colorCycle[0],metrics:metricsFor(r.segments),visible:r.visible!==false}});state.places=loaded.places.map(p=>{const id=uid();placeIDs.set(p.id,id);return {...p,id,category:categories[p.category]?p.category:'other'}});state.selectedRoute=state.routes[0]?.id||null;detourResults.clear();for(const entry of (Array.isArray(loaded.detours)?loaded.detours:[])){if(!Array.isArray(entry)||entry.length!==2)continue;const [k,v]=entry;if(typeof k!=='string'||!Number.isFinite(v?.km)||v.km<0||v.km>500)continue;const parts=k.split('|');if(parts.length!==5||!routeIDs.has(parts[0])||!placeIDs.has(parts[1]))continue;parts[0]=routeIDs.get(parts[0]);parts[1]=placeIDs.get(parts[1]);detourResults.set(parts.join('|'),{...v,routeId:parts[0],placeId:parts[1]});}refresh();if(Array.isArray(loaded.view?.center)&&loaded.view.center.length===2&&loaded.view.center.every(Number.isFinite)&&Number.isFinite(loaded.view.zoom))map.setView(loaded.view.center,loaded.view.zoom);else if(state.routes.length)focusRoute(state.routes[0]);toast('Backup geladen: '+state.routes.length+' Routen und '+state.places.length+' Stopps.');}catch(e){toast('Backup konnte nicht geladen werden: '+e.message,true);}}
+  async function importBackup(file){try{if(file.size>100*1024*1024)throw Error('Backup ist zu groß.');const loaded=JSON.parse(await file.text());if(loaded?.app!=='VeloAtlas'||!Array.isArray(loaded.routes)||!Array.isArray(loaded.places))throw Error('Keine gültige VeloAtlas-Backup-Datei.');if(loaded.routes.some(r=>!validRoute(r))||loaded.places.some(p=>!validPlace(p)))throw Error('Backup enthält ungültige Orts- oder Routendaten.');if(state.routes.length+state.places.length&&!confirm('Aktuelle Planung durch das Backup ersetzen?'))return;clearStopLink();const routeIDs=new Map(),placeIDs=new Map(),tripIDs=new Map();
+    state.trips=cleanTrips(loaded.trips).map(t=>{const id=uid();tripIDs.set(t.id,id);return {...t,id};});tripCollapsedIds.clear();
+    state.routes=loaded.routes.map(r=>{const id=uid();routeIDs.set(r.id,id);return {...r,id,tripId:tripIDs.get(r.tripId)||null,color:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:colorCycle[0],metrics:metricsFor(r.segments),visible:r.visible!==false}});state.places=loaded.places.map(p=>{const id=uid();placeIDs.set(p.id,id);return {...p,id,category:categories[p.category]?p.category:'other'}});state.selectedRoute=state.routes[0]?.id||null;detourResults.clear();for(const entry of (Array.isArray(loaded.detours)?loaded.detours:[])){if(!Array.isArray(entry)||entry.length!==2)continue;const [k,v]=entry;if(typeof k!=='string'||!Number.isFinite(v?.km)||v.km<0||v.km>500)continue;const parts=k.split('|');if(parts.length!==5||!routeIDs.has(parts[0])||!placeIDs.has(parts[1]))continue;parts[0]=routeIDs.get(parts[0]);parts[1]=placeIDs.get(parts[1]);detourResults.set(parts.join('|'),{...v,routeId:parts[0],placeId:parts[1]});}refresh();if(Array.isArray(loaded.view?.center)&&loaded.view.center.length===2&&loaded.view.center.every(Number.isFinite)&&Number.isFinite(loaded.view.zoom))map.setView(loaded.view.center,loaded.view.zoom);else if(state.routes.length)focusRoute(state.routes[0]);toast('Backup geladen: '+state.routes.length+' Routen und '+state.places.length+' Stopps.');}catch(e){toast('Backup konnte nicht geladen werden: '+e.message,true);}}
 
   // --- Routenplaner Live-Vorschau: Belag, Straßenart, Anstiege und Versorgung ---
   function plannerDraftRoute(){
@@ -3602,7 +3721,7 @@
       const label=document.createElement('div');label.innerHTML='<strong>'+escapeHtml(categories[p.category]?.[0]||'📌')+' '+escapeHtml(p.name)+'</strong><small>km '+kmFmt(p.hit.km)+' · '+escapeHtml(stopDistanceText(p.hit))+' Luftlinie'+(p.source==='saved'?' · gespeichert':' · OSM-Suchtreffer')+'</small>';
       const actions=document.createElement('div');actions.className='planner-poi-item-actions';
       const show=document.createElement('button');show.type='button';show.textContent='⌖';show.title='Auf Karte zeigen';show.addEventListener('click',()=>{map.setView([p.lat,p.lon],Math.max(map.getZoom(),14));marker.openPopup();closeMenu();});
-      const via=document.createElement('button');via.type='button';via.textContent='+ Zwischenziel';via.title='Ort als Zwischenziel aufnehmen';via.addEventListener('click',()=>{if(plannerPoints.length>=12){toast('Maximal 12 Routenpunkte.',true);return;}plannerPoints.splice(Math.max(1,plannerPoints.length-1),0,{lat:p.lat,lon:p.lon});plannerChanged();toast('Zwischenziel hinzugefügt. Route wird neu berechnet.');closeMenu();});
+      const via=document.createElement('button');via.type='button';via.textContent='+ Zwischenziel';via.title='Ort als Zwischenziel aufnehmen';via.addEventListener('click',()=>{plannerPoints.splice(Math.max(1,plannerPoints.length-1),0,{lat:p.lat,lon:p.lon});plannerChanged();toast('Zwischenziel hinzugefügt. Route wird neu berechnet.');closeMenu();});
       actions.append(show,via);row.append(label,actions);root.append(row);
     }
   }
@@ -3850,7 +3969,7 @@
     return Math.max(1,pts.length-1);
   }
   function plannerStretchBegin(e){
-    if(!plannerActive||!plannerRoute||plannerBusy||plannerPoints.length>=12||!map||e.button!==0||e.isPrimary===false)return;
+    if(!plannerActive||!plannerRoute||plannerBusy||!map||e.button!==0||e.isPrimary===false)return;
     if(e.target.closest?.('.leaflet-marker-icon,.leaflet-popup,.leaflet-control'))return;
     const nearest=plannerBestRoutePixel(e),threshold=e.pointerType==='touch'?22:14;
     if(!nearest||nearest.distancePx>threshold)return;
@@ -3898,7 +4017,7 @@
 
   function plannerAddPoint(latlng){
     if(!plannerActive)return;
-    if(plannerPoints.length>=12){toast('Bitte maximal 12 Routenpunkte verwenden.',true);return;}
+    
     const p={lat:Number(latlng.lat),lon:Number(latlng.lng)};
     if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))return;
     // Ab dem dritten Punkt bleiben Start und Ziel bestehen. Neue Punkte liegen davor.
@@ -3918,6 +4037,7 @@
     closeMenu();map.closePopup();
   }
   function closePlanner(){
+    plannerTargetTripId=null;
     plannerStretchClear();
     plannerCloseProfile();
     plannerActive=false;
@@ -3939,7 +4059,7 @@
   function loadPlannerFromRoute(r){
     if(!Array.isArray(r.plannerWaypoints)||r.plannerWaypoints.length<2)return;
     plannerInvalidate();
-    plannerEditingId=r.id;plannerDirty=false;
+    plannerTargetTripId=null;plannerEditingId=r.id;plannerDirty=false;
     plannerPoints=r.plannerWaypoints.map(p=>({lat:Number(p.lat),lon:Number(p.lon)}));
     $('plannerName').value=r.name;$('plannerBike').value=r.plannerBike||'road';
     $('plannerAvoidHills').checked=r.plannerAvoidHills!==false;
@@ -4066,6 +4186,63 @@
     return 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(data));
   }
   async function plannerRouting(points,signal){
+    // Der öffentliche ORS-Dienst hat max. 50 Wegpunkte je Anfrage.
+    // Bei großen Touren nahtlos überlappende Teilanfragen rechnen, statt
+    // Punkte zu verwerfen. Valhalla-Testserver konservativ auf 8 begrenzen.
+    const maxLocations=routingProvider()==='ors'?39:8;
+    if(points.length>maxLocations){
+      const pieces=[];
+      for(let i=0;i<points.length-1;i+=maxLocations-1){
+        const partPoints=points.slice(i,Math.min(points.length,i+maxLocations));
+        if(partPoints.length>=2)pieces.push(partPoints);
+      }
+      let geometry=[],km=0,seconds=0,indices=[],haveSeconds=true;
+      const surfCodes=[],roadCodes=[];let allExtras=true;
+      for(let i=0;i<pieces.length;i++){
+        if(signal.aborted)throw new DOMException('Abgebrochen','AbortError');
+        plannerInfo('Berechne Teilstrecke '+(i+1)+' von '+pieces.length+' ('+points.length+' Routenpunkte) …');
+        const segment=await plannerRouting(pieces[i],signal);
+        if(!Array.isArray(segment.geometry)||segment.geometry.length<2)throw Error('Teilstrecke '+(i+1)+' enthält keine gültige Route.');
+        const already=geometry.length,connection=already?distance(geometry[already-1],segment.geometry[0]):0;
+        if(already&&connection>.2)throw Error('Teilstrecke '+(i+1)+' schließt nicht an die vorherige an. Bitte diesen Abschnitt mit einem zusätzlichen Wegpunkt korrigieren.');
+        const drop=already&&connection<.01;
+        const incoming=drop?segment.geometry.slice(1):segment.geometry;
+        if(already&&!drop){surfCodes.push(SURFACE_TYPES.unknown.index);roadCodes.push(ROAD_TYPES.unknown.index);}
+        geometry.push(...incoming);
+        km+=Number(segment.km)||0;
+        if(Number.isFinite(segment.seconds))seconds+=segment.seconds;else haveSeconds=false;
+        const si=segment.surfaceInfo;
+        if(routingProvider()==='ors'&&!si)allExtras=false;
+        const sc=si?.codes?.[0],rc=si?.roadCodes?.[0];
+        for(let j=0;j<segment.geometry.length-1;j++){
+          surfCodes.push(Number.isInteger(sc?.[j])?sc[j]:SURFACE_TYPES.unknown.index);
+          roadCodes.push(Number.isInteger(rc?.[j])?rc[j]:ROAD_TYPES.unknown.index);
+        }
+        if(Array.isArray(segment.waypointIndices)&&segment.waypointIndices.length===pieces[i].length){
+          for(let j=(i?1:0);j<segment.waypointIndices.length;j++){
+            const idx=already?(drop?already-1+segment.waypointIndices[j]:already+segment.waypointIndices[j]):segment.waypointIndices[j];
+            indices.push(Math.min(geometry.length-1,idx));
+          }
+        }
+      }
+      let surfaceInfo=null;
+      if(routingProvider()==='ors'&&allExtras){
+        const totals=Object.fromEntries(SURFACE_CODES.map(k=>[k,0]));
+        const roadTotals=Object.fromEntries(ROAD_CODES.map(k=>[k,0]));
+        let total=0,explicitKm=0;
+        for(let i=0;i<geometry.length-1;i++){
+          const d=distance(geometry[i],geometry[i+1]);if(!(d>0&&d<20))continue;
+          const surf=SURFACE_CODES[surfCodes[i]]||'unknown';const road=ROAD_CODES[roadCodes[i]]||'unknown';
+          totals[surf]+=d;roadTotals[road]+=d;total+=d;if(surf!=='unknown')explicitKm+=d;
+        }
+        surfaceInfo={version:2,source:'openrouteservice Extras (mehrere Teilstrecken)',scannedAt:new Date().toISOString(),totals,roadTotals,codes:[surfCodes],roadCodes:[roadCodes],total,segmentsN:geometry.length-1,inferredKm:0,explicitKm,topRefs:[],partial:false};
+      }
+      return {geometry,km,seconds:haveSeconds?seconds:null,
+        waypointIndices:indices.length===points.length?indices:null,
+        surfaceInfo,surfaceRisk:surfaceInfo?plannerSurfaceRisk(surfaceInfo,geometry):null,
+        chunked:true,chunkCount:pieces.length};
+    }
+
     if(routingProvider()==='ors'){
       const key=routingOrsKey();
       if(!key)throw Error('Für openrouteservice fehlt der API-Key. Bitte unter ⚙ Mehr → Routing & API-Key eintragen.');
@@ -4197,6 +4374,7 @@
       const name=$('plannerName').value.trim().slice(0,120)||'Geplante Rennrad-Tour';
     const old=state.routes.find(r=>r.id===plannerEditingId);
     const r={...old,id:old?.id||uid(),name,segments:[plannerRoute.geometry.map(p=>[p[0],p[1],Number.isFinite(p[2])?p[2]:null])],color:old?.color||colorCycle[state.routes.length%colorCycle.length],visible:true,
+      tripId:old?.tripId||(plannerTargetTripId&&state.trips.some(t=>t.id===plannerTargetTripId)?plannerTargetTripId:null),stageOrder:old?.stageOrder||(plannerTargetTripId?nextStageOrder(plannerTargetTripId):null),
       planned:true,plannerWaypoints:plannerPoints.map(p=>({...p})),plannerBike:$('plannerBike').value,plannerProvider:plannerRoute.provider||routingProvider(),plannerAvoidHills:$('plannerAvoidHills').checked,plannerPreferCycleways:$('plannerPreferCycleways').checked,plannerAvoidUnpaved:$('plannerAvoidUnpaved').checked};
     if(plannerRoute.surfaceInfo)r.surfaceInfo=plannerRoute.surfaceInfo;
     else delete r.surfaceInfo; // Noch nicht ausgewertete Geometrie wird nach dem Speichern analysiert.
@@ -4284,6 +4462,8 @@
     $('menuToggle').addEventListener('click',()=>{const b=$('sidebar').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(b));setTimeout(()=>map.invalidateSize(),240)});$('closeSidebar').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sidebar').classList.contains('open'))closeMenu();});
     $('mapAdd').addEventListener('click',()=>setMode(!isAddMode));$('sideAdd').addEventListener('click',()=>setMode(true));
     installPlannerControls();
+    $('tripCreate').addEventListener('click',()=>createTrip($('tripNewName').value));
+    $('tripNewName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();createTrip(e.target.value);}});
     $('mapStyle').addEventListener('change',e=>changeMapStyle(e.target.value));
     installElevationControls();
     installStopProfileControls();
