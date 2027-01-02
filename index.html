@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101a22">
   <meta name="description" content="Interaktiver Rennrad-Urlaubsplaner mit Garmin GPX, TCX und FIT, Stopps und OpenStreetMap.">
-  <meta name="application-version" content="1.15.1">
+  <meta name="application-version" content="1.15.2">
   <title>VeloAtlas – Dein Rennrad-Urlaubsplaner</title>
   <link rel="icon" type="image/png" href="veloatlas_icon.png">
   <link rel="apple-touch-icon" href="veloatlas_icon.png">
@@ -499,6 +499,180 @@
     body.va-detailed-help .va-compact-warning{display:none!important}
     .va-compact-info{font-size:11px;color:#b8d5d9;line-height:1.45;margin:7px 0 11px}
     .va-compact-warning{color:#edcf98;font-size:11px;line-height:1.5;margin:10px 0 0}
+
+    /* V1.15.2: Optionaler heller Liquid-Glass-Look – keine Änderung an Karte oder Routing. */
+    .settings-glass-option{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:750;color:#e5f7ec;user-select:none;transition:background .16s}
+    .settings-glass-option:hover,.settings-glass-option:focus-within{background:#34515b}
+    .settings-glass-option input{appearance:none;flex:none;width:19px;height:19px;border:1.6px solid #8aadb2;border-radius:6px;background:#10252c;display:grid;place-items:center;cursor:pointer;margin:0}
+    .settings-glass-option input:checked{background:#aeea95;border-color:#aeea95}
+    .settings-glass-option input:checked::after{content:'✓';font-size:14px;font-weight:950;color:#153222;line-height:1}
+    .settings-glass-option input:focus-visible{outline:2px solid #bce990;outline-offset:3px}
+    body.va-glass{
+      --bg:#f4f9ff;--panel:rgba(255,255,255,.52);--panel2:rgba(255,255,255,.68);
+      --border:rgba(255,255,255,.82);--text:#213348;--muted:#60778c;
+      --accent:#218f81;--accent-dark:#e0f6ee;--red:#b3455a;
+      --shadow:0 12px 35px rgba(67,91,129,.15),inset 0 1px 0 rgba(255,255,255,.85);
+      color:var(--text);color-scheme:light;
+      background:#e9f4fc;
+    }
+    body.va-glass .app{
+      background:
+        radial-gradient(ellipse at 2% 2%,rgba(252,193,226,.65),transparent 43%),
+        radial-gradient(ellipse at 91% 11%,rgba(179,193,252,.65),transparent 50%),
+        radial-gradient(ellipse at 18% 87%,rgba(149,218,248,.58),transparent 52%),
+        linear-gradient(145deg,#f9f8ff 0%,#e8f4fd 52%,#fff5ed 100%);
+    }
+    body.va-glass header{
+      background:rgba(255,255,255,.49);color:#223348;
+      border-bottom:1px solid rgba(255,255,255,.85);
+      box-shadow:0 3px 22px rgba(81,100,150,.08);
+      -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);
+    }
+    body.va-glass .logo{color:#fff;background:linear-gradient(145deg,#4ec1bc,#7a9cf3);box-shadow:0 6px 16px rgba(91,153,206,.23);border-radius:14px}
+    body.va-glass .brand-name span,body.va-glass .section-kicker{color:#167d7f}
+    body.va-glass aside{
+      background:rgba(255,255,255,.35);border-right:1px solid rgba(255,255,255,.84);
+      -webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);
+      box-shadow:10px 0 33px rgba(74,114,170,.07);
+    }
+    body.va-glass .sidebar-top,body.va-glass .tab-panel,body.va-glass .tabs{background:transparent}
+    body.va-glass .tab{color:#576e86;border-radius:13px}
+    body.va-glass .tab.active{background:rgba(255,255,255,.78);color:#156f77;box-shadow:0 5px 17px rgba(86,122,169,.11),inset 0 1px 0 #fff}
+    body.va-glass .metrics{gap:9px}
+    body.va-glass .metric,
+    body.va-glass :is(.route-card,.route-card.compact,.route-card-body,.place-card,.trip-organizer,.trip-card,.trip-body,.trip-head,
+      .planner-panel,.planner-edit-actions,.planner-hills,.planner-tour-card,.planner-tour-metric,.planner-summary,.planner-preview-box,.planner-step,
+      .planner-poi-panel,.planner-poi-item,.stop-route-panel,.route-search-box,.detour-settings,.route-found-row,.poi-results-control,
+      .live-box,.cloud-box,.live-result,.live-current-map,.road-stat-compact,.surface-route-stats,.route-analysis-mini,
+      .trip-assignment,.upload,.cloud-help,.road-status-chip,.surface-pill,.notice,.empty){
+      background:rgba(255,255,255,.57);background-image:none;color:#20364a;
+      border:1px solid rgba(255,255,255,.86);border-radius:17px;
+      box-shadow:0 7px 20px rgba(84,108,148,.095),inset 0 1px 0 rgba(255,255,255,.96);
+    }
+    body.va-glass :is(.trip-head,.route-expand,.route-compact-top){background:transparent;color:#25364c}
+    body.va-glass :is(.route-card.selected,.route-card.compact.selected,.trip-card:focus-within){border-color:rgba(44,150,155,.75)}
+    body.va-glass .route-card-body{border-top:1px solid rgba(150,185,208,.42);box-shadow:none;background:rgba(255,255,255,.24);border-radius:0 0 15px 15px}
+    body.va-glass .route-expand:hover{background:rgba(187,221,233,.28)}
+    body.va-glass :is(.small-btn,.route-compact-control,.trip-actions button,.trip-stage-move button,
+      .planner-step button,.route-found-row button,.route-analysis-tabbar button,.planner-preview-buttons button,
+      .planner-poi-controls button,.planner-poi-item-actions button,.planner-climb-preview button,.planner-profile-climbs button,
+      .planner-title button,.wind-field-legend-head button,.wind-card .wind-refresh,.surface-summary-head button,
+      .live-route-map .live-route-close,.live-route-buttons button,.elevation-foot button,.stop-profile-foot button,
+      .btn:not(.primary),.map-btn,.wind-toggle-map,.wind-field-toggle,.cycleway-toggle-map,.surface-toggle-map,.detour-hide-map){
+      background:rgba(255,255,255,.64);color:#21384d;border:1px solid rgba(255,255,255,.9);
+      box-shadow:0 4px 13px rgba(74,111,156,.11),inset 0 1px 0 #fff;
+      border-radius:12px;
+    }
+    body.va-glass :is(.btn:not(.primary),.small-btn,.map-btn,.settings-menu button):hover{background:rgba(255,255,255,.93)}
+    body.va-glass :is(.btn.primary,.planner-map-save,.planner-map-bar .planner-apply,.planner-edit-actions .btn){
+      background:linear-gradient(135deg,#82e0d2,#a4d3ff);color:#114455;border:1px solid rgba(255,255,255,.86);
+      box-shadow:0 5px 15px rgba(74,166,183,.22);border-radius:12px;
+    }
+    body.va-glass :is(.map-btn.mode-on,.wind-toggle-map[aria-pressed="true"],.cycleway-toggle-map[aria-pressed="true"],
+      .surface-toggle-map[aria-pressed="true"],.planner-preview-buttons button[aria-pressed="true"],.route-analysis-tabbar button[aria-pressed="true"]){
+      background:linear-gradient(135deg,rgba(117,220,207,.91),rgba(176,216,250,.91));color:#114254;
+      border-color:rgba(62,157,165,.32);
+    }
+    body.va-glass .settings-menu{
+      background:rgba(249,251,255,.83);color:#25374b;border:1px solid rgba(255,255,255,.99);
+      border-radius:19px;box-shadow:0 18px 48px rgba(43,70,126,.23),inset 0 1px 0 #fff;
+      -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+    }
+    body.va-glass .settings-menu button,body.va-glass .settings-glass-option{color:#253b51}
+    body.va-glass .settings-menu button:hover,body.va-glass .settings-glass-option:hover{background:rgba(182,214,238,.36)}
+    body.va-glass .settings-menu .settings-detail-toggle[aria-pressed="true"]{background:#ddf6f0;color:#116a65}
+    body.va-glass .settings-glass-option input{background:#fff;border-color:#8baaba}
+    body.va-glass .settings-glass-option input:checked{background:#71c8bd;border-color:#52a9a0}
+    body.va-glass .settings-glass-option input:checked::after{color:#fff}
+    body.va-glass .settings-menu-separator{background:rgba(132,167,197,.32)}
+    body.va-glass :is(.field input,.field select,.field textarea,.filter,
+      .planner-field input,.planner-field select,.planner-poi-controls select,
+      .route-search-box select,.detour-settings select,.detour-settings input,
+      .live-box select,.cloud-box input,.routing-settings-card select,
+      .route-library-toolbar input,.route-sort-row select,.trip-create-row input,.trip-assignment select,
+      .stop-route-panel select,.planner-tour-options select,.stop-profile-route-picker,.elevation-route-picker){
+      background:rgba(255,255,255,.82);color:#263b50;border:1px solid rgba(143,181,203,.58);
+      border-radius:12px;box-shadow:inset 0 1px 2px rgba(112,139,166,.075);
+    }
+    body.va-glass input::placeholder,body.va-glass textarea::placeholder{color:#8193a6;opacity:1}
+    body.va-glass :is(.panel-heading h2,.panel-text h3,.planner-title strong,.planner-preview-head,
+      .route-search-box h3,.detour-settings h3,.live-box h3,.cloud-box h3,.trip-head-title,
+      .trip-organizer-head strong,.route-title,.route-expand,.planner-step-label,.planner-poi-item strong,
+      .planner-tour-header,.planner-tour-metric strong,.metric strong){color:#20394e}
+    body.va-glass :is(.planner-field label,.field label,.planner-hills label,.stop-route-panel label,
+      .detour-settings label,.route-search-box label,.live-box label,.cloud-box label,
+      .routing-settings-card .routing-save-choice,.trip-assignment label){color:#425d72}
+    body.va-glass :is(.route-meta,.route-compact-meta,.trip-head-sub,.panel-text,.intro-copy,.notice,
+      .planner-minihelp,.planner-status,.planner-tour-note,.planner-tour-source,.planner-tour-metric span,
+      .planner-tour-options label,.trip-organizer-head small,.live-box p,.cloud-box p,
+      .cloud-status,.live-status,.route-analysis-mini,.road-inline-values,.road-stat-compact,
+      .surface-status,.surface-route-stats,.file-help,.route-search-box p,.detour-settings p,
+      .planner-preview-status,.planner-preview-stats,.planner-step-label small,.planner-poi-item small,
+      .road-stat-compact .road-caption,.elevation-foot,.planner-edit-actions small){color:#596e84}
+    body.va-glass .side-foot{color:#5d7186;background:rgba(255,255,255,.48);border-color:rgba(255,255,255,.9)}
+    body.va-glass .va-compact-info{color:#4d7083}
+    body.va-glass .va-compact-warning,body.va-glass .cloud-warning{color:#9e6637!important}
+    body.va-glass .cloud-status.is-error,body.va-glass .planner-status.error{color:#b24353}
+    body.va-glass .planner-surface-warning{background:rgba(255,245,219,.8);border-color:#e4c48d;color:#845725;border-radius:13px}
+    body.va-glass .planner-surface-warning.danger{background:rgba(255,225,222,.86);border-color:#d99491;color:#973d3d}
+    body.va-glass dialog{background:rgba(250,252,255,.95);color:#25374b;border:1px solid #fff;box-shadow:0 28px 80px rgba(32,59,103,.27);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+    body.va-glass dialog::backdrop{background:rgba(32,59,92,.31)}
+    body.va-glass .modal-head p{color:#607789}
+    body.va-glass :is(.map-style-switch,.search-results-toolbar,.search-box,.map-hint,
+      .planner-map-bar,.planner-quickbar,.planner-tour-float,.wind-card,.wind-field-legend,
+      .surface-summary-map,.cycleway-status-map,.live-route-map,.elevation-window,.stop-profile-window){
+      background:rgba(248,251,255,.75);background-image:none;color:#24374a;
+      border:1px solid rgba(255,255,255,.94);border-radius:20px;
+      box-shadow:0 15px 38px rgba(39,81,126,.18),inset 0 1px 0 rgba(255,255,255,.98);
+      -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+    }
+    body.va-glass .search-box{border-radius:15px;overflow:hidden}
+    body.va-glass .search-box input{background:transparent;color:#24374a}
+    body.va-glass .search-box button{background:rgba(214,231,247,.47);color:#314a61}
+    body.va-glass .map-style-switch select{background:transparent;color:#243b52}
+    body.va-glass :is(.planner-map-bar .planner-map-hint,.planner-tour-float-head,.wind-card strong,
+      .wind-card .wind-current b,.surface-summary-head strong,.surface-stat-row .surface-label,
+      .live-route-map-title strong,.stop-profile-heading h2,.elevation-heading h2){color:#234057}
+    body.va-glass :is(.planner-tour-float-head,.stop-profile-head,.stop-profile-summary,
+      .elevation-head,.elevation-summary,.elevation-foot,.stop-profile-foot){
+      background:rgba(255,255,255,.38);border-color:rgba(137,175,200,.22);color:#273f55;
+    }
+    body.va-glass .planner-tour-float-body{background:rgba(159,190,209,.2)}
+    body.va-glass :is(.planner-tour-float-body>div,.planner-tour-metric,.stop-profile-stat,
+      .stop-profile-current,.elevation-stat,.elevation-current,.wind-current .wind-metric,
+      .surface-route-stats,.live-route-stats span,.live-route-side){
+      background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.86);color:#293e53;
+      border-radius:13px;
+    }
+    body.va-glass :is(.planner-tour-float-body small,.wind-current span,.wind-card-status,
+      .wind-card .wind-attribution,.stop-profile-stat span,.elevation-stat span,
+      .stop-profile-heading p,.elevation-heading p,.stop-profile-current,
+      .elevation-current,.live-route-steps li,.live-route-note){color:#5e758a}
+    body.va-glass :is(.stop-profile-head-actions select,.elevation-head-actions select,
+      .stop-profile-close,.elevation-close,.wind-field-legend-head button){
+      background:rgba(255,255,255,.7);border:1px solid rgba(151,187,209,.52);color:#243b51;border-radius:12px;
+    }
+    body.va-glass :is(.elevation-chart-shell,.stop-profile-shell){background:linear-gradient(180deg,rgba(245,252,255,.82),rgba(220,238,251,.72));border-color:#d0e3ef}
+    body.va-glass .elevation-no-data,body.va-glass .stop-profile-empty{background:rgba(236,245,252,.77);color:#60788a}
+    body.va-glass :is(.climb-card,.planner-profile-climbs button){background:rgba(255,255,255,.61);color:#2e4355;border-color:#d4e5ef}
+    body.va-glass :is(.climb-card b,.climb-card span){color:#405c70}
+    body.va-glass .climb-card.active{background:#e3f6f0;border-color:#77c7b9}
+    body.va-glass :is(.surface-stat-row,.road-class-row){color:#30495a}
+    body.va-glass .wind-field-scale,body.va-glass .wind-field-status,body.va-glass .wind-field-note{color:#3f5b70}
+    body.va-glass .wind-marker{background:rgba(251,254,255,.91);color:#1e4457;border-color:#fff;box-shadow:0 5px 17px rgba(29,66,103,.2)}
+    body.va-glass .map-hint b{color:#147f78}
+    body.va-glass #sidebar #closeSidebar{background:linear-gradient(135deg,#8fe0d3,#c1dfff);color:#123d4c;border:1px solid #fff;box-shadow:0 5px 18px rgba(73,134,170,.16)}
+    @media(max-width:710px){
+      body.va-glass #sidebar .side-foot{background:rgba(248,252,255,.82);border-top:1px solid #fff;box-shadow:0 -6px 26px rgba(77,102,142,.12)}
+      body.va-glass aside{box-shadow:12px 0 44px rgba(48,81,127,.23)}
+    }
+    @media(prefers-reduced-transparency:reduce){
+      body.va-glass header,body.va-glass aside,body.va-glass .settings-menu,
+      body.va-glass :is(.planner-map-bar,.planner-quickbar,.planner-tour-float,.wind-card,.wind-field-legend,
+        .surface-summary-map,.live-route-map,.elevation-window,.stop-profile-window){
+        background:rgba(251,253,255,.98);-webkit-backdrop-filter:none;backdrop-filter:none;
+      }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -538,6 +712,10 @@
           <button type="button" data-settings-dest="help">? Hilfe & Anleitung</button>
           <div class="settings-menu-separator" role="separator"></div>
           <button type="button" class="settings-detail-toggle" id="detailedHelpToggle" aria-pressed="false" title="Erklärtexte in allen Bereichen ein- oder ausblenden">📖 Ausführliche Hinweise: Aus</button>
+          <label class="settings-glass-option" for="glassDesignToggle" title="Helle, halbtransparente Glass-Widgets aktivieren">
+            <input id="glassDesignToggle" type="checkbox" autocomplete="off">
+            <span>✨ Helles Glass-Design</span>
+          </label>
         </div>
       </div>
     </div>
@@ -739,7 +917,7 @@
         <p><strong>Routenplanung:</strong> Garmin-Strecken werden nicht automatisch verändert. Die Fahrrad-Umwegslinie ist eine separat berechnete Option und kann von der GPX-Strecke abweichen. Keine direkte Garmin-Konto-Synchronisierung.</p>
       </div>
     </section>
-    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" id="appVersion" style="font-size:11px;font-weight:800" title="Aktuelle VeloAtlas-Version">V1.15.1</span></div>
+    <div class="side-foot"><span id="saveStatus"><span class="status-dot"></span>Automatisch lokal gespeichert</span><button class="small-btn mobile-close" id="closeSidebar" type="button" aria-label="Zurück zur Karte"><span aria-hidden="true">←</span> Karte anzeigen</button><span class="muted" id="appVersion" style="font-size:11px;font-weight:800" title="Aktuelle VeloAtlas-Version">V1.15.2</span></div>
   </aside>
   <main id="mapArea">
     <div id="map" class="map" aria-label="Interaktive Weltkarte"></div>
@@ -847,7 +1025,7 @@
 <script>
 'use strict';
 (() => {
-  const APP_VERSION = "1.15.1";
+  const APP_VERSION = "1.15.2";
   const $ = id => document.getElementById(id);
   const versionNode = $("appVersion"); if(versionNode)versionNode.textContent="V"+APP_VERSION;
   const colorCycle = ['#fa725d','#3caad4','#a3c95b','#a991ea','#efb74b','#ec78b7','#5bd5b5','#d8824a'];
@@ -4537,7 +4715,24 @@
       $('settingsTab').setAttribute('aria-expanded','false');
     });
   }
-  initDetailedHelp();initMap();if(!map)return;initControls();restore();
+  /* Opt-in UI-Design, lokal pro Browser und bewusst nicht Teil des Supabase-Backups. */
+  const VA_GLASS_SETTING='veloatlas-glass-design';
+  function setGlassDesign(enabled){
+    const on=Boolean(enabled);
+    document.body.classList.toggle('va-glass',on);
+    const checkbox=$('glassDesignToggle');
+    if(checkbox)checkbox.checked=on;
+    const theme=document.querySelector('meta[name="theme-color"]');
+    if(theme)theme.content=on?'#edf6ff':'#101a22';
+    try{localStorage.setItem(VA_GLASS_SETTING,on?'1':'0');}catch(e){/* local storage optional */}
+  }
+  function initGlassDesign(){
+    let enabled=false;
+    try{enabled=localStorage.getItem(VA_GLASS_SETTING)==='1';}catch(e){/* local storage optional */}
+    setGlassDesign(enabled);
+    $('glassDesignToggle')?.addEventListener('change',e=>setGlassDesign(e.target.checked));
+  }
+  initDetailedHelp();initGlassDesign();initMap();if(!map)return;initControls();restore();
 })();
 </script>
 </body>
